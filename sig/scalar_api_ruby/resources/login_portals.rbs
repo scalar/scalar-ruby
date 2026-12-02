@@ -26,7 +26,41 @@ module Scalar
 
       def delete: (String slug, ?request_options: Scalar::request_opts) -> top
 
+      def with_raw_response: -> Scalar::Resources::LoginPortals::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        def create: (
+          email: Scalar::LoginPortalEmail,
+          page: Scalar::LoginPortalPage,
+          slug: String,
+          title: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::UID]
+
+        def retrieve: (
+          String slug,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::Models::LoginPortalRetrieveResponse]
+
+        def update: (
+          String slug,
+          ?title: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def list: (
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[::Array[Scalar::LoginPortal]]
+
+        def delete: (
+          String slug,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end

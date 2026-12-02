@@ -33,7 +33,44 @@ module Scalar
           ?request_options: Scalar::request_opts
         ) -> top
 
+        def with_raw_response: -> Scalar::Resources::Sdks::Repositories::WithRawResponse
+
         def initialize: (client: Scalar::Client) -> void
+
+        class WithRawResponse
+          def link: (
+            String uid,
+            base_branch: String,
+            language: Scalar::Models::Sdks::RepositoryLinkParams::language,
+            repository_id: Integer,
+            ?prerelease_type: String,
+            ?promotion: Scalar::Models::Sdks::RepositoryLinkParams::promotion,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[Scalar::Models::Sdks::RepositoryLinkResponse]
+
+          def unlink: (
+            Scalar::Models::Sdks::RepositoryUnlinkParams::language language,
+            uid: String,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[top]
+
+          def update_publishing: (
+            Scalar::Models::Sdks::RepositoryUpdatePublishingParams::language language,
+            uid: String,
+            publish_on_merge: bool,
+            ?access: Scalar::Models::Sdks::RepositoryUpdatePublishingParams::access,
+            ?artifact_id: String,
+            ?auth_method: Scalar::Models::Sdks::RepositoryUpdatePublishingParams::auth_method,
+            ?cask: bool,
+            ?registry: String,
+            ?replace_formula: bool,
+            ?tag: String,
+            ?tap_repo: String,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[top]
+
+          def initialize: (client: Scalar::Client) -> void
+        end
       end
     end
   end

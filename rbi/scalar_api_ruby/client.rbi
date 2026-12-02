@@ -63,6 +63,12 @@ module Scalar
     sig { returns(Scalar::Resources::Mcp) }
     attr_reader :mcp
 
+    # The methods of this client and its resources that send a request, each returning
+    # a raw response that carries the HTTP status and headers.
+    sig { returns(Scalar::Client::WithRawResponse) }
+    def with_raw_response
+    end
+
     # @api private
     sig { override.returns(T::Hash[String, String]) }
     private def auth_headers
@@ -99,6 +105,52 @@ module Scalar
       initial_retry_delay: Scalar::Client::DEFAULT_INITIAL_RETRY_DELAY,
       max_retry_delay: Scalar::Client::DEFAULT_MAX_RETRY_DELAY
     )
+    end
+
+    # The methods of {Scalar::Client} that send a request, each returning a
+    # {Scalar::Internal::RawResponse} that carries the HTTP status and headers. Call
+    # `parse` on it for the value the ordinary method returns.
+    class WithRawResponse
+      sig { returns(Scalar::Resources::Registry::WithRawResponse) }
+      attr_reader :registry
+
+      sig { returns(Scalar::Resources::Schemas::WithRawResponse) }
+      attr_reader :schemas
+
+      sig { returns(Scalar::Resources::LoginPortals::WithRawResponse) }
+      attr_reader :login_portals
+
+      sig { returns(Scalar::Resources::AccessGroups::WithRawResponse) }
+      attr_reader :access_groups
+
+      sig { returns(Scalar::Resources::Rules::WithRawResponse) }
+      attr_reader :rules
+
+      sig { returns(Scalar::Resources::Themes::WithRawResponse) }
+      attr_reader :themes
+
+      sig { returns(Scalar::Resources::Teams::WithRawResponse) }
+      attr_reader :teams
+
+      sig { returns(Scalar::Resources::ScalarDocs::WithRawResponse) }
+      attr_reader :scalar_docs
+
+      sig { returns(Scalar::Resources::Namespaces::WithRawResponse) }
+      attr_reader :namespaces
+
+      sig { returns(Scalar::Resources::Authentication::WithRawResponse) }
+      attr_reader :authentication
+
+      sig { returns(Scalar::Resources::Sdks::WithRawResponse) }
+      attr_reader :sdks
+
+      sig { returns(Scalar::Resources::Mcp::WithRawResponse) }
+      attr_reader :mcp
+
+      # @api private
+      sig { params(client: Scalar::Client).returns(T.attached_class) }
+      def self.new(client:)
+      end
     end
   end
 end

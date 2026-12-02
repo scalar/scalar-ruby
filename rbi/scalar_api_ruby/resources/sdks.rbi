@@ -133,9 +133,135 @@ module Scalar
       )
       end
 
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      sig { returns(Scalar::Resources::Sdks::WithRawResponse) }
+      def with_raw_response
+      end
+
       # @api private
       sig { params(client: Scalar::Client).returns(T.attached_class) }
       def self.new(client:)
+      end
+
+      # The methods of {Scalar::Resources::Sdks} that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status and headers. Call
+      # `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        sig { returns(Scalar::Resources::Sdks::Versions::WithRawResponse) }
+        attr_reader :versions
+
+        sig { returns(Scalar::Resources::Sdks::Repositories::WithRawResponse) }
+        attr_reader :repositories
+
+        # See {Scalar::Resources::Sdks#create}.
+        sig do
+          params(
+            api_uid: String,
+            class_name: String,
+            config: String,
+            languages: T::Array[Scalar::SdkCreateParams::Language::OrSymbol],
+            slug: String,
+            title: String,
+            request_options: Scalar::RequestOptions::OrHash
+          ).returns(Scalar::Internal::RawResponse[Scalar::UID])
+        end
+        def create(
+          api_uid:,
+          class_name: nil,
+          config: nil,
+          # Languages to create. Defaults to the targets declared by config.
+          languages: nil,
+          slug: nil,
+          title: nil,
+          request_options: {}
+        )
+        end
+
+        # See {Scalar::Resources::Sdks#retrieve}.
+        sig do
+          params(
+            uid: String,
+            request_options: Scalar::RequestOptions::OrHash
+          ).returns(Scalar::Internal::RawResponse[Scalar::Sdk])
+        end
+        def retrieve(uid, request_options: {})
+        end
+
+        # See {Scalar::Resources::Sdks#update}.
+        sig do
+          params(
+            uid: String,
+            api_uid: T.nilable(String),
+            api_version: T.anything,
+            config: String,
+            is_private: T::Boolean,
+            slug: String,
+            title: String,
+            request_options: Scalar::RequestOptions::OrHash
+          ).returns(Scalar::Internal::RawResponse[T.anything])
+        end
+        def update(
+          uid,
+          api_uid: nil,
+          # Removed. A request that carries it is refused with a 400.
+          api_version: nil,
+          config: nil,
+          is_private: nil,
+          slug: nil,
+          title: nil,
+          request_options: {}
+        )
+        end
+
+        # See {Scalar::Resources::Sdks#list}.
+        sig do
+          params(
+            limit: Integer,
+            request_options: Scalar::RequestOptions::OrHash
+          ).returns(
+            Scalar::Internal::RawResponse[Scalar::Models::SdkListResponse]
+          )
+        end
+        def list(limit: nil, request_options: {})
+        end
+
+        # See {Scalar::Resources::Sdks#delete}.
+        sig do
+          params(
+            uid: String,
+            request_options: Scalar::RequestOptions::OrHash
+          ).returns(Scalar::Internal::RawResponse[T.anything])
+        end
+        def delete(uid, request_options: {})
+        end
+
+        # See {Scalar::Resources::Sdks#build}.
+        sig do
+          params(
+            uid: String,
+            custom_code_ref: String,
+            languages: T::Array[Scalar::SdkBuildParams::Language::OrSymbol],
+            version: String,
+            request_options: Scalar::RequestOptions::OrHash
+          ).returns(
+            Scalar::Internal::RawResponse[Scalar::Models::SdkBuildResponse]
+          )
+        end
+        def build(
+          uid,
+          custom_code_ref: nil,
+          languages: nil,
+          version: nil,
+          request_options: {}
+        )
+        end
+
+        # @api private
+        sig { params(client: Scalar::Client).returns(T.attached_class) }
+        def self.new(client:)
+        end
       end
     end
   end

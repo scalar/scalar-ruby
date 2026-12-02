@@ -9,7 +9,21 @@ module Scalar
         ?request_options: Scalar::request_opts
       ) -> ::Array[Scalar::Team]
 
+      def with_raw_response: -> Scalar::Resources::Teams::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        attr_reader members: Scalar::Resources::Teams::Members::WithRawResponse
+
+        attr_reader invites: Scalar::Resources::Teams::Invites::WithRawResponse
+
+        def list: (
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[::Array[Scalar::Team]]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end

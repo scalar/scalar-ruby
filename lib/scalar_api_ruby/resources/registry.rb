@@ -352,11 +352,93 @@ module Scalar
         )
       end
 
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::Registry::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::Registry::WithRawResponse.new(client: @client.raw_response_client)
+      end
+
       # @api private
       #
       # @param client [Scalar::Client]
       def initialize(client:)
         @client = client
+      end
+
+      # The methods of {Scalar::Resources::Registry} that send a request, each returning
+      # a {Scalar::Internal::RawResponse} that carries the HTTP status and headers. Call
+      # `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @see Scalar::Resources::Registry#create_api_document
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::RegistryCreateAPIDocumentResponse>]
+        def create_api_document(...) = @_target.create_api_document(...)
+
+        # @see Scalar::Resources::Registry#create_api_document_access_group
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def create_api_document_access_group(...) = @_target.create_api_document_access_group(...)
+
+        # @see Scalar::Resources::Registry#create_api_document_version
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ManagedDocVersion>]
+        def create_api_document_version(...) = @_target.create_api_document_version(...)
+
+        # @see Scalar::Resources::Registry#delete_api_document
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def delete_api_document(...) = @_target.delete_api_document(...)
+
+        # @see Scalar::Resources::Registry#delete_api_document_access_group
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def delete_api_document_access_group(...) = @_target.delete_api_document_access_group(...)
+
+        # @see Scalar::Resources::Registry#delete_api_document_version
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def delete_api_document_version(...) = @_target.delete_api_document_version(...)
+
+        # @see Scalar::Resources::Registry#list_all_api_documents
+        #
+        # @return [Scalar::Internal::RawResponse<Array<Scalar::Models::APIDocument>>]
+        def list_all_api_documents(...) = @_target.list_all_api_documents(...)
+
+        # @see Scalar::Resources::Registry#list_api_document_version_metadata
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ManagedDocVersion>]
+        def list_api_document_version_metadata(...) = @_target.list_api_document_version_metadata(...)
+
+        # @see Scalar::Resources::Registry#list_api_documents
+        #
+        # @return [Scalar::Internal::RawResponse<Array<Scalar::Models::APIDocument>>]
+        def list_api_documents(...) = @_target.list_api_documents(...)
+
+        # @see Scalar::Resources::Registry#retrieve_api_document_version
+        #
+        # @return [Scalar::Internal::RawResponse<String>]
+        def retrieve_api_document_version(...) = @_target.retrieve_api_document_version(...)
+
+        # @see Scalar::Resources::Registry#update_api_document
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def update_api_document(...) = @_target.update_api_document(...)
+
+        # @see Scalar::Resources::Registry#update_api_document_version
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::RegistryUpdateAPIDocumentVersionResponse>]
+        def update_api_document_version(...) = @_target.update_api_document_version(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::Registry.new(client: client)
+        end
       end
     end
   end

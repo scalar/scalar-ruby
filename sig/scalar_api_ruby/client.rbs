@@ -36,6 +36,8 @@ module Scalar
 
     attr_reader mcp: Scalar::Resources::Mcp
 
+    def with_raw_response: -> Scalar::Client::WithRawResponse
+
     private def auth_headers: -> ::Hash[String, String]
 
     private def auth_header_keys: -> ::Array[String]
@@ -49,5 +51,33 @@ module Scalar
       ?initial_retry_delay: Float,
       ?max_retry_delay: Float
     ) -> void
+
+    class WithRawResponse
+      attr_reader registry: Scalar::Resources::Registry::WithRawResponse
+
+      attr_reader schemas: Scalar::Resources::Schemas::WithRawResponse
+
+      attr_reader login_portals: Scalar::Resources::LoginPortals::WithRawResponse
+
+      attr_reader access_groups: Scalar::Resources::AccessGroups::WithRawResponse
+
+      attr_reader rules: Scalar::Resources::Rules::WithRawResponse
+
+      attr_reader themes: Scalar::Resources::Themes::WithRawResponse
+
+      attr_reader teams: Scalar::Resources::Teams::WithRawResponse
+
+      attr_reader scalar_docs: Scalar::Resources::ScalarDocs::WithRawResponse
+
+      attr_reader namespaces: Scalar::Resources::Namespaces::WithRawResponse
+
+      attr_reader authentication: Scalar::Resources::Authentication::WithRawResponse
+
+      attr_reader sdks: Scalar::Resources::Sdks::WithRawResponse
+
+      attr_reader mcp: Scalar::Resources::Mcp::WithRawResponse
+
+      def initialize: (client: Scalar::Client) -> void
+    end
   end
 end

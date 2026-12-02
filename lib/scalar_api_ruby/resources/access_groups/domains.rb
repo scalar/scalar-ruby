@@ -51,11 +51,43 @@ module Scalar
           )
         end
 
+        # This resource's methods that send a request, each returning a
+        # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+        # Call `parse` on it for the value the ordinary method returns.
+        #
+        # @return [Scalar::Resources::AccessGroups::Domains::WithRawResponse]
+        def with_raw_response
+          @with_raw_response ||=
+            Scalar::Resources::AccessGroups::Domains::WithRawResponse.new(client: @client.raw_response_client)
+        end
+
         # @api private
         #
         # @param client [Scalar::Client]
         def initialize(client:)
           @client = client
+        end
+
+        # The methods of {Scalar::Resources::AccessGroups::Domains} that send a request,
+        # each returning a {Scalar::Internal::RawResponse} that carries the HTTP status
+        # and headers. Call `parse` on it for the value the ordinary method returns.
+        class WithRawResponse
+          # @see Scalar::Resources::AccessGroups::Domains#create
+          #
+          # @return [Scalar::Internal::RawResponse<Object>]
+          def create(...) = @_target.create(...)
+
+          # @see Scalar::Resources::AccessGroups::Domains#delete
+          #
+          # @return [Scalar::Internal::RawResponse<Object>]
+          def delete(...) = @_target.delete(...)
+
+          # @api private
+          #
+          # @param client [Scalar::Client] a client whose requests return a raw response.
+          def initialize(client:)
+            @_target = Scalar::Resources::AccessGroups::Domains.new(client: client)
+          end
         end
       end
     end

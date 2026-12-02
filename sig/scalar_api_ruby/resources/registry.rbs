@@ -90,7 +90,102 @@ module Scalar
         ?request_options: Scalar::request_opts
       ) -> Scalar::Models::RegistryUpdateAPIDocumentVersionResponse
 
+      def with_raw_response: -> Scalar::Resources::Registry::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        def create_api_document: (
+          String namespace,
+          document: String,
+          slug: String,
+          title: String,
+          version: String,
+          ?description: String,
+          ?is_private: bool,
+          ?ruleset: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::Models::RegistryCreateAPIDocumentResponse]
+
+        def create_api_document_access_group: (
+          String slug,
+          access_group_slug: String,
+          namespace: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def create_api_document_version: (
+          String slug,
+          namespace: String,
+          document: String,
+          version: String,
+          ?force: bool,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::ManagedDocVersion]
+
+        def delete_api_document: (
+          String slug,
+          namespace: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def delete_api_document_access_group: (
+          String slug,
+          access_group_slug: String,
+          namespace: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def delete_api_document_version: (
+          String semver,
+          namespace: String,
+          slug: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def list_all_api_documents: (
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[::Array[Scalar::APIDocument]]
+
+        def list_api_document_version_metadata: (
+          String semver,
+          namespace: String,
+          slug: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::ManagedDocVersion]
+
+        def list_api_documents: (
+          String namespace,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[::Array[Scalar::APIDocument]]
+
+        def retrieve_api_document_version: (
+          String semver,
+          namespace: String,
+          slug: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[String]
+
+        def update_api_document: (
+          String slug,
+          namespace: String,
+          ?description: String,
+          ?is_private: bool,
+          ?ruleset: String,
+          ?title: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def update_api_document_version: (
+          String semver,
+          namespace: String,
+          slug: String,
+          document: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::Models::RegistryUpdateAPIDocumentVersionResponse]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end
