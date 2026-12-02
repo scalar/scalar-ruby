@@ -96,12 +96,58 @@ module Scalar
         )
       end
 
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::AccessGroups::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::AccessGroups::WithRawResponse.new(client: @client.raw_response_client)
+      end
+
       # @api private
       #
       # @param client [Scalar::Client]
       def initialize(client:)
         @client = client
         @domains = Scalar::Resources::AccessGroups::Domains.new(client: client)
+      end
+
+      # The methods of {Scalar::Resources::AccessGroups} that send a request, each
+      # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+      # headers. Call `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @return [Scalar::Resources::AccessGroups::Domains::WithRawResponse]
+        attr_reader :domains
+
+        # @see Scalar::Resources::AccessGroups#create
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::AccessGroupCreateResponse>]
+        def create(...) = @_target.create(...)
+
+        # @see Scalar::Resources::AccessGroups#retrieve
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::AccessGroupRetrieveResponse>]
+        def retrieve(...) = @_target.retrieve(...)
+
+        # @see Scalar::Resources::AccessGroups#update
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def update(...) = @_target.update(...)
+
+        # @see Scalar::Resources::AccessGroups#delete
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def delete(...) = @_target.delete(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::AccessGroups.new(client: client)
+          @domains = Scalar::Resources::AccessGroups::Domains::WithRawResponse.new(client: client)
+        end
       end
     end
   end

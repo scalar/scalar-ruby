@@ -25,7 +25,36 @@ module Scalar
           ?request_options: Scalar::request_opts
         ) -> top
 
+        def with_raw_response: -> Scalar::Resources::Schemas::Version::WithRawResponse
+
         def initialize: (client: Scalar::Client) -> void
+
+        class WithRawResponse
+          def create: (
+            String slug,
+            namespace: String,
+            document: String,
+            version: String,
+            ?force: bool,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[Scalar::Models::Schemas::VersionCreateResponse]
+
+          def retrieve: (
+            String semver,
+            namespace: String,
+            slug: String,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[String]
+
+          def delete: (
+            String semver,
+            namespace: String,
+            slug: String,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[top]
+
+          def initialize: (client: Scalar::Client) -> void
+        end
       end
     end
   end

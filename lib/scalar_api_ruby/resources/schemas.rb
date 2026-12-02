@@ -117,6 +117,16 @@ module Scalar
         )
       end
 
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::Schemas::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::Schemas::WithRawResponse.new(client: @client.raw_response_client)
+      end
+
       # @api private
       #
       # @param client [Scalar::Client]
@@ -124,6 +134,46 @@ module Scalar
         @client = client
         @version = Scalar::Resources::Schemas::Version.new(client: client)
         @access_group = Scalar::Resources::Schemas::AccessGroup.new(client: client)
+      end
+
+      # The methods of {Scalar::Resources::Schemas} that send a request, each returning
+      # a {Scalar::Internal::RawResponse} that carries the HTTP status and headers. Call
+      # `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @return [Scalar::Resources::Schemas::Version::WithRawResponse]
+        attr_reader :version
+
+        # @return [Scalar::Resources::Schemas::AccessGroup::WithRawResponse]
+        attr_reader :access_group
+
+        # @see Scalar::Resources::Schemas#create
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::UID>]
+        def create(...) = @_target.create(...)
+
+        # @see Scalar::Resources::Schemas#update
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def update(...) = @_target.update(...)
+
+        # @see Scalar::Resources::Schemas#list
+        #
+        # @return [Scalar::Internal::RawResponse<Array<Scalar::Models::Schema>>]
+        def list(...) = @_target.list(...)
+
+        # @see Scalar::Resources::Schemas#delete
+        #
+        # @return [Scalar::Internal::RawResponse<Object>]
+        def delete(...) = @_target.delete(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::Schemas.new(client: client)
+          @version = Scalar::Resources::Schemas::Version::WithRawResponse.new(client: client)
+          @access_group = Scalar::Resources::Schemas::AccessGroup::WithRawResponse.new(client: client)
+        end
       end
     end
   end

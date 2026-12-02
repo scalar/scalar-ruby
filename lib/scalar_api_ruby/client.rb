@@ -68,6 +68,15 @@ module Scalar
     # @return [Scalar::Resources::Mcp]
     attr_reader :mcp
 
+    # The methods of this client and its resources that send a request, each returning
+    # a {Scalar::Internal::RawResponse} that carries the HTTP status and headers. Call
+    # `parse` on it for the value the ordinary method returns.
+    #
+    # @return [Scalar::Client::WithRawResponse]
+    def with_raw_response
+      @with_raw_response ||= Scalar::Client::WithRawResponse.new(client: raw_response_client)
+    end
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -162,6 +171,66 @@ module Scalar
       @authentication = Scalar::Resources::Authentication.new(client: self)
       @sdks = Scalar::Resources::Sdks.new(client: self)
       @mcp = Scalar::Resources::Mcp.new(client: self)
+    end
+
+    # The methods of {Scalar::Client} that send a request, each returning a
+    # {Scalar::Internal::RawResponse} that carries the HTTP status and headers. Call
+    # `parse` on it for the value the ordinary method returns.
+    class WithRawResponse
+      # @return [Scalar::Resources::Registry::WithRawResponse]
+      attr_reader :registry
+
+      # @return [Scalar::Resources::Schemas::WithRawResponse]
+      attr_reader :schemas
+
+      # @return [Scalar::Resources::LoginPortals::WithRawResponse]
+      attr_reader :login_portals
+
+      # @return [Scalar::Resources::AccessGroups::WithRawResponse]
+      attr_reader :access_groups
+
+      # @return [Scalar::Resources::Rules::WithRawResponse]
+      attr_reader :rules
+
+      # @return [Scalar::Resources::Themes::WithRawResponse]
+      attr_reader :themes
+
+      # @return [Scalar::Resources::Teams::WithRawResponse]
+      attr_reader :teams
+
+      # @return [Scalar::Resources::ScalarDocs::WithRawResponse]
+      attr_reader :scalar_docs
+
+      # @return [Scalar::Resources::Namespaces::WithRawResponse]
+      attr_reader :namespaces
+
+      # @return [Scalar::Resources::Authentication::WithRawResponse]
+      attr_reader :authentication
+
+      # @return [Scalar::Resources::Sdks::WithRawResponse]
+      attr_reader :sdks
+
+      # @return [Scalar::Resources::Mcp::WithRawResponse]
+      attr_reader :mcp
+
+      # @api private
+      #
+      # @param client [Scalar::Client] a client whose requests return a raw response.
+      def initialize(client:)
+        @_target = client
+        @registry = Scalar::Resources::Registry::WithRawResponse.new(client: client)
+        @schemas = Scalar::Resources::Schemas::WithRawResponse.new(client: client)
+        @login_portals = Scalar::Resources::LoginPortals::WithRawResponse.new(client: client)
+        @access_groups = Scalar::Resources::AccessGroups::WithRawResponse.new(client: client)
+        @rules = Scalar::Resources::Rules::WithRawResponse.new(client: client)
+        @themes = Scalar::Resources::Themes::WithRawResponse.new(client: client)
+        @teams = Scalar::Resources::Teams::WithRawResponse.new(client: client)
+        @scalar_docs = Scalar::Resources::ScalarDocs::WithRawResponse.new(client: client)
+        @namespaces = Scalar::Resources::Namespaces::WithRawResponse.new(client: client)
+        @authentication = Scalar::Resources::Authentication::WithRawResponse.new(client: client)
+        @sdks = Scalar::Resources::Sdks::WithRawResponse.new(client: client)
+        @mcp = Scalar::Resources::Mcp::WithRawResponse.new(client: client)
+      end
     end
   end
 end

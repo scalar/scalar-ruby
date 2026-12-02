@@ -117,11 +117,48 @@ module Scalar
           )
         end
 
+        # This resource's methods that send a request, each returning a
+        # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+        # Call `parse` on it for the value the ordinary method returns.
+        #
+        # @return [Scalar::Resources::Sdks::Repositories::WithRawResponse]
+        def with_raw_response
+          @with_raw_response ||=
+            Scalar::Resources::Sdks::Repositories::WithRawResponse.new(client: @client.raw_response_client)
+        end
+
         # @api private
         #
         # @param client [Scalar::Client]
         def initialize(client:)
           @client = client
+        end
+
+        # The methods of {Scalar::Resources::Sdks::Repositories} that send a request, each
+        # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+        # headers. Call `parse` on it for the value the ordinary method returns.
+        class WithRawResponse
+          # @see Scalar::Resources::Sdks::Repositories#link
+          #
+          # @return [Scalar::Internal::RawResponse<Scalar::Models::Sdks::RepositoryLinkResponse>]
+          def link(...) = @_target.link(...)
+
+          # @see Scalar::Resources::Sdks::Repositories#unlink
+          #
+          # @return [Scalar::Internal::RawResponse<Object>]
+          def unlink(...) = @_target.unlink(...)
+
+          # @see Scalar::Resources::Sdks::Repositories#update_publishing
+          #
+          # @return [Scalar::Internal::RawResponse<Object>]
+          def update_publishing(...) = @_target.update_publishing(...)
+
+          # @api private
+          #
+          # @param client [Scalar::Client] a client whose requests return a raw response.
+          def initialize(client:)
+            @_target = Scalar::Resources::Sdks::Repositories.new(client: client)
+          end
         end
       end
     end

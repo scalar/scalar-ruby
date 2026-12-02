@@ -12,7 +12,29 @@ module Scalar
 
         def resend: (String uid, ?request_options: Scalar::request_opts) -> top
 
+        def with_raw_response: -> Scalar::Resources::Teams::Invites::WithRawResponse
+
         def initialize: (client: Scalar::Client) -> void
+
+        class WithRawResponse
+          def cancel: (
+            String uid,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[top]
+
+          def member: (
+            email: String,
+            role: Scalar::Models::Teams::role,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[top]
+
+          def resend: (
+            String uid,
+            ?request_options: Scalar::request_opts
+          ) -> Scalar::Internal::RawResponse[top]
+
+          def initialize: (client: Scalar::Client) -> void
+        end
       end
     end
   end

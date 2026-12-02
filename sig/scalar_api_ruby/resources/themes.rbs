@@ -33,7 +33,48 @@ module Scalar
         ?request_options: Scalar::request_opts
       ) -> top
 
+      def with_raw_response: -> Scalar::Resources::Themes::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        def create: (
+          document: String,
+          name: String,
+          slug: String,
+          ?description: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::UID]
+
+        def retrieve: (
+          String slug,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[String]
+
+        def update: (
+          String slug,
+          ?description: String,
+          ?name: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def list: (
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[::Array[Scalar::Theme]]
+
+        def delete: (
+          String slug,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def replace_document: (
+          String slug,
+          document: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end

@@ -36,7 +36,48 @@ module Scalar
         ?request_options: Scalar::request_opts
       ) -> top
 
+      def with_raw_response: -> Scalar::Resources::Schemas::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        attr_reader version: Scalar::Resources::Schemas::Version::WithRawResponse
+
+        attr_reader access_group: Scalar::Resources::Schemas::AccessGroup::WithRawResponse
+
+        def create: (
+          String namespace,
+          document: String,
+          slug: String,
+          title: String,
+          version: String,
+          ?description: String,
+          ?is_private: bool,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::UID]
+
+        def update: (
+          String slug,
+          namespace: String,
+          ?description: String,
+          ?is_private: bool,
+          ?title: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def list: (
+          String namespace,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[::Array[Scalar::Schema]]
+
+        def delete: (
+          String slug,
+          namespace: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[top]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end
