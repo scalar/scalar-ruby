@@ -16,6 +16,7 @@ module Scalar
         ?bitbucket_repository: Scalar::ScalarDocCreateProjectParams::BitbucketRepository,
         ?blank: bool,
         ?github_repository: Scalar::ScalarDocCreateProjectParams::GithubRepository,
+        ?gitlab_repository: Scalar::ScalarDocCreateProjectParams::GitlabRepository,
         ?is_private: bool,
         ?slug: String,
         ?request_options: Scalar::request_opts
@@ -111,6 +112,7 @@ module Scalar
           ?bitbucket_repository: Scalar::ScalarDocCreateProjectParams::BitbucketRepository,
           ?blank: bool,
           ?github_repository: Scalar::ScalarDocCreateProjectParams::GithubRepository,
+          ?gitlab_repository: Scalar::ScalarDocCreateProjectParams::GitlabRepository,
           ?is_private: bool,
           ?slug: String,
           ?request_options: Scalar::request_opts

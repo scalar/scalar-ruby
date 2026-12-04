@@ -7,6 +7,7 @@ module Scalar
         bitbucket_repository: Scalar::ScalarDocCreateProjectParams::BitbucketRepository,
         blank: bool,
         github_repository: Scalar::ScalarDocCreateProjectParams::GithubRepository,
+        gitlab_repository: Scalar::ScalarDocCreateProjectParams::GitlabRepository,
         is_private: bool,
         slug: String
       }
@@ -36,6 +37,12 @@ module Scalar
         Scalar::ScalarDocCreateProjectParams::GithubRepository
       ) -> Scalar::ScalarDocCreateProjectParams::GithubRepository
 
+      attr_reader gitlab_repository: Scalar::ScalarDocCreateProjectParams::GitlabRepository?
+
+      def gitlab_repository=: (
+        Scalar::ScalarDocCreateProjectParams::GitlabRepository
+      ) -> Scalar::ScalarDocCreateProjectParams::GitlabRepository
+
       attr_reader is_private: bool?
 
       def is_private=: (bool) -> bool
@@ -50,6 +57,7 @@ module Scalar
         ?bitbucket_repository: Scalar::ScalarDocCreateProjectParams::BitbucketRepository,
         ?blank: bool,
         ?github_repository: Scalar::ScalarDocCreateProjectParams::GithubRepository,
+        ?gitlab_repository: Scalar::ScalarDocCreateProjectParams::GitlabRepository,
         ?is_private: bool,
         ?slug: String,
         ?request_options: Scalar::request_opts
@@ -61,12 +69,13 @@ module Scalar
         bitbucket_repository: Scalar::ScalarDocCreateProjectParams::BitbucketRepository,
         blank: bool,
         github_repository: Scalar::ScalarDocCreateProjectParams::GithubRepository,
+        gitlab_repository: Scalar::ScalarDocCreateProjectParams::GitlabRepository,
         is_private: bool,
         slug: String,
         request_options: Scalar::RequestOptions
       }
 
-      type provider = :forgejo | :github | :bitbucket
+      type provider = :forgejo | :github | :bitbucket | :gitlab
 
       module Provider
         extend Scalar::Internal::Type::Enum
@@ -74,6 +83,7 @@ module Scalar
         FORGEJO: :forgejo
         GITHUB: :github
         BITBUCKET: :bitbucket
+        GITLAB: :gitlab
 
         def self?.values: -> ::Array[Scalar::Models::ScalarDocCreateProjectParams::provider]
       end
@@ -100,6 +110,16 @@ module Scalar
         def initialize: (installation_id: Integer, repo_id: Integer) -> void
 
         def to_hash: -> { installation_id: Integer, repo_id: Integer }
+      end
+
+      type gitlab_repository = { id: Integer }
+
+      class GitlabRepository < Scalar::Internal::Type::BaseModel
+        attr_accessor id: Integer
+
+        def initialize: (id: Integer) -> void
+
+        def to_hash: -> { id: Integer }
       end
     end
   end
