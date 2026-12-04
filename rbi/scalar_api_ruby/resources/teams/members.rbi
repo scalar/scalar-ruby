@@ -11,7 +11,7 @@ module Scalar
             uid: String,
             role: Scalar::Teams::Role::OrSymbol,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def update(uid, role:, request_options: {})
         end
@@ -30,7 +30,7 @@ module Scalar
           params(
             uid: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def delete(uid, request_options: {})
         end
@@ -57,7 +57,7 @@ module Scalar
               uid: String,
               role: Scalar::Teams::Role::OrSymbol,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def update(uid, role:, request_options: {})
           end
@@ -76,7 +76,7 @@ module Scalar
             params(
               uid: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def delete(uid, request_options: {})
           end

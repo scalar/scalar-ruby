@@ -7,13 +7,13 @@ module Scalar
           version: String,
           ?api_version: top,
           ?request_options: Scalar::request_opts
-        ) -> top
+        ) -> nil
 
         def delete: (
           String version,
           uid: String,
           ?request_options: Scalar::request_opts
-        ) -> top
+        ) -> nil
 
         def with_raw_response: -> Scalar::Resources::Sdks::Versions::WithRawResponse
 
@@ -25,13 +25,13 @@ module Scalar
             version: String,
             ?api_version: top,
             ?request_options: Scalar::request_opts
-          ) -> Scalar::Internal::RawResponse[top]
+          ) -> Scalar::Internal::RawResponse[nil]
 
           def delete: (
             String version,
             uid: String,
             ?request_options: Scalar::request_opts
-          ) -> Scalar::Internal::RawResponse[top]
+          ) -> Scalar::Internal::RawResponse[nil]
 
           def initialize: (client: Scalar::Client) -> void
         end

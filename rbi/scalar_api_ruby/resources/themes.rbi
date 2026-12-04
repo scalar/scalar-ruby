@@ -34,7 +34,7 @@ module Scalar
           description: String,
           name: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def update(slug, description: nil, name: nil, request_options: {})
       end
@@ -53,7 +53,7 @@ module Scalar
         params(
           slug: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete(slug, request_options: {})
       end
@@ -64,7 +64,7 @@ module Scalar
           slug: String,
           document: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def replace_document(slug, document:, request_options: {})
       end
@@ -121,7 +121,7 @@ module Scalar
             description: String,
             name: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def update(slug, description: nil, name: nil, request_options: {})
         end
@@ -140,7 +140,7 @@ module Scalar
           params(
             slug: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete(slug, request_options: {})
         end
@@ -151,7 +151,7 @@ module Scalar
             slug: String,
             document: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def replace_document(slug, document:, request_options: {})
         end

@@ -68,7 +68,7 @@ module Scalar
           slug: String,
           title: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def update(
         uid,
@@ -103,7 +103,7 @@ module Scalar
         params(
           uid: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete(uid, request_options: {})
       end
@@ -200,7 +200,7 @@ module Scalar
             slug: String,
             title: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def update(
           uid,
@@ -232,7 +232,7 @@ module Scalar
           params(
             uid: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete(uid, request_options: {})
         end

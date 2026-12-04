@@ -14,7 +14,7 @@ module Scalar
             version: String,
             api_version: T.anything,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def create(
           uid,
@@ -40,7 +40,7 @@ module Scalar
             version: String,
             uid: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def delete(version, uid:, request_options: {})
         end
@@ -68,7 +68,7 @@ module Scalar
               version: String,
               api_version: T.anything,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def create(
             uid,
@@ -85,7 +85,7 @@ module Scalar
               version: String,
               uid: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def delete(version, uid:, request_options: {})
           end

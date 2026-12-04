@@ -261,6 +261,57 @@ module Scalar
 
         # @api private
         #
+        # The URL as the SDK prints it: in an error's default message, a raw response's `#inspect` and
+        # the client's `#inspect`, which end up in logs and error trackers. A `user:password@` part
+        # is dropped and the value of every query-carried credential is replaced, so neither travels
+        # with the text. Only printed text goes through it: an error's and a raw response's `#url`
+        # stay the URL that was requested, credentials included.
+        #
+        # @param url [URI::Generic, nil]
+        #
+        # @return [URI::Generic, nil]
+        def printable_url(url)
+          redact_query(redact_userinfo(url), [])
+        end
+
+        # @api private
+        #
+        # The URL without its `user:password@` part.
+        #
+        # @param url [URI::Generic, nil]
+        #
+        # @return [URI::Generic, nil]
+        def redact_userinfo(url)
+          return url unless url.is_a?(URI::Generic) && url.userinfo
+
+          url.dup.tap do
+            # The password first: `user=` alone keeps the password on the copy, where `#password`
+            # still returns it.
+            _1.password = nil
+            _1.user = nil
+          end
+        end
+
+        # @api private
+        #
+        # The URL with the value of every query parameter named in `keys` replaced by `REDACTED`.
+        #
+        # @param url [URI::Generic, nil]
+        # @param keys [Array<String>]
+        #
+        # @return [URI::Generic, nil]
+        def redact_query(url, keys)
+          return url if keys.empty? || !url.is_a?(URI::Generic) || url.query.nil?
+
+          query = decode_query(url.query)
+          return url unless keys.any? { query.key?(_1) }
+
+          keys.each { query[_1] = ["REDACTED"] if query.key?(_1) }
+          url.dup.tap { _1.query = encode_query(query) }
+        end
+
+        # @api private
+        #
         # @param path [String, Integer]
         #
         # @return [String]

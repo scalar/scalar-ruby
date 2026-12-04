@@ -201,7 +201,8 @@ module Scalar
       # @param response [nil]
       # @param message [String, nil]
       def initialize(url:, status:, headers:, body:, request:, response:, message: nil)
-        message ||= {url: url.to_s, status: status, body: body}
+        # The message is printed, so it shows the URL without its credentials; `#url` keeps them.
+        message ||= {url: Scalar::Internal::Util.printable_url(url).to_s, status: status, body: body}
         super(
           url: url,
           status: status,

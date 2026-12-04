@@ -19,7 +19,7 @@ module Scalar
         #
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Sdks::VersionCreateParams
         def create(uid, params)
@@ -28,7 +28,7 @@ module Scalar
             method: :post,
             path: ["v1/sdks/%1$s/versions", uid],
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -50,7 +50,7 @@ module Scalar
         # @param uid [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Sdks::VersionDeleteParams
         def delete(version, params)
@@ -62,7 +62,7 @@ module Scalar
           @client.request(
             method: :delete,
             path: ["v1/sdks/%1$s/versions/%2$s", uid, version],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -90,12 +90,12 @@ module Scalar
         class WithRawResponse
           # @see Scalar::Resources::Sdks::Versions#create
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def create(...) = @_target.create(...)
 
           # @see Scalar::Resources::Sdks::Versions#delete
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def delete(...) = @_target.delete(...)
 
           # @api private

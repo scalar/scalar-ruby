@@ -44,7 +44,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RegistryCreateAPIDocumentAccessGroupParams
       def create_api_document_access_group(slug, params)
@@ -57,7 +57,7 @@ module Scalar
           method: :post,
           path: ["v1/apis/%1$s/%2$s/access-group", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -104,7 +104,7 @@ module Scalar
       # @param namespace [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RegistryDeleteAPIDocumentParams
       def delete_api_document(slug, params)
@@ -116,7 +116,7 @@ module Scalar
         @client.request(
           method: :delete,
           path: ["v1/apis/%1$s/%2$s", namespace, slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -133,7 +133,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RegistryDeleteAPIDocumentAccessGroupParams
       def delete_api_document_access_group(slug, params)
@@ -146,7 +146,7 @@ module Scalar
           method: :delete,
           path: ["v1/apis/%1$s/%2$s/access-group", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -160,7 +160,7 @@ module Scalar
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RegistryDeleteAPIDocumentVersionParams
       def delete_api_document_version(semver, params)
@@ -176,7 +176,7 @@ module Scalar
         @client.request(
           method: :delete,
           path: ["v1/apis/%1$s/%2$s/version/%3$s", namespace, slug, semver],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -298,7 +298,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RegistryUpdateAPIDocumentParams
       def update_api_document(slug, params)
@@ -311,7 +311,7 @@ module Scalar
           method: :patch,
           path: ["v1/apis/%1$s/%2$s", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -380,7 +380,7 @@ module Scalar
 
         # @see Scalar::Resources::Registry#create_api_document_access_group
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def create_api_document_access_group(...) = @_target.create_api_document_access_group(...)
 
         # @see Scalar::Resources::Registry#create_api_document_version
@@ -390,17 +390,17 @@ module Scalar
 
         # @see Scalar::Resources::Registry#delete_api_document
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete_api_document(...) = @_target.delete_api_document(...)
 
         # @see Scalar::Resources::Registry#delete_api_document_access_group
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete_api_document_access_group(...) = @_target.delete_api_document_access_group(...)
 
         # @see Scalar::Resources::Registry#delete_api_document_version
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete_api_document_version(...) = @_target.delete_api_document_version(...)
 
         # @see Scalar::Resources::Registry#list_all_api_documents
@@ -425,7 +425,7 @@ module Scalar
 
         # @see Scalar::Resources::Registry#update_api_document
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def update_api_document(...) = @_target.update_api_document(...)
 
         # @see Scalar::Resources::Registry#update_api_document_version

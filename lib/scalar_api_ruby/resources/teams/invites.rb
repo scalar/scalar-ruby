@@ -12,14 +12,14 @@ module Scalar
         # @param uid [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::InviteCancelParams
         def cancel(uid, params = {})
           @client.request(
             method: :delete,
             path: ["v1/teams/invites/%1$s", uid],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: params[:request_options]
           )
         end
@@ -32,7 +32,7 @@ module Scalar
         # @param role [Symbol, Scalar::Models::Teams::Role]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::InviteMemberParams
         def member(params)
@@ -41,7 +41,7 @@ module Scalar
             method: :post,
             path: "v1/teams/invites",
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -53,14 +53,14 @@ module Scalar
         # @param uid [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::InviteResendParams
         def resend(uid, params = {})
           @client.request(
             method: :patch,
             path: ["v1/teams/invites/%1$s", uid],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: params[:request_options]
           )
         end
@@ -88,17 +88,17 @@ module Scalar
         class WithRawResponse
           # @see Scalar::Resources::Teams::Invites#cancel
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def cancel(...) = @_target.cancel(...)
 
           # @see Scalar::Resources::Teams::Invites#member
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def member(...) = @_target.member(...)
 
           # @see Scalar::Resources::Teams::Invites#resend
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def resend(...) = @_target.resend(...)
 
           # @api private

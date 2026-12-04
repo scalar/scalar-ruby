@@ -17,7 +17,7 @@ module Scalar
         #
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Schemas::AccessGroupCreateParams
         def create(slug, params)
@@ -30,7 +30,7 @@ module Scalar
             method: :post,
             path: ["v1/schemas/%1$s/%2$s/access-group", namespace, slug],
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -47,7 +47,7 @@ module Scalar
         #
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Schemas::AccessGroupDeleteParams
         def delete(slug, params)
@@ -60,7 +60,7 @@ module Scalar
             method: :delete,
             path: ["v1/schemas/%1$s/%2$s/access-group", namespace, slug],
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -88,12 +88,12 @@ module Scalar
         class WithRawResponse
           # @see Scalar::Resources::Schemas::AccessGroup#create
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def create(...) = @_target.create(...)
 
           # @see Scalar::Resources::Schemas::AccessGroup#delete
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def delete(...) = @_target.delete(...)
 
           # @api private

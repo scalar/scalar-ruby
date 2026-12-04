@@ -13,7 +13,7 @@ module Scalar
         # @param role [Symbol, Scalar::Models::Teams::Role]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::MemberUpdateParams
         def update(uid, params)
@@ -22,7 +22,7 @@ module Scalar
             method: :patch,
             path: ["v1/teams/members/%1$s", uid],
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -52,14 +52,14 @@ module Scalar
         # @param uid [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::MemberDeleteParams
         def delete(uid, params = {})
           @client.request(
             method: :delete,
             path: ["v1/teams/members/%1$s", uid],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: params[:request_options]
           )
         end
@@ -87,7 +87,7 @@ module Scalar
         class WithRawResponse
           # @see Scalar::Resources::Teams::Members#update
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def update(...) = @_target.update(...)
 
           # @see Scalar::Resources::Teams::Members#list
@@ -97,7 +97,7 @@ module Scalar
 
           # @see Scalar::Resources::Teams::Members#delete
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def delete(...) = @_target.delete(...)
 
           # @api private

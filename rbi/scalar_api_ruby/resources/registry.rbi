@@ -38,7 +38,7 @@ module Scalar
           access_group_slug: String,
           namespace: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def create_api_document_access_group(
         # Path param
@@ -83,7 +83,7 @@ module Scalar
           slug: String,
           namespace: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete_api_document(slug, namespace:, request_options: {})
       end
@@ -95,7 +95,7 @@ module Scalar
           access_group_slug: String,
           namespace: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete_api_document_access_group(
         # Path param
@@ -115,7 +115,7 @@ module Scalar
           namespace: String,
           slug: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete_api_document_version(
         semver,
@@ -189,7 +189,7 @@ module Scalar
           ruleset: String,
           title: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def update_api_document(
         # Path param
@@ -283,7 +283,7 @@ module Scalar
             access_group_slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def create_api_document_access_group(
           # Path param
@@ -328,7 +328,7 @@ module Scalar
             slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete_api_document(slug, namespace:, request_options: {})
         end
@@ -340,7 +340,7 @@ module Scalar
             access_group_slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete_api_document_access_group(
           # Path param
@@ -360,7 +360,7 @@ module Scalar
             namespace: String,
             slug: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete_api_document_version(
           semver,
@@ -435,7 +435,7 @@ module Scalar
             ruleset: String,
             title: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def update_api_document(
           # Path param

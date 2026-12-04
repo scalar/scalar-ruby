@@ -55,7 +55,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::SchemaUpdateParams
       def update(slug, params)
@@ -68,7 +68,7 @@ module Scalar
           method: :patch,
           path: ["v1/schemas/%1$s/%2$s", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -100,7 +100,7 @@ module Scalar
       # @param namespace [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::SchemaDeleteParams
       def delete(slug, params)
@@ -112,7 +112,7 @@ module Scalar
         @client.request(
           method: :delete,
           path: ["v1/schemas/%1$s/%2$s", namespace, slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -153,7 +153,7 @@ module Scalar
 
         # @see Scalar::Resources::Schemas#update
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def update(...) = @_target.update(...)
 
         # @see Scalar::Resources::Schemas#list
@@ -163,7 +163,7 @@ module Scalar
 
         # @see Scalar::Resources::Schemas#delete
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete(...) = @_target.delete(...)
 
         # @api private
