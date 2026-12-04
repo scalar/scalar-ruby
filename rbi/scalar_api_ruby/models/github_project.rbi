@@ -67,6 +67,12 @@ module Scalar
       sig { returns(String) }
       attr_accessor :user_info_hook_url
 
+      sig { returns(T.nilable(String)) }
+      attr_reader :privacy_revision
+
+      sig { params(privacy_revision: String).void }
+      attr_writer :privacy_revision
+
       sig { returns(T.nilable(Scalar::GithubProjectRepository)) }
       attr_reader :repository
 
@@ -106,6 +112,7 @@ module Scalar
           uid: String,
           updated_at: Integer,
           user_info_hook_url: String,
+          privacy_revision: String,
           repository: T.nilable(Scalar::GithubProjectRepository::OrHash),
           typesense_id: Float,
           user_info_hook_secret_uid: T.nilable(String)
@@ -130,6 +137,7 @@ module Scalar
         uid:,
         updated_at:,
         user_info_hook_url:,
+        privacy_revision: nil,
         repository: nil,
         typesense_id: nil,
         user_info_hook_secret_uid: nil
@@ -157,6 +165,7 @@ module Scalar
             uid: String,
             updated_at: Integer,
             user_info_hook_url: String,
+            privacy_revision: String,
             repository: T.nilable(Scalar::GithubProjectRepository),
             typesense_id: Float,
             user_info_hook_secret_uid: T.nilable(String)

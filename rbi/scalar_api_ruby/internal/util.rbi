@@ -123,6 +123,31 @@ module Scalar
         end
 
         # @api private
+        #
+        # The URL as the SDK prints it, without its `user:password@` part or the values of its
+        # query-carried credentials.
+        sig { params(url: T.nilable(URI::Generic)).returns(T.nilable(URI::Generic)) }
+        def printable_url(url)
+        end
+
+        # @api private
+        #
+        # The URL without its `user:password@` part.
+        sig { params(url: T.nilable(URI::Generic)).returns(T.nilable(URI::Generic)) }
+        def redact_userinfo(url)
+        end
+
+        # @api private
+        #
+        # The URL with the value of every query parameter named in `keys` replaced.
+        sig do
+          params(url: T.nilable(URI::Generic), keys: T::Array[String])
+            .returns(T.nilable(URI::Generic))
+        end
+        def redact_query(url, keys)
+        end
+
+        # @api private
         sig { params(path: T.any(String, Integer)).returns(String) }
         def encode_path(path)
         end

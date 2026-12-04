@@ -49,6 +49,15 @@ module Scalar
 
       def self?.uri_origin: (URI::Generic uri) -> String
 
+      def self?.printable_url: (URI::Generic? url) -> URI::Generic?
+
+      def self?.redact_userinfo: (URI::Generic? url) -> URI::Generic?
+
+      def self?.redact_query: (
+        URI::Generic? url,
+        ::Array[String] keys
+      ) -> URI::Generic?
+
       def self?.encode_path: (String | Integer path) -> String
 
       def self?.interpolate_path: (String | ::Array[String] path) -> String

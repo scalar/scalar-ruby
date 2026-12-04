@@ -1,7 +1,12 @@
 module Scalar
   module Models
     type active_deployment =
-      { domain: String, published_at: Integer, uid: String }
+      {
+        domain: String,
+        published_at: Integer,
+        uid: String,
+        search_for_agents_enabled: bool
+      }
 
     class ActiveDeployment < Scalar::Internal::Type::BaseModel
       attr_accessor domain: String
@@ -10,13 +15,23 @@ module Scalar
 
       attr_accessor uid: String
 
+      attr_reader search_for_agents_enabled: bool?
+
+      def search_for_agents_enabled=: (bool) -> bool
+
       def initialize: (
         domain: String,
         published_at: Integer,
-        uid: String
+        uid: String,
+        ?search_for_agents_enabled: bool
       ) -> void
 
-      def to_hash: -> { domain: String, published_at: Integer, uid: String }
+      def to_hash: -> {
+        domain: String,
+        published_at: Integer,
+        uid: String,
+        search_for_agents_enabled: bool
+      }
     end
   end
 end

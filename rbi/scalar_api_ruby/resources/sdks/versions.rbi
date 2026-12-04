@@ -14,7 +14,7 @@ module Scalar
             version: String,
             api_version: T.anything,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def create(
           uid,
@@ -40,14 +40,60 @@ module Scalar
             version: String,
             uid: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def delete(version, uid:, request_options: {})
+        end
+
+        # This resource's methods that send a request, each returning a
+        # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+        # Call `parse` on it for the value the ordinary method returns.
+        sig { returns(Scalar::Resources::Sdks::Versions::WithRawResponse) }
+        def with_raw_response
         end
 
         # @api private
         sig { params(client: Scalar::Client).returns(T.attached_class) }
         def self.new(client:)
+        end
+
+        # The methods of {Scalar::Resources::Sdks::Versions} that send a request, each
+        # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+        # headers. Call `parse` on it for the value the ordinary method returns.
+        class WithRawResponse
+          # See {Scalar::Resources::Sdks::Versions#create}.
+          sig do
+            params(
+              uid: String,
+              version: String,
+              api_version: T.anything,
+              request_options: Scalar::RequestOptions::OrHash
+            ).returns(Scalar::Internal::RawResponse[NilClass])
+          end
+          def create(
+            uid,
+            version:,
+            # Removed. A request that carries it is refused with a 400.
+            api_version: nil,
+            request_options: {}
+          )
+          end
+
+          # See {Scalar::Resources::Sdks::Versions#delete}.
+          sig do
+            params(
+              version: String,
+              uid: String,
+              request_options: Scalar::RequestOptions::OrHash
+            ).returns(Scalar::Internal::RawResponse[NilClass])
+          end
+          def delete(version, uid:, request_options: {})
+          end
+
+          # @api private
+          sig { params(client: Scalar::Client).returns(T.attached_class) }
+          def self.new(client:)
+          end
         end
       end
     end

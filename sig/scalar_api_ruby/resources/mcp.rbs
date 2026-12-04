@@ -3,7 +3,15 @@ module Scalar
     class Mcp
       attr_reader servers: Scalar::Resources::Mcp::Servers
 
+      def with_raw_response: -> Scalar::Resources::Mcp::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        attr_reader servers: Scalar::Resources::Mcp::Servers::WithRawResponse
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end

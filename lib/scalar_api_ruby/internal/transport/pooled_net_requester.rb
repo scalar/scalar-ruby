@@ -256,6 +256,10 @@ module Scalar
             end
 
           _, response = enum.next
+          # The URL this hop requested, so `RawResponse#url` is the URL as sent on every Ruby: before
+          # 3.3, `Net::HTTP` drops a `user:password@` part from the request it sends, and so from the
+          # `uri` it hands the response.
+          response.uri = url
           body =
             Scalar::Internal::Util.fused_enum(enum, external: true) do
               finished = true
