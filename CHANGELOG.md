@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.4.0](https://github.com/scalar/scalar-ruby/compare/v0.3.0...v0.4.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 36 breaking changes to the SDK surface.
+    - return-typing `DELETE v1/access-groups/{p}` — untyped payload on one side, no payload on the other (review: direction-dependent; read the hunk)
+    - return-typing `DELETE v1/access-groups/{p}/domains` — untyped payload on one side, no payload on the other (review: direction-dependent; read the hunk)
+    - return-typing `DELETE v1/apis/{p}/{p}` — untyped payload on one side, no payload on the other (review: direction-dependent; read the hunk)
+    - …and 33 more breaking changes (see the commit body)
+* **api:** request-shape POST v1/docs/{p}/publish.commitSha — union on one side only (review: direction-dependent; read the hunk)
+
+### Features
+
+* **api:** update enum-values `POST v1/docs.provider` (+2 more changes) ([b057589](https://github.com/scalar/scalar-ruby/commit/b057589aeb094c424fa5f03bb3ee1f3c82850b3e))
+* **api:** update SDK surface (2 changes) ([129ef8b](https://github.com/scalar/scalar-ruby/commit/129ef8b240223f8facd021e412c999ce45cc1739))
+* **api:** update SDK surface (36 changes) ([e368d55](https://github.com/scalar/scalar-ruby/commit/e368d550521f0be51c29f20d8e1bba72c8f865dc))
+
+
+### Chores
+
+* **api:** update generated SDK content ([f83fedb](https://github.com/scalar/scalar-ruby/commit/f83fedb6b326bc57022b692065ef0c01f66a4625))
+
 ## [0.3.0](https://github.com/scalar/scalar-ruby/compare/v0.2.0...v0.3.0) (2026-11-25)
 
 
