@@ -35,6 +35,8 @@ module Scalar
           blank: T::Boolean,
           github_repository:
             Scalar::ScalarDocCreateProjectParams::GithubRepository::OrHash,
+          gitlab_repository:
+            Scalar::ScalarDocCreateProjectParams::GitlabRepository::OrHash,
           is_private: T::Boolean,
           slug: String,
           request_options: Scalar::RequestOptions::OrHash
@@ -46,6 +48,7 @@ module Scalar
         bitbucket_repository: nil,
         blank: nil,
         github_repository: nil,
+        gitlab_repository: nil,
         is_private: nil,
         slug: nil,
         request_options: {}
@@ -261,6 +264,8 @@ module Scalar
             blank: T::Boolean,
             github_repository:
               Scalar::ScalarDocCreateProjectParams::GithubRepository::OrHash,
+            gitlab_repository:
+              Scalar::ScalarDocCreateProjectParams::GitlabRepository::OrHash,
             is_private: T::Boolean,
             slug: String,
             request_options: Scalar::RequestOptions::OrHash
@@ -272,6 +277,7 @@ module Scalar
           bitbucket_repository: nil,
           blank: nil,
           github_repository: nil,
+          gitlab_repository: nil,
           is_private: nil,
           slug: nil,
           request_options: {}

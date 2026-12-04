@@ -986,7 +986,7 @@ Create a docs project. Omit `provider` to have Scalar host the repository.
 | Response | [`DocsProject`](././lib/scalar_api_ruby/models/docs_project.rb) |
 
 ```ruby
-response = client.scalar_docs.create_project({ name: "Acme Documentation", provider: "forgejo", bitbucket_repository: { "workspaceUuid" => "{12345678-1234-4234-8234-123456789abc}", "repoUuid" => "{abcdef01-1234-4234-8234-123456789abc}" }, blank: true, github_repository: { "installationId" => 84, "repoId" => 123456789 }, is_private: false, slug: "acme-api" })
+response = client.scalar_docs.create_project({ name: "Acme Documentation", provider: "forgejo", bitbucket_repository: { "workspaceUuid" => "{12345678-1234-4234-8234-123456789abc}", "repoUuid" => "{abcdef01-1234-4234-8234-123456789abc}" }, blank: true, github_repository: { "installationId" => 84, "repoId" => 123456789 }, gitlab_repository: { "id" => 278964 }, is_private: false, slug: "acme-api" })
 
 puts response.inspect
 ```

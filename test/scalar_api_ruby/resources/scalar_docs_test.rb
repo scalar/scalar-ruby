@@ -64,6 +64,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
         },
         blank: true,
         github_repository: {"installationId" => 84, "repoId" => 123456789},
+        gitlab_repository: {"id" => 278964},
         is_private: false,
         slug: "acme-api"
       }

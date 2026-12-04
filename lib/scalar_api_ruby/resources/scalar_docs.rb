@@ -31,13 +31,14 @@ module Scalar
 
       # Create a docs project. Omit `provider` to have Scalar host the repository.
       #
-      # @overload create_project(name:, provider:, bitbucket_repository: nil, blank: nil, github_repository: nil, is_private: nil, slug: nil, request_options: {})
+      # @overload create_project(name:, provider:, bitbucket_repository: nil, blank: nil, github_repository: nil, gitlab_repository: nil, is_private: nil, slug: nil, request_options: {})
       #
       # @param name [String]
       # @param provider [Symbol, Scalar::Models::ScalarDocCreateProjectParams::Provider]
       # @param bitbucket_repository [Scalar::Models::ScalarDocCreateProjectParams::BitbucketRepository]
       # @param blank [Boolean]
       # @param github_repository [Scalar::Models::ScalarDocCreateProjectParams::GithubRepository]
+      # @param gitlab_repository [Scalar::Models::ScalarDocCreateProjectParams::GitlabRepository]
       # @param is_private [Boolean]
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
