@@ -42,7 +42,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleCreateRulesetAccessGroupParams
       def create_ruleset_access_group(slug, params)
@@ -55,7 +55,7 @@ module Scalar
           method: :post,
           path: ["v1/rulesets/%1$s/%2$s/access-group", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -68,7 +68,7 @@ module Scalar
       # @param namespace [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleDeleteRulesetParams
       def delete_ruleset(slug, params)
@@ -80,7 +80,7 @@ module Scalar
         @client.request(
           method: :delete,
           path: ["v1/rulesets/%1$s/%2$s", namespace, slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -97,7 +97,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleDeleteRulesetAccessGroupParams
       def delete_ruleset_access_group(slug, params)
@@ -110,7 +110,7 @@ module Scalar
           method: :delete,
           path: ["v1/rulesets/%1$s/%2$s/access-group", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -180,7 +180,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleUpdateRulesetParams
       def update_ruleset(path_slug, params)
@@ -193,7 +193,7 @@ module Scalar
           method: :patch,
           path: ["v1/rulesets/%1$s/%2$s", path_namespace, path_slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -226,17 +226,17 @@ module Scalar
 
         # @see Scalar::Resources::Rules#create_ruleset_access_group
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def create_ruleset_access_group(...) = @_target.create_ruleset_access_group(...)
 
         # @see Scalar::Resources::Rules#delete_ruleset
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete_ruleset(...) = @_target.delete_ruleset(...)
 
         # @see Scalar::Resources::Rules#delete_ruleset_access_group
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete_ruleset_access_group(...) = @_target.delete_ruleset_access_group(...)
 
         # @see Scalar::Resources::Rules#list_rulesets
@@ -251,7 +251,7 @@ module Scalar
 
         # @see Scalar::Resources::Rules#update_ruleset
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def update_ruleset(...) = @_target.update_ruleset(...)
 
         # @api private

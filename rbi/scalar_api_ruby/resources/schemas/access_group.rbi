@@ -12,7 +12,7 @@ module Scalar
             access_group_slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def create(
           # Path param
@@ -32,7 +32,7 @@ module Scalar
             access_group_slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def delete(
           # Path param
@@ -70,7 +70,7 @@ module Scalar
               access_group_slug: String,
               namespace: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def create(
             # Path param
@@ -90,7 +90,7 @@ module Scalar
               access_group_slug: String,
               namespace: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def delete(
             # Path param

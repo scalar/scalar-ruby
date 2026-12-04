@@ -54,7 +54,7 @@ module Scalar
         # @param uid [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Sdks::RepositoryUnlinkParams
         def unlink(language, params)
@@ -66,7 +66,7 @@ module Scalar
           @client.request(
             method: :delete,
             path: ["v1/sdks/%1$s/repositories/%2$s", uid, language],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -99,7 +99,7 @@ module Scalar
         #
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Sdks::RepositoryUpdatePublishingParams
         def update_publishing(language, params)
@@ -112,7 +112,7 @@ module Scalar
             method: :post,
             path: ["v1/sdks/%1$s/repositories/%2$s/publishing", uid, language],
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -145,12 +145,12 @@ module Scalar
 
           # @see Scalar::Resources::Sdks::Repositories#unlink
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def unlink(...) = @_target.unlink(...)
 
           # @see Scalar::Resources::Sdks::Repositories#update_publishing
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def update_publishing(...) = @_target.update_publishing(...)
 
           # @api private

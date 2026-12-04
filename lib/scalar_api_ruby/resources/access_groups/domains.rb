@@ -14,7 +14,7 @@ module Scalar
         # @param domain [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::AccessGroups::DomainCreateParams
         def create(slug, params)
@@ -23,7 +23,7 @@ module Scalar
             method: :post,
             path: ["v1/access-groups/%1$s/domains", slug],
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -37,7 +37,7 @@ module Scalar
         # @param domain [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::AccessGroups::DomainDeleteParams
         def delete(slug, params)
@@ -46,7 +46,7 @@ module Scalar
             method: :delete,
             path: ["v1/access-groups/%1$s/domains", slug],
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -74,12 +74,12 @@ module Scalar
         class WithRawResponse
           # @see Scalar::Resources::AccessGroups::Domains#create
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def create(...) = @_target.create(...)
 
           # @see Scalar::Resources::AccessGroups::Domains#delete
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def delete(...) = @_target.delete(...)
 
           # @api private

@@ -12,7 +12,7 @@ module Scalar
             slug: String,
             domain: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def create(slug, domain:, request_options: {})
         end
@@ -24,7 +24,7 @@ module Scalar
             slug: String,
             domain: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def delete(slug, domain:, request_options: {})
         end
@@ -53,7 +53,7 @@ module Scalar
               slug: String,
               domain: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def create(slug, domain:, request_options: {})
           end
@@ -64,7 +64,7 @@ module Scalar
               slug: String,
               domain: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def delete(slug, domain:, request_options: {})
           end

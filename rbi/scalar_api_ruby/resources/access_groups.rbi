@@ -45,7 +45,7 @@ module Scalar
           name: String,
           body_slug: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def update(path_slug, name: nil, body_slug: nil, request_options: {})
       end
@@ -56,7 +56,7 @@ module Scalar
         params(
           slug: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete(slug, request_options: {})
       end
@@ -120,7 +120,7 @@ module Scalar
             name: String,
             body_slug: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def update(path_slug, name: nil, body_slug: nil, request_options: {})
         end
@@ -130,7 +130,7 @@ module Scalar
           params(
             slug: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete(slug, request_options: {})
         end

@@ -18,7 +18,7 @@ module Scalar
         access_group_slug: String,
         namespace: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def create_api_document_version: (
         String slug,
@@ -33,21 +33,21 @@ module Scalar
         String slug,
         namespace: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def delete_api_document_access_group: (
         String slug,
         access_group_slug: String,
         namespace: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def delete_api_document_version: (
         String semver,
         namespace: String,
         slug: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def list_all_api_documents: (
         ?request_options: Scalar::request_opts
@@ -80,7 +80,7 @@ module Scalar
         ?ruleset: String,
         ?title: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def update_api_document_version: (
         String semver,
@@ -112,7 +112,7 @@ module Scalar
           access_group_slug: String,
           namespace: String,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def create_api_document_version: (
           String slug,
@@ -127,21 +127,21 @@ module Scalar
           String slug,
           namespace: String,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def delete_api_document_access_group: (
           String slug,
           access_group_slug: String,
           namespace: String,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def delete_api_document_version: (
           String semver,
           namespace: String,
           slug: String,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def list_all_api_documents: (
           ?request_options: Scalar::request_opts
@@ -174,7 +174,7 @@ module Scalar
           ?ruleset: String,
           ?title: String,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def update_api_document_version: (
           String semver,

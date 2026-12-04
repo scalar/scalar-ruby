@@ -88,7 +88,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::SdkUpdateParams
       def update(uid, params = {})
@@ -97,7 +97,7 @@ module Scalar
           method: :patch,
           path: ["v1/sdks/%1$s", uid],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -136,14 +136,14 @@ module Scalar
       # @param uid [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::SdkDeleteParams
       def delete(uid, params = {})
         @client.request(
           method: :delete,
           path: ["v1/sdks/%1$s", uid],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: params[:request_options]
         )
       end
@@ -219,7 +219,7 @@ module Scalar
 
         # @see Scalar::Resources::Sdks#update
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def update(...) = @_target.update(...)
 
         # @see Scalar::Resources::Sdks#list
@@ -229,7 +229,7 @@ module Scalar
 
         # @see Scalar::Resources::Sdks#delete
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete(...) = @_target.delete(...)
 
         # @see Scalar::Resources::Sdks#build

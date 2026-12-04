@@ -79,7 +79,7 @@ module Scalar
         # @param slug [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Schemas::VersionDeleteParams
         def delete(semver, params)
@@ -95,7 +95,7 @@ module Scalar
           @client.request(
             method: :delete,
             path: ["v1/schemas/%1$s/%2$s/version/%3$s", namespace, slug, semver],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -133,7 +133,7 @@ module Scalar
 
           # @see Scalar::Resources::Schemas::Version#delete
           #
-          # @return [Scalar::Internal::RawResponse<Object>]
+          # @return [Scalar::Internal::RawResponse<nil>]
           def delete(...) = @_target.delete(...)
 
           # @api private

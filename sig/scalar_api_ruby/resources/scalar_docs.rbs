@@ -25,7 +25,7 @@ module Scalar
       def delete_project: (
         String slug,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def list_guides: (
         ?request_options: Scalar::request_opts
@@ -80,7 +80,7 @@ module Scalar
         ?login_portal_uid: Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid,
         ?name: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def update_project_config: (
         String slug,
@@ -121,7 +121,7 @@ module Scalar
         def delete_project: (
           String slug,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def list_guides: (
           ?request_options: Scalar::request_opts
@@ -176,7 +176,7 @@ module Scalar
           ?login_portal_uid: Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid,
           ?name: String,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def update_project_config: (
           String slug,

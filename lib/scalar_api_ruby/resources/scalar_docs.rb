@@ -64,14 +64,14 @@ module Scalar
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::ScalarDocDeleteProjectParams
       def delete_project(slug, params = {})
         @client.request(
           method: :delete,
           path: ["v1/docs/%1$s", slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: params[:request_options]
         )
       end
@@ -260,7 +260,7 @@ module Scalar
       # @param name [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::ScalarDocUpdateProjectParams
       def update_project(slug, params = {})
@@ -269,7 +269,7 @@ module Scalar
           method: :patch,
           path: ["v1/docs/%1$s", slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -335,7 +335,7 @@ module Scalar
 
         # @see Scalar::Resources::ScalarDocs#delete_project
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete_project(...) = @_target.delete_project(...)
 
         # @see Scalar::Resources::ScalarDocs#list_guides
@@ -380,7 +380,7 @@ module Scalar
 
         # @see Scalar::Resources::ScalarDocs#update_project
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def update_project(...) = @_target.update_project(...)
 
         # @see Scalar::Resources::ScalarDocs#update_project_config

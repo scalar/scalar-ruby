@@ -10,7 +10,7 @@ module Scalar
           params(
             uid: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def cancel(uid, request_options: {})
         end
@@ -21,7 +21,7 @@ module Scalar
             email: String,
             role: Scalar::Teams::Role::OrSymbol,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def member(email:, role:, request_options: {})
         end
@@ -31,7 +31,7 @@ module Scalar
           params(
             uid: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def resend(uid, request_options: {})
         end
@@ -57,7 +57,7 @@ module Scalar
             params(
               uid: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def cancel(uid, request_options: {})
           end
@@ -68,7 +68,7 @@ module Scalar
               email: String,
               role: Scalar::Teams::Role::OrSymbol,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def member(email:, role:, request_options: {})
           end
@@ -78,7 +78,7 @@ module Scalar
             params(
               uid: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def resend(uid, request_options: {})
           end

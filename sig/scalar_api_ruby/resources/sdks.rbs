@@ -29,14 +29,14 @@ module Scalar
         ?slug: String,
         ?title: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def list: (
         ?limit: Integer,
         ?request_options: Scalar::request_opts
       ) -> Scalar::Models::SdkListResponse
 
-      def delete: (String uid, ?request_options: Scalar::request_opts) -> top
+      def delete: (String uid, ?request_options: Scalar::request_opts) -> nil
 
       def build: (
         String uid,
@@ -79,7 +79,7 @@ module Scalar
           ?slug: String,
           ?title: String,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def list: (
           ?limit: Integer,
@@ -89,7 +89,7 @@ module Scalar
         def delete: (
           String uid,
           ?request_options: Scalar::request_opts
-        ) -> Scalar::Internal::RawResponse[top]
+        ) -> Scalar::Internal::RawResponse[nil]
 
         def build: (
           String uid,

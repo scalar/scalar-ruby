@@ -46,7 +46,7 @@ module Scalar
           is_private: T::Boolean,
           title: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def update(
         # Path param
@@ -79,7 +79,7 @@ module Scalar
           slug: String,
           namespace: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete(slug, namespace:, request_options: {})
       end
@@ -142,7 +142,7 @@ module Scalar
             is_private: T::Boolean,
             title: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def update(
           # Path param
@@ -175,7 +175,7 @@ module Scalar
             slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete(slug, namespace:, request_options: {})
         end

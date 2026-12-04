@@ -34,7 +34,7 @@ module Scalar
           access_group_slug: String,
           namespace: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def create_ruleset_access_group(
         # Path param
@@ -53,7 +53,7 @@ module Scalar
           slug: String,
           namespace: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete_ruleset(slug, namespace:, request_options: {})
       end
@@ -65,7 +65,7 @@ module Scalar
           access_group_slug: String,
           namespace: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def delete_ruleset_access_group(
         # Path param
@@ -110,7 +110,7 @@ module Scalar
           body_slug: String,
           title: String,
           request_options: Scalar::RequestOptions::OrHash
-        ).returns(T.anything)
+        ).returns(NilClass)
       end
       def update_ruleset(
         # Path param
@@ -177,7 +177,7 @@ module Scalar
             access_group_slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def create_ruleset_access_group(
           # Path param
@@ -196,7 +196,7 @@ module Scalar
             slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete_ruleset(slug, namespace:, request_options: {})
         end
@@ -208,7 +208,7 @@ module Scalar
             access_group_slug: String,
             namespace: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def delete_ruleset_access_group(
           # Path param
@@ -253,7 +253,7 @@ module Scalar
             body_slug: String,
             title: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(Scalar::Internal::RawResponse[T.anything])
+          ).returns(Scalar::Internal::RawResponse[NilClass])
         end
         def update_ruleset(
           # Path param

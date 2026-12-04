@@ -44,7 +44,7 @@ module Scalar
             language: Scalar::Sdks::RepositoryUnlinkParams::Language::OrSymbol,
             uid: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def unlink(language, uid:, request_options: {})
         end
@@ -67,7 +67,7 @@ module Scalar
             tag: String,
             tap_repo: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def update_publishing(
           # Path param
@@ -149,7 +149,7 @@ module Scalar
                 Scalar::Sdks::RepositoryUnlinkParams::Language::OrSymbol,
               uid: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def unlink(language, uid:, request_options: {})
           end
@@ -172,7 +172,7 @@ module Scalar
               tag: String,
               tap_repo: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def update_publishing(
             # Path param

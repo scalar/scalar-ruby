@@ -649,7 +649,13 @@ module Scalar
               page.new(client: client, req: req, headers: headers, page_data: decoded)
             else
               unwrapped = Scalar::Internal::Util.dig(decoded, unwrap)
-              Scalar::Internal::Type::Converter.coerce(model, unwrapped)
+              # `NilClass` is also the model of a method with nothing to decode, whose body, if the
+              # server sent one anyway, is dropped rather than returned.
+              if NilClass.equal?(model)
+                nil
+              else
+                Scalar::Internal::Type::Converter.coerce(model, unwrapped)
+              end
             end
           end
           # A copy `with_raw_response` made hands back the status and headers and defers the value to
@@ -697,8 +703,10 @@ module Scalar
         #
         # @return [String]
         def inspect
+          # `inspect` reaches logs and consoles, so the base URL shows without its credentials.
+          shown = Scalar::Internal::Util.printable_url(@base_url)
           # rubocop:disable-next Layout/LineLength
-          "#<#{self.class.name}:0x#{object_id.to_s(16)} base_url=#{@base_url} max_retries=#{@max_retries} timeout=#{@timeout}>"
+          "#<#{self.class.name}:0x#{object_id.to_s(16)} base_url=#{shown} max_retries=#{@max_retries} timeout=#{@timeout}>"
         end
 
         define_sorbet_constant!(:RequestComponents) do

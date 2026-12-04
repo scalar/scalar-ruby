@@ -50,7 +50,7 @@ module Scalar
             namespace: String,
             slug: String,
             request_options: Scalar::RequestOptions::OrHash
-          ).returns(T.anything)
+          ).returns(NilClass)
         end
         def delete(semver, namespace:, slug:, request_options: {})
         end
@@ -118,7 +118,7 @@ module Scalar
               namespace: String,
               slug: String,
               request_options: Scalar::RequestOptions::OrHash
-            ).returns(Scalar::Internal::RawResponse[T.anything])
+            ).returns(Scalar::Internal::RawResponse[NilClass])
           end
           def delete(semver, namespace:, slug:, request_options: {})
           end

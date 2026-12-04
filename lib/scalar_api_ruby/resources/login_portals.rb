@@ -55,7 +55,7 @@ module Scalar
       # @param title [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::LoginPortalUpdateParams
       def update(slug, params = {})
@@ -64,7 +64,7 @@ module Scalar
           method: :patch,
           path: ["v1/login-portals/%1$s", slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -94,14 +94,14 @@ module Scalar
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::LoginPortalDeleteParams
       def delete(slug, params = {})
         @client.request(
           method: :delete,
           path: ["v1/login-portals/%1$s", slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: params[:request_options]
         )
       end
@@ -139,7 +139,7 @@ module Scalar
 
         # @see Scalar::Resources::LoginPortals#update
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def update(...) = @_target.update(...)
 
         # @see Scalar::Resources::LoginPortals#list
@@ -149,7 +149,7 @@ module Scalar
 
         # @see Scalar::Resources::LoginPortals#delete
         #
-        # @return [Scalar::Internal::RawResponse<Object>]
+        # @return [Scalar::Internal::RawResponse<nil>]
         def delete(...) = @_target.delete(...)
 
         # @api private
