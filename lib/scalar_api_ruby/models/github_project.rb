@@ -103,6 +103,11 @@ module Scalar
       #   @return [Scalar::Models::GithubProjectRepository, nil]
       optional :repository, -> { Scalar::GithubProjectRepository }, nil?: true
 
+      # @!attribute sign_in_expiry_seconds
+      #
+      #   @return [Integer, nil]
+      optional :sign_in_expiry_seconds, Integer, api_name: :signInExpirySeconds, nil?: true
+
       # @!attribute typesense_id
       #
       #   @return [Float, nil]
@@ -113,7 +118,7 @@ module Scalar
       #   @return [String, nil]
       optional :user_info_hook_secret_uid, String, api_name: :userInfoHookSecretUid, nil?: true
 
-      # @!method initialize(access_groups:, active_deployment:, active_theme_id:, agent_enabled:, analytics_enabled:, chat_insights_enabled:, created_at:, is_private:, last_published:, last_published_uid:, login_portal_uid:, name:, publish_message:, publish_status:, slug:, uid:, updated_at:, user_info_hook_url:, privacy_revision: nil, repository: nil, typesense_id: nil, user_info_hook_secret_uid: nil)
+      # @!method initialize(access_groups:, active_deployment:, active_theme_id:, agent_enabled:, analytics_enabled:, chat_insights_enabled:, created_at:, is_private:, last_published:, last_published_uid:, login_portal_uid:, name:, publish_message:, publish_status:, slug:, uid:, updated_at:, user_info_hook_url:, privacy_revision: nil, repository: nil, sign_in_expiry_seconds: nil, typesense_id: nil, user_info_hook_secret_uid: nil)
       #   @param access_groups [Object]
       #   @param active_deployment [Scalar::Models::ActiveDeployment, nil]
       #   @param active_theme_id [String]
@@ -134,6 +139,7 @@ module Scalar
       #   @param user_info_hook_url [String]
       #   @param privacy_revision [String]
       #   @param repository [Scalar::Models::GithubProjectRepository, nil]
+      #   @param sign_in_expiry_seconds [Integer, nil]
       #   @param typesense_id [Float]
       #   @param user_info_hook_secret_uid [String, nil]
     end
