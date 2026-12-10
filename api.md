@@ -986,7 +986,7 @@ Create a docs project. Omit `provider` to have Scalar host the repository.
 | Response | [`DocsProject`](././lib/scalar_api_ruby/models/docs_project.rb) |
 
 ```ruby
-response = client.scalar_docs.create_project({ name: "Acme Documentation", provider: "forgejo", bitbucket_repository: { "workspaceUuid" => "{12345678-1234-4234-8234-123456789abc}", "repoUuid" => "{abcdef01-1234-4234-8234-123456789abc}" }, blank: true, github_repository: { "installationId" => 84, "repoId" => 123456789 }, is_private: false, slug: "acme-api" })
+response = client.scalar_docs.create_project({ name: "Acme Documentation", provider: "forgejo", bitbucket_repository: { "workspaceUuid" => "{12345678-1234-4234-8234-123456789abc}", "repoUuid" => "{abcdef01-1234-4234-8234-123456789abc}" }, blank: true, github_repository: { "installationId" => 84, "repoId" => 123456789 }, gitlab_repository: { "id" => 278964 }, is_private: false, slug: "acme-api" })
 
 puts response.inspect
 ```
@@ -1044,7 +1044,7 @@ Start a build and deploy. The returned `publishUid` identifies the publish recor
 | Response | [`ScalarDocPublishProjectResponse`](././lib/scalar_api_ruby/models/scalar_doc_publish_project_response.rb) |
 
 ```ruby
-response = client.scalar_docs.publish_project("acme-docs", { commit_sha: "0123456789abcdef0123456789abcdef01234567", config_path: "scalar.config.json", preview: false })
+response = client.scalar_docs.publish_project("acme-docs", { commit_sha: "", config_path: "scalar.config.json", preview: false })
 
 puts response.inspect
 ```

@@ -55,7 +55,7 @@ module Scalar
       # @param title [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::LoginPortalUpdateParams
       def update(slug, params = {})
@@ -64,7 +64,7 @@ module Scalar
           method: :patch,
           path: ["v1/login-portals/%1$s", slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -94,16 +94,26 @@ module Scalar
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::LoginPortalDeleteParams
       def delete(slug, params = {})
         @client.request(
           method: :delete,
           path: ["v1/login-portals/%1$s", slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: params[:request_options]
         )
+      end
+
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::LoginPortals::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::LoginPortals::WithRawResponse.new(client: @client.raw_response_client)
       end
 
       # @api private
@@ -111,6 +121,43 @@ module Scalar
       # @param client [Scalar::Client]
       def initialize(client:)
         @client = client
+      end
+
+      # The methods of {Scalar::Resources::LoginPortals} that send a request, each
+      # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+      # headers. Call `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @see Scalar::Resources::LoginPortals#create
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::UID>]
+        def create(...) = @_target.create(...)
+
+        # @see Scalar::Resources::LoginPortals#retrieve
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::LoginPortalRetrieveResponse>]
+        def retrieve(...) = @_target.retrieve(...)
+
+        # @see Scalar::Resources::LoginPortals#update
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def update(...) = @_target.update(...)
+
+        # @see Scalar::Resources::LoginPortals#list
+        #
+        # @return [Scalar::Internal::RawResponse<Array<Scalar::Models::LoginPortal>>]
+        def list(...) = @_target.list(...)
+
+        # @see Scalar::Resources::LoginPortals#delete
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def delete(...) = @_target.delete(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::LoginPortals.new(client: client)
+        end
       end
     end
   end

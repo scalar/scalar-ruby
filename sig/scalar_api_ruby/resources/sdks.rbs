@@ -29,14 +29,14 @@ module Scalar
         ?slug: String,
         ?title: String,
         ?request_options: Scalar::request_opts
-      ) -> top
+      ) -> nil
 
       def list: (
         ?limit: Integer,
         ?request_options: Scalar::request_opts
       ) -> Scalar::Models::SdkListResponse
 
-      def delete: (String uid, ?request_options: Scalar::request_opts) -> top
+      def delete: (String uid, ?request_options: Scalar::request_opts) -> nil
 
       def build: (
         String uid,
@@ -46,7 +46,61 @@ module Scalar
         ?request_options: Scalar::request_opts
       ) -> Scalar::Models::SdkBuildResponse
 
+      def with_raw_response: -> Scalar::Resources::Sdks::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        attr_reader versions: Scalar::Resources::Sdks::Versions::WithRawResponse
+
+        attr_reader repositories: Scalar::Resources::Sdks::Repositories::WithRawResponse
+
+        def create: (
+          api_uid: String,
+          ?class_name: String,
+          ?config: String,
+          ?languages: ::Array[Scalar::Models::SdkCreateParams::language],
+          ?slug: String,
+          ?title: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::UID]
+
+        def retrieve: (
+          String uid,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::Sdk]
+
+        def update: (
+          String uid,
+          ?api_uid: String?,
+          ?api_version: top,
+          ?config: String,
+          ?is_private: bool,
+          ?slug: String,
+          ?title: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[nil]
+
+        def list: (
+          ?limit: Integer,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::Models::SdkListResponse]
+
+        def delete: (
+          String uid,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[nil]
+
+        def build: (
+          String uid,
+          ?custom_code_ref: String,
+          ?languages: ::Array[Scalar::Models::SdkBuildParams::language],
+          ?version: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::Models::SdkBuildResponse]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end

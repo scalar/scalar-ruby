@@ -43,11 +43,43 @@ module Scalar
         )
       end
 
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::Authentication::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::Authentication::WithRawResponse.new(client: @client.raw_response_client)
+      end
+
       # @api private
       #
       # @param client [Scalar::Client]
       def initialize(client:)
         @client = client
+      end
+
+      # The methods of {Scalar::Resources::Authentication} that send a request, each
+      # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+      # headers. Call `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @see Scalar::Resources::Authentication#exchange_personal_token
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::AuthenticationExchangePersonalTokenResponse>]
+        def exchange_personal_token(...) = @_target.exchange_personal_token(...)
+
+        # @see Scalar::Resources::Authentication#list_current_user
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::User>]
+        def list_current_user(...) = @_target.list_current_user(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::Authentication.new(client: client)
+        end
       end
     end
   end

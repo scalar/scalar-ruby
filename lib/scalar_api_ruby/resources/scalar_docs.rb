@@ -31,13 +31,14 @@ module Scalar
 
       # Create a docs project. Omit `provider` to have Scalar host the repository.
       #
-      # @overload create_project(name:, provider:, bitbucket_repository: nil, blank: nil, github_repository: nil, is_private: nil, slug: nil, request_options: {})
+      # @overload create_project(name:, provider:, bitbucket_repository: nil, blank: nil, github_repository: nil, gitlab_repository: nil, is_private: nil, slug: nil, request_options: {})
       #
       # @param name [String]
       # @param provider [Symbol, Scalar::Models::ScalarDocCreateProjectParams::Provider]
       # @param bitbucket_repository [Scalar::Models::ScalarDocCreateProjectParams::BitbucketRepository]
       # @param blank [Boolean]
       # @param github_repository [Scalar::Models::ScalarDocCreateProjectParams::GithubRepository]
+      # @param gitlab_repository [Scalar::Models::ScalarDocCreateProjectParams::GitlabRepository]
       # @param is_private [Boolean]
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
@@ -63,14 +64,14 @@ module Scalar
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::ScalarDocDeleteProjectParams
       def delete_project(slug, params = {})
         @client.request(
           method: :delete,
           path: ["v1/docs/%1$s", slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: params[:request_options]
         )
       end
@@ -206,7 +207,7 @@ module Scalar
       # @overload publish_project(slug, commit_sha: nil, config_path: nil, preview: nil, request_options: {})
       #
       # @param slug [String]
-      # @param commit_sha [String]
+      # @param commit_sha [Symbol, String]
       # @param config_path [String]
       # @param preview [Boolean]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
@@ -259,7 +260,7 @@ module Scalar
       # @param name [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::ScalarDocUpdateProjectParams
       def update_project(slug, params = {})
@@ -268,7 +269,7 @@ module Scalar
           method: :patch,
           path: ["v1/docs/%1$s", slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -301,11 +302,98 @@ module Scalar
         )
       end
 
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::ScalarDocs::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::ScalarDocs::WithRawResponse.new(client: @client.raw_response_client)
+      end
+
       # @api private
       #
       # @param client [Scalar::Client]
       def initialize(client:)
         @client = client
+      end
+
+      # The methods of {Scalar::Resources::ScalarDocs} that send a request, each
+      # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+      # headers. Call `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @see Scalar::Resources::ScalarDocs#create_guide
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocCreateGuideResponse>]
+        def create_guide(...) = @_target.create_guide(...)
+
+        # @see Scalar::Resources::ScalarDocs#create_project
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::DocsProject>]
+        def create_project(...) = @_target.create_project(...)
+
+        # @see Scalar::Resources::ScalarDocs#delete_project
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def delete_project(...) = @_target.delete_project(...)
+
+        # @see Scalar::Resources::ScalarDocs#list_guides
+        #
+        # @return [Scalar::Internal::RawResponse<Array<Scalar::Models::GithubProject>>]
+        def list_guides(...) = @_target.list_guides(...)
+
+        # @see Scalar::Resources::ScalarDocs#list_project_config
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocListProjectConfigResponse>]
+        def list_project_config(...) = @_target.list_project_config(...)
+
+        # @see Scalar::Resources::ScalarDocs#list_project_domain
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocListProjectDomainResponse>]
+        def list_project_domain(...) = @_target.list_project_domain(...)
+
+        # @see Scalar::Resources::ScalarDocs#list_project_domain_status
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocListProjectDomainStatusResponse>]
+        def list_project_domain_status(...) = @_target.list_project_domain_status(...)
+
+        # @see Scalar::Resources::ScalarDocs#list_projects
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocListProjectsResponse>]
+        def list_projects(...) = @_target.list_projects(...)
+
+        # @see Scalar::Resources::ScalarDocs#publish_guide
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocPublishGuideResponse>]
+        def publish_guide(...) = @_target.publish_guide(...)
+
+        # @see Scalar::Resources::ScalarDocs#publish_project
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocPublishProjectResponse>]
+        def publish_project(...) = @_target.publish_project(...)
+
+        # @see Scalar::Resources::ScalarDocs#retrieve_project
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::DocsProject>]
+        def retrieve_project(...) = @_target.retrieve_project(...)
+
+        # @see Scalar::Resources::ScalarDocs#update_project
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def update_project(...) = @_target.update_project(...)
+
+        # @see Scalar::Resources::ScalarDocs#update_project_config
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::ScalarDocUpdateProjectConfigResponse>]
+        def update_project_config(...) = @_target.update_project_config(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::ScalarDocs.new(client: client)
+        end
       end
     end
   end
