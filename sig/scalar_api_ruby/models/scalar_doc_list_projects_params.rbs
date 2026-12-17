@@ -1,22 +1,29 @@
 module Scalar
   module Models
     type scalar_doc_list_projects_params =
-      { limit: Integer } & Scalar::Internal::Type::request_parameters
+      { cursor: String, limit: Integer }
+      & Scalar::Internal::Type::request_parameters
 
     class ScalarDocListProjectsParams < Scalar::Internal::Type::BaseModel
       extend Scalar::Internal::Type::RequestParameters::Converter
       include Scalar::Internal::Type::RequestParameters
+
+      attr_reader cursor: String?
+
+      def cursor=: (String) -> String
 
       attr_reader limit: Integer?
 
       def limit=: (Integer) -> Integer
 
       def initialize: (
+        ?cursor: String,
         ?limit: Integer,
         ?request_options: Scalar::request_opts
       ) -> void
 
       def to_hash: -> {
+        cursor: String,
         limit: Integer,
         request_options: Scalar::RequestOptions
       }

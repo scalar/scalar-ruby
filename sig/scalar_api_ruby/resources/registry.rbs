@@ -26,6 +26,7 @@ module Scalar
         document: String,
         version: String,
         ?force: bool,
+        ?is_current: bool,
         ?request_options: Scalar::request_opts
       ) -> Scalar::ManagedDocVersion
 
@@ -120,6 +121,7 @@ module Scalar
           document: String,
           version: String,
           ?force: bool,
+          ?is_current: bool,
           ?request_options: Scalar::request_opts
         ) -> Scalar::Internal::RawResponse[Scalar::ManagedDocVersion]
 

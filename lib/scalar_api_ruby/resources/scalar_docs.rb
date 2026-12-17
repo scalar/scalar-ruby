@@ -160,11 +160,15 @@ module Scalar
         )
       end
 
-      # List every docs project on the team.
+      # List the docs projects on the team, a page of 50 at a time unless `limit` says
+      # otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
       #
-      # @overload list_projects(limit: nil, request_options: {})
+      # @overload list_projects(cursor: nil, limit: nil, request_options: {})
+      #
+      # @param cursor [String] The `nextCursor` of the previous page, to continue after it.
       #
       # @param limit [Integer]
+      #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
       # @return [Scalar::Models::ScalarDocListProjectsResponse]
@@ -201,15 +205,25 @@ module Scalar
         )
       end
 
-      # Start a build and deploy. The returned `publishUid` identifies the publish
-      # record.
+      # Some parameter documentations has been truncated, see
+      # {Scalar::Models::ScalarDocPublishProjectParams} for more details.
       #
-      # @overload publish_project(slug, commit_sha: nil, config_path: nil, preview: nil, request_options: {})
+      # Start a build and deploy of the tracked branch, of `commitSha`, or of the
+      # archive uploaded as `uploadUid`. The returned `publishUid` identifies the
+      # publish record.
+      #
+      # @overload publish_project(slug, commit_sha: nil, config_path: nil, preview: nil, upload_uid: nil, request_options: {})
       #
       # @param slug [String]
+      #
       # @param commit_sha [Symbol, String]
-      # @param config_path [String]
+      #
+      # @param config_path [String] The config file to build from, relative to the root of the repository or of the
+      #
       # @param preview [Boolean]
+      #
+      # @param upload_uid [String] Build the archive of an upload from `createDocsUpload` instead of the repository
+      #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
       # @return [Scalar::Models::ScalarDocPublishProjectResponse]

@@ -32,7 +32,10 @@ module Scalar
       ) -> nil
 
       def list: (
+        ?cursor: String,
         ?limit: Integer,
+        ?namespace: String,
+        ?slug: String,
         ?request_options: Scalar::request_opts
       ) -> Scalar::Models::SdkListResponse
 
@@ -40,6 +43,7 @@ module Scalar
 
       def build: (
         String uid,
+        ?config: String,
         ?custom_code_ref: String,
         ?languages: ::Array[Scalar::Models::SdkBuildParams::language],
         ?version: String,
@@ -82,7 +86,10 @@ module Scalar
         ) -> Scalar::Internal::RawResponse[nil]
 
         def list: (
+          ?cursor: String,
           ?limit: Integer,
+          ?namespace: String,
+          ?slug: String,
           ?request_options: Scalar::request_opts
         ) -> Scalar::Internal::RawResponse[Scalar::Models::SdkListResponse]
 
@@ -93,6 +100,7 @@ module Scalar
 
         def build: (
           String uid,
+          ?config: String,
           ?custom_code_ref: String,
           ?languages: ::Array[Scalar::Models::SdkBuildParams::language],
           ?version: String,

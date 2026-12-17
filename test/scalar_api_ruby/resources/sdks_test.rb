@@ -90,7 +90,7 @@ class ScalarSmokeTest::Resources::SdksTest < ScalarSmokeTest::ResourceTest
     path: "/v1/sdks",
     name: "list: required and optional params"
   ) do
-    client.sdks.list({limit: 20})
+    client.sdks.list({cursor: "UakgbKJ5m9gl0JDMbcJqL", limit: 20, namespace: "acme", slug: "acme-api"})
   end
 
   smoke_case(
@@ -119,7 +119,12 @@ class ScalarSmokeTest::Resources::SdksTest < ScalarSmokeTest::ResourceTest
   ) do
     client.sdks.build(
       "UakgbKJ5m9gl0JDMbcJqL",
-      {custom_code_ref: "scalar-next", languages: ["typescript"], version: "1.2.0"}
+      {
+        config: "{\"targets\":{\"typescript\":{\"packageName\":\"@acme/sdk\"}}}",
+        custom_code_ref: "scalar-next",
+        languages: ["typescript"],
+        version: "1.2.0"
+      }
     )
   end
 end
