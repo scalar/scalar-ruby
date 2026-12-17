@@ -7,13 +7,22 @@ module Scalar
       extend Scalar::Internal::Type::RequestParameters::Converter
       include Scalar::Internal::Type::RequestParameters
 
+      # @!attribute cursor
+      #   The `nextCursor` of the previous page, to continue after it.
+      #
+      #   @return [String, nil]
+      optional :cursor, String
+
       # @!attribute limit
       #
       #   @return [Integer, nil]
       optional :limit, Integer
 
-      # @!method initialize(limit: nil, request_options: {})
+      # @!method initialize(cursor: nil, limit: nil, request_options: {})
+      #   @param cursor [String] The `nextCursor` of the previous page, to continue after it.
+      #
       #   @param limit [Integer]
+      #
       #   @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}]
     end
   end

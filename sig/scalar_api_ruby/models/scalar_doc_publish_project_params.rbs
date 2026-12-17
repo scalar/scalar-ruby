@@ -5,7 +5,8 @@ module Scalar
         slug: String,
         commit_sha: Scalar::Models::ScalarDocPublishProjectParams::commit_sha,
         config_path: String,
-        preview: bool
+        preview: bool,
+        upload_uid: String
       }
       & Scalar::Internal::Type::request_parameters
 
@@ -29,11 +30,16 @@ module Scalar
 
       def preview=: (bool) -> bool
 
+      attr_reader upload_uid: String?
+
+      def upload_uid=: (String) -> String
+
       def initialize: (
         slug: String,
         ?commit_sha: Scalar::Models::ScalarDocPublishProjectParams::commit_sha,
         ?config_path: String,
         ?preview: bool,
+        ?upload_uid: String,
         ?request_options: Scalar::request_opts
       ) -> void
 
@@ -42,6 +48,7 @@ module Scalar
         commit_sha: Scalar::Models::ScalarDocPublishProjectParams::commit_sha,
         config_path: String,
         preview: bool,
+        upload_uid: String,
         request_options: Scalar::RequestOptions
       }
 

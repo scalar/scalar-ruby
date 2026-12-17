@@ -140,7 +140,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
     path: "/v1/docs",
     name: "list_projects: required and optional params"
   ) do
-    client.scalar_docs.list_projects({limit: 20})
+    client.scalar_docs.list_projects({cursor: "UakgbKJ5m9gl0JDMbcJqL", limit: 20})
   end
 
   smoke_case(
@@ -169,7 +169,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
   ) do
     client.scalar_docs.publish_project(
       "acme-docs",
-      {commit_sha: "", config_path: "scalar.config.json", preview: false}
+      {commit_sha: "", config_path: "scalar.config.json", preview: false, upload_uid: "x"}
     )
   end
 

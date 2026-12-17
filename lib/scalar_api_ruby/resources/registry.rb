@@ -62,9 +62,12 @@ module Scalar
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Scalar::Models::RegistryCreateAPIDocumentVersionParams} for more details.
+      #
       # Create a new API document version.
       #
-      # @overload create_api_document_version(slug, namespace:, document:, version:, force: nil, request_options: {})
+      # @overload create_api_document_version(slug, namespace:, document:, version:, force: nil, is_current: nil, request_options: {})
       #
       # @param slug [String] Path param
       #
@@ -75,6 +78,8 @@ module Scalar
       # @param version [String] Body param
       #
       # @param force [Boolean] Body param
+      #
+      # @param is_current [Boolean] Body param: Make this the current version of the document or, for a tagged versi
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #

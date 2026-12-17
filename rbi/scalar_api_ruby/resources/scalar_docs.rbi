@@ -110,14 +110,21 @@ module Scalar
       def list_project_domain_status(slug, request_options: {})
       end
 
-      # List every docs project on the team.
+      # List the docs projects on the team, a page of 50 at a time unless `limit` says
+      # otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
       sig do
         params(
+          cursor: String,
           limit: Integer,
           request_options: Scalar::RequestOptions::OrHash
         ).returns(Scalar::Models::ScalarDocListProjectsResponse)
       end
-      def list_projects(limit: nil, request_options: {})
+      def list_projects(
+        # The `nextCursor` of the previous page, to continue after it.
+        cursor: nil,
+        limit: nil,
+        request_options: {}
+      )
       end
 
       # Start a new publish process.
@@ -130,8 +137,9 @@ module Scalar
       def publish_guide(slug, request_options: {})
       end
 
-      # Start a build and deploy. The returned `publishUid` identifies the publish
-      # record.
+      # Start a build and deploy of the tracked branch, of `commitSha`, or of the
+      # archive uploaded as `uploadUid`. The returned `publishUid` identifies the
+      # publish record.
       sig do
         params(
           slug: String,
@@ -139,14 +147,25 @@ module Scalar
             Scalar::ScalarDocPublishProjectParams::CommitSha::Variants,
           config_path: String,
           preview: T::Boolean,
+          upload_uid: String,
           request_options: Scalar::RequestOptions::OrHash
         ).returns(Scalar::Models::ScalarDocPublishProjectResponse)
       end
       def publish_project(
         slug,
         commit_sha: nil,
+        # The config file to build from, relative to the root of the repository or of the
+        # archive. For a repository it defaults to the path saved in the project's
+        # settings, otherwise to `scalar.config.json`.
         config_path: nil,
         preview: nil,
+        # Build the archive of an upload from `createDocsUpload` instead of the
+        # repository. An upload is published once, and sending the same request again
+        # returns the same publish, unless it failed or was cancelled. To publish again,
+        # open a new upload. When Scalar hosts the repository, a production publish also
+        # replaces the content of the tracked branch with the archive, and a preview
+        # leaves the branch alone. Not together with `commitSha`.
+        upload_uid: nil,
         request_options: {}
       )
       end
@@ -343,13 +362,19 @@ module Scalar
         # See {Scalar::Resources::ScalarDocs#list_projects}.
         sig do
           params(
+            cursor: String,
             limit: Integer,
             request_options: Scalar::RequestOptions::OrHash
           ).returns(
             Scalar::Internal::RawResponse[Scalar::Models::ScalarDocListProjectsResponse]
           )
         end
-        def list_projects(limit: nil, request_options: {})
+        def list_projects(
+          # The `nextCursor` of the previous page, to continue after it.
+          cursor: nil,
+          limit: nil,
+          request_options: {}
+        )
         end
 
         # See {Scalar::Resources::ScalarDocs#publish_guide}.
@@ -372,6 +397,7 @@ module Scalar
               Scalar::ScalarDocPublishProjectParams::CommitSha::Variants,
             config_path: String,
             preview: T::Boolean,
+            upload_uid: String,
             request_options: Scalar::RequestOptions::OrHash
           ).returns(
             Scalar::Internal::RawResponse[Scalar::Models::ScalarDocPublishProjectResponse]
@@ -380,8 +406,18 @@ module Scalar
         def publish_project(
           slug,
           commit_sha: nil,
+          # The config file to build from, relative to the root of the repository or of the
+          # archive. For a repository it defaults to the path saved in the project's
+          # settings, otherwise to `scalar.config.json`.
           config_path: nil,
           preview: nil,
+          # Build the archive of an upload from `createDocsUpload` instead of the
+          # repository. An upload is published once, and sending the same request again
+          # returns the same publish, unless it failed or was cancelled. To publish again,
+          # open a new upload. When Scalar hosts the repository, a production publish also
+          # replaces the content of the tracked branch with the archive, and a preview
+          # leaves the branch alone. Not together with `commitSha`.
+          upload_uid: nil,
           request_options: {}
         )
         end

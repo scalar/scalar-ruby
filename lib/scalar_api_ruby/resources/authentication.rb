@@ -25,7 +25,8 @@ module Scalar
         )
       end
 
-      # Get the authenticated user, including their available teams and theme.
+      # Get the authenticated user, including their available teams and theme, and the
+      # team and role this token acts with.
       #
       # @overload list_current_user(request_options: {})
       #

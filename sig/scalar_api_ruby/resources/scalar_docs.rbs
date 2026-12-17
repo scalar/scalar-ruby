@@ -48,6 +48,7 @@ module Scalar
       ) -> Scalar::Models::ScalarDocListProjectDomainStatusResponse
 
       def list_projects: (
+        ?cursor: String,
         ?limit: Integer,
         ?request_options: Scalar::request_opts
       ) -> Scalar::Models::ScalarDocListProjectsResponse
@@ -62,6 +63,7 @@ module Scalar
         ?commit_sha: Scalar::Models::ScalarDocPublishProjectParams::commit_sha,
         ?config_path: String,
         ?preview: bool,
+        ?upload_uid: String,
         ?request_options: Scalar::request_opts
       ) -> Scalar::Models::ScalarDocPublishProjectResponse
 
@@ -144,6 +146,7 @@ module Scalar
         ) -> Scalar::Internal::RawResponse[Scalar::Models::ScalarDocListProjectDomainStatusResponse]
 
         def list_projects: (
+          ?cursor: String,
           ?limit: Integer,
           ?request_options: Scalar::request_opts
         ) -> Scalar::Internal::RawResponse[Scalar::Models::ScalarDocListProjectsResponse]
@@ -158,6 +161,7 @@ module Scalar
           ?commit_sha: Scalar::Models::ScalarDocPublishProjectParams::commit_sha,
           ?config_path: String,
           ?preview: bool,
+          ?upload_uid: String,
           ?request_options: Scalar::request_opts
         ) -> Scalar::Internal::RawResponse[Scalar::Models::ScalarDocPublishProjectResponse]
 

@@ -14,7 +14,8 @@ module Scalar
       def exchange_personal_token(personal_token:, request_options: {})
       end
 
-      # Get the authenticated user, including their available teams and theme.
+      # Get the authenticated user, including their available teams and theme, and the
+      # team and role this token acts with.
       sig do
         params(request_options: Scalar::RequestOptions::OrHash).returns(
           Scalar::User
