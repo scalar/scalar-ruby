@@ -296,6 +296,9 @@ module Scalar
               return value
             end
             exactness[:yes] += 1
+            # Each field's error is kept in the instance's own status, read when that field is; the
+            # error the last field leaves must not become the parent's error for this whole value.
+            prior = state[:error]
 
             keys = val.keys.to_set
             instance = new
@@ -341,6 +344,7 @@ module Scalar
             end
 
             keys.each { data.store(_1, val.fetch(_1)) }
+            state[:error] = prior
             instance
           end
 

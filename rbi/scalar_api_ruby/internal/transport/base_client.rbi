@@ -279,6 +279,14 @@ module Scalar
         end
 
         # @api private
+        #
+        # A copy of this client whose requests return a raw response instead of the
+        # decoded value; the generated `with_raw_response` proxies call through it.
+        sig { returns(T.self_type) }
+        def raw_response_client
+        end
+
+        # @api private
         sig { returns(String) }
         def inspect
         end

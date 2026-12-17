@@ -398,8 +398,11 @@ module Scalar
           headers =
             Scalar::Internal::Util.normalized_headers(merged, opts[:extra_headers].to_h)
 
+          # A generated key goes on every method but `GET`, the HTTP-idempotent ones included: that a
+          # method is idempotent by RFC does not make a server's side effects safe to replay. A
+          # caller's own key is sent on any method, `GET` too. Built once here, it is resent on retries.
           if @idempotency_header && !headers.key?(@idempotency_header) &&
-             (!Net::HTTP::IDEMPOTENT_METHODS_.include?(method.to_s.upcase) || opts.key?(:idempotency_key))
+             (method.to_s.downcase != "get" || opts.key?(:idempotency_key))
             headers[@idempotency_header] = opts.fetch(:idempotency_key) { generate_idempotency_key }
           end
 
@@ -629,31 +632,81 @@ module Scalar
               stream: stream,
               download: model == StringIO
             )
-          case req
-          in stream: Class => st
-            st.new(
-              model: model,
-              url: url,
-              status: status,
-              headers: headers,
-              response: response,
-              unwrap: unwrap,
-              stream: decoded
-            )
-          in page: Class => page
-            page.new(client: self, req: req, headers: headers, page_data: decoded)
-          else
-            unwrapped = Scalar::Internal::Util.dig(decoded, unwrap)
-            Scalar::Internal::Type::Converter.coerce(model, unwrapped)
+          # Builds what the method returns; `client` is the one a page fetches its next page with.
+          parse = lambda do |client|
+            case req
+            in stream: Class => st
+              st.new(
+                model: model,
+                url: url,
+                status: status,
+                headers: headers,
+                response: response,
+                unwrap: unwrap,
+                stream: decoded
+              )
+            in page: Class => page
+              page.new(client: client, req: req, headers: headers, page_data: decoded)
+            else
+              unwrapped = Scalar::Internal::Util.dig(decoded, unwrap)
+              # `NilClass` is also the model of a method with nothing to decode, whose body, if the
+              # server sent one anyway, is dropped rather than returned.
+              if NilClass.equal?(model)
+                nil
+              else
+                Scalar::Internal::Type::Converter.coerce(model, unwrapped)
+              end
+            end
           end
+          # A copy `with_raw_response` made hands back the status and headers and defers the value to
+          # `parse`. The body is already read (for a stream, its decoder is already set up), so the
+          # connection is released exactly as the ordinary call releases it. The value is built against
+          # the client the copy was made from, so a page's `next_page` returns a page again rather than
+          # another raw response.
+          parent = @raw_response_parent
+          return parse.call(self) if parent.nil?
+
+          Scalar::Internal::RawResponse.new(
+            status: status,
+            headers: headers,
+            url: response.uri || url
+          ) do
+            parse.call(parent)
+          end
+        end
+
+        # @api private
+        #
+        # A copy of this client whose requests return a {Scalar::Internal::RawResponse}
+        # instead of the decoded value. The generated `with_raw_response` proxies call their methods
+        # through it; it shares this client's options and connection pool.
+        #
+        # Called on such a copy, it copies the client the copy was made from, so a page is never built
+        # against a copy and `next_page` stays an ordinary call.
+        #
+        # @return [self]
+        def raw_response_client
+          base = @raw_response_parent || self
+          copy = base.dup
+          copy.raw_response_parent = base
+          copy
+        end
+
+        # @api private
+        #
+        # @param client [Scalar::Internal::Transport::BaseClient]
+        protected def raw_response_parent=(client)
+          @raw_response_parent = client
         end
 
         # @api private
         #
         # @return [String]
         def inspect
+          # `inspect` reaches logs and consoles, so the base URL shows without its credentials.
+          shown = Scalar::Internal::Util.printable_url(@base_url)
           # rubocop:disable-next Layout/LineLength
-          "#<#{self.class.name}:0x#{object_id.to_s(16)} base_url=#{@base_url} max_retries=#{@max_retries} timeout=#{@timeout}>"
+          "#<#{self.class.name}:0x#{object_id.to_s(16)} base_url=#{shown} max_retries=#{@max_retries} timeout=#{@timeout}>"
         end
 
         define_sorbet_constant!(:RequestComponents) do

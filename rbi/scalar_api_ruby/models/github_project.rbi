@@ -67,6 +67,12 @@ module Scalar
       sig { returns(String) }
       attr_accessor :user_info_hook_url
 
+      sig { returns(T.nilable(String)) }
+      attr_reader :privacy_revision
+
+      sig { params(privacy_revision: String).void }
+      attr_writer :privacy_revision
+
       sig { returns(T.nilable(Scalar::GithubProjectRepository)) }
       attr_reader :repository
 
@@ -76,6 +82,9 @@ module Scalar
         ).void
       end
       attr_writer :repository
+
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :sign_in_expiry_seconds
 
       sig { returns(T.nilable(Float)) }
       attr_reader :typesense_id
@@ -106,7 +115,9 @@ module Scalar
           uid: String,
           updated_at: Integer,
           user_info_hook_url: String,
+          privacy_revision: String,
           repository: T.nilable(Scalar::GithubProjectRepository::OrHash),
+          sign_in_expiry_seconds: T.nilable(Integer),
           typesense_id: Float,
           user_info_hook_secret_uid: T.nilable(String)
         ).returns(T.attached_class)
@@ -130,7 +141,9 @@ module Scalar
         uid:,
         updated_at:,
         user_info_hook_url:,
+        privacy_revision: nil,
         repository: nil,
+        sign_in_expiry_seconds: nil,
         typesense_id: nil,
         user_info_hook_secret_uid: nil
       )
@@ -157,7 +170,9 @@ module Scalar
             uid: String,
             updated_at: Integer,
             user_info_hook_url: String,
+            privacy_revision: String,
             repository: T.nilable(Scalar::GithubProjectRepository),
+            sign_in_expiry_seconds: T.nilable(Integer),
             typesense_id: Float,
             user_info_hook_secret_uid: T.nilable(String)
           }

@@ -1,13 +1,15 @@
 module Scalar
   module Models
-    type sdk_build_response = { version: String }
+    type sdk_build_response = { build_uid: String, version: String }
 
     class SdkBuildResponse < Scalar::Internal::Type::BaseModel
+      attr_accessor build_uid: String
+
       attr_accessor version: String
 
-      def initialize: (version: String) -> void
+      def initialize: (build_uid: String, version: String) -> void
 
-      def to_hash: -> { version: String }
+      def to_hash: -> { build_uid: String, version: String }
     end
   end
 end

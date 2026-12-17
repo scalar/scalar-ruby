@@ -62,7 +62,7 @@ module Scalar
       # @param body_slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::AccessGroupUpdateParams
       def update(path_slug, params = {})
@@ -71,7 +71,7 @@ module Scalar
           method: :patch,
           path: ["v1/access-groups/%1$s", path_slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -84,16 +84,26 @@ module Scalar
       # @param slug [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::AccessGroupDeleteParams
       def delete(slug, params = {})
         @client.request(
           method: :delete,
           path: ["v1/access-groups/%1$s", slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: params[:request_options]
         )
+      end
+
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::AccessGroups::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::AccessGroups::WithRawResponse.new(client: @client.raw_response_client)
       end
 
       # @api private
@@ -102,6 +112,42 @@ module Scalar
       def initialize(client:)
         @client = client
         @domains = Scalar::Resources::AccessGroups::Domains.new(client: client)
+      end
+
+      # The methods of {Scalar::Resources::AccessGroups} that send a request, each
+      # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+      # headers. Call `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @return [Scalar::Resources::AccessGroups::Domains::WithRawResponse]
+        attr_reader :domains
+
+        # @see Scalar::Resources::AccessGroups#create
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::AccessGroupCreateResponse>]
+        def create(...) = @_target.create(...)
+
+        # @see Scalar::Resources::AccessGroups#retrieve
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::AccessGroupRetrieveResponse>]
+        def retrieve(...) = @_target.retrieve(...)
+
+        # @see Scalar::Resources::AccessGroups#update
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def update(...) = @_target.update(...)
+
+        # @see Scalar::Resources::AccessGroups#delete
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def delete(...) = @_target.delete(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::AccessGroups.new(client: client)
+          @domains = Scalar::Resources::AccessGroups::Domains::WithRawResponse.new(client: client)
+        end
       end
     end
   end

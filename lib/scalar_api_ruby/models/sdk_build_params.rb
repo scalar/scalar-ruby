@@ -12,6 +12,11 @@ module Scalar
       #   @return [String]
       required :uid, String
 
+      # @!attribute config
+      #
+      #   @return [String, nil]
+      optional :config, String
+
       # @!attribute custom_code_ref
       #
       #   @return [String, nil]
@@ -27,8 +32,9 @@ module Scalar
       #   @return [String, nil]
       optional :version, String
 
-      # @!method initialize(uid:, custom_code_ref: nil, languages: nil, version: nil, request_options: {})
+      # @!method initialize(uid:, config: nil, custom_code_ref: nil, languages: nil, version: nil, request_options: {})
       #   @param uid [String]
+      #   @param config [String]
       #   @param custom_code_ref [String]
       #   @param languages [Array<Symbol, Scalar::Models::SdkBuildParams::Language>]
       #   @param version [String]

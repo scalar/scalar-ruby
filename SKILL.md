@@ -12,7 +12,7 @@ Generated Ruby client for Scalar API, published as `scalar_api_ruby`. Use the ge
 Add the gem to your application's `Gemfile`:
 
 ```ruby
-gem "scalar_api_ruby", "~> 0.3.0" # x-release-please-version
+gem "scalar_api_ruby", "~> 0.4.0" # x-release-please-version
 ```
 
 Or install it directly:
@@ -75,5 +75,5 @@ end
 
 ## Reference files
 
-- [README.md](./README.md) — full feature tour: client options, request options, retries and timeouts.
+- [README.md](./README.md) — full feature tour: client options, request options, retries and timeouts, enums, raw responses, undocumented requests.
 - [api.md](./api.md) — complete catalogue of every operation with request and response types.

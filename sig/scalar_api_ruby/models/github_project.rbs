@@ -20,7 +20,9 @@ module Scalar
         uid: String,
         updated_at: Integer,
         user_info_hook_url: String,
+        privacy_revision: String,
         repository: Scalar::GithubProjectRepository?,
+        sign_in_expiry_seconds: Integer?,
         typesense_id: Float,
         user_info_hook_secret_uid: String?
       }
@@ -62,7 +64,13 @@ module Scalar
 
       attr_accessor user_info_hook_url: String
 
+      attr_reader privacy_revision: String?
+
+      def privacy_revision=: (String) -> String
+
       attr_accessor repository: Scalar::GithubProjectRepository?
+
+      attr_accessor sign_in_expiry_seconds: Integer?
 
       attr_reader typesense_id: Float?
 
@@ -89,7 +97,9 @@ module Scalar
         uid: String,
         updated_at: Integer,
         user_info_hook_url: String,
+        ?privacy_revision: String,
         ?repository: Scalar::GithubProjectRepository?,
+        ?sign_in_expiry_seconds: Integer?,
         ?typesense_id: Float,
         ?user_info_hook_secret_uid: String?
       ) -> void
@@ -113,7 +123,9 @@ module Scalar
         uid: String,
         updated_at: Integer,
         user_info_hook_url: String,
+        privacy_revision: String,
         repository: Scalar::GithubProjectRepository?,
+        sign_in_expiry_seconds: Integer?,
         typesense_id: Float,
         user_info_hook_secret_uid: String?
       }

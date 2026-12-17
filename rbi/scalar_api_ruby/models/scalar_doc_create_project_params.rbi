@@ -53,6 +53,21 @@ module Scalar
       end
       attr_writer :github_repository
 
+      sig do
+        returns(
+          T.nilable(Scalar::ScalarDocCreateProjectParams::GitlabRepository)
+        )
+      end
+      attr_reader :gitlab_repository
+
+      sig do
+        params(
+          gitlab_repository:
+            Scalar::ScalarDocCreateProjectParams::GitlabRepository::OrHash
+        ).void
+      end
+      attr_writer :gitlab_repository
+
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :is_private
 
@@ -74,6 +89,8 @@ module Scalar
           blank: T::Boolean,
           github_repository:
             Scalar::ScalarDocCreateProjectParams::GithubRepository::OrHash,
+          gitlab_repository:
+            Scalar::ScalarDocCreateProjectParams::GitlabRepository::OrHash,
           is_private: T::Boolean,
           slug: String,
           request_options: Scalar::RequestOptions::OrHash
@@ -85,6 +102,7 @@ module Scalar
         bitbucket_repository: nil,
         blank: nil,
         github_repository: nil,
+        gitlab_repository: nil,
         is_private: nil,
         slug: nil,
         request_options: {}
@@ -101,6 +119,8 @@ module Scalar
             blank: T::Boolean,
             github_repository:
               Scalar::ScalarDocCreateProjectParams::GithubRepository,
+            gitlab_repository:
+              Scalar::ScalarDocCreateProjectParams::GitlabRepository,
             is_private: T::Boolean,
             slug: String,
             request_options: Scalar::RequestOptions
@@ -132,6 +152,11 @@ module Scalar
         BITBUCKET =
           T.let(
             :bitbucket,
+            Scalar::ScalarDocCreateProjectParams::Provider::TaggedSymbol
+          )
+        GITLAB =
+          T.let(
+            :gitlab,
             Scalar::ScalarDocCreateProjectParams::Provider::TaggedSymbol
           )
 
@@ -198,6 +223,27 @@ module Scalar
         end
 
         sig { override.returns({ installation_id: Integer, repo_id: Integer }) }
+        def to_hash
+        end
+      end
+
+      class GitlabRepository < Scalar::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Scalar::ScalarDocCreateProjectParams::GitlabRepository,
+              Scalar::Internal::AnyHash
+            )
+          end
+
+        sig { returns(Integer) }
+        attr_accessor :id
+
+        sig { params(id: Integer).returns(T.attached_class) }
+        def self.new(id:)
+        end
+
+        sig { override.returns({ id: Integer }) }
         def to_hash
         end
       end

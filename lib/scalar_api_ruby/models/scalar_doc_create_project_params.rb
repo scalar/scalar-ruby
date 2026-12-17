@@ -36,6 +36,13 @@ module Scalar
                -> { Scalar::ScalarDocCreateProjectParams::GithubRepository },
                api_name: :githubRepository
 
+      # @!attribute gitlab_repository
+      #
+      #   @return [Scalar::Models::ScalarDocCreateProjectParams::GitlabRepository, nil]
+      optional :gitlab_repository,
+               -> { Scalar::ScalarDocCreateProjectParams::GitlabRepository },
+               api_name: :gitlabRepository
+
       # @!attribute is_private
       #
       #   @return [Boolean, nil]
@@ -46,12 +53,13 @@ module Scalar
       #   @return [String, nil]
       optional :slug, String
 
-      # @!method initialize(name:, provider:, bitbucket_repository: nil, blank: nil, github_repository: nil, is_private: nil, slug: nil, request_options: {})
+      # @!method initialize(name:, provider:, bitbucket_repository: nil, blank: nil, github_repository: nil, gitlab_repository: nil, is_private: nil, slug: nil, request_options: {})
       #   @param name [String]
       #   @param provider [Symbol, Scalar::Models::ScalarDocCreateProjectParams::Provider]
       #   @param bitbucket_repository [Scalar::Models::ScalarDocCreateProjectParams::BitbucketRepository]
       #   @param blank [Boolean]
       #   @param github_repository [Scalar::Models::ScalarDocCreateProjectParams::GithubRepository]
+      #   @param gitlab_repository [Scalar::Models::ScalarDocCreateProjectParams::GitlabRepository]
       #   @param is_private [Boolean]
       #   @param slug [String]
       #   @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}]
@@ -62,6 +70,7 @@ module Scalar
         FORGEJO = :forgejo
         GITHUB = :github
         BITBUCKET = :bitbucket
+        GITLAB = :gitlab
 
         # @!method self.values
         #   @return [Array<Symbol>]
@@ -97,6 +106,16 @@ module Scalar
         # @!method initialize(installation_id:, repo_id:)
         #   @param installation_id [Integer]
         #   @param repo_id [Integer]
+      end
+
+      class GitlabRepository < Scalar::Internal::Type::BaseModel
+        # @!attribute id
+        #
+        #   @return [Integer]
+        required :id, Integer
+
+        # @!method initialize(id:)
+        #   @param id [Integer]
       end
     end
   end

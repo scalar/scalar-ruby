@@ -10,7 +10,22 @@ module Scalar
         ?request_options: Scalar::request_opts
       ) -> Scalar::User
 
+      def with_raw_response: -> Scalar::Resources::Authentication::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        def exchange_personal_token: (
+          personal_token: String,
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::Models::AuthenticationExchangePersonalTokenResponse]
+
+        def list_current_user: (
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[Scalar::User]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end

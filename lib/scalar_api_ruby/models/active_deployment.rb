@@ -18,10 +18,16 @@ module Scalar
       #   @return [String]
       required :uid, String
 
-      # @!method initialize(domain:, published_at:, uid:)
+      # @!attribute search_for_agents_enabled
+      #
+      #   @return [Boolean, nil]
+      optional :search_for_agents_enabled, Scalar::Internal::Type::Boolean, api_name: :searchForAgentsEnabled
+
+      # @!method initialize(domain:, published_at:, uid:, search_for_agents_enabled: nil)
       #   @param domain [String]
       #   @param published_at [Integer]
       #   @param uid [String]
+      #   @param search_for_agents_enabled [Boolean]
     end
   end
 end

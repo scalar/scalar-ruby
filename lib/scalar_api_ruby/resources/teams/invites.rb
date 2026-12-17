@@ -12,14 +12,14 @@ module Scalar
         # @param uid [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::InviteCancelParams
         def cancel(uid, params = {})
           @client.request(
             method: :delete,
             path: ["v1/teams/invites/%1$s", uid],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: params[:request_options]
           )
         end
@@ -32,7 +32,7 @@ module Scalar
         # @param role [Symbol, Scalar::Models::Teams::Role]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::InviteMemberParams
         def member(params)
@@ -41,7 +41,7 @@ module Scalar
             method: :post,
             path: "v1/teams/invites",
             body: parsed,
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: options
           )
         end
@@ -53,16 +53,26 @@ module Scalar
         # @param uid [String]
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Object]
+        # @return [nil]
         #
         # @see Scalar::Models::Teams::InviteResendParams
         def resend(uid, params = {})
           @client.request(
             method: :patch,
             path: ["v1/teams/invites/%1$s", uid],
-            model: Scalar::Internal::Type::Unknown,
+            model: NilClass,
             options: params[:request_options]
           )
+        end
+
+        # This resource's methods that send a request, each returning a
+        # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+        # Call `parse` on it for the value the ordinary method returns.
+        #
+        # @return [Scalar::Resources::Teams::Invites::WithRawResponse]
+        def with_raw_response
+          @with_raw_response ||=
+            Scalar::Resources::Teams::Invites::WithRawResponse.new(client: @client.raw_response_client)
         end
 
         # @api private
@@ -70,6 +80,33 @@ module Scalar
         # @param client [Scalar::Client]
         def initialize(client:)
           @client = client
+        end
+
+        # The methods of {Scalar::Resources::Teams::Invites} that send a request, each
+        # returning a {Scalar::Internal::RawResponse} that carries the HTTP status and
+        # headers. Call `parse` on it for the value the ordinary method returns.
+        class WithRawResponse
+          # @see Scalar::Resources::Teams::Invites#cancel
+          #
+          # @return [Scalar::Internal::RawResponse<nil>]
+          def cancel(...) = @_target.cancel(...)
+
+          # @see Scalar::Resources::Teams::Invites#member
+          #
+          # @return [Scalar::Internal::RawResponse<nil>]
+          def member(...) = @_target.member(...)
+
+          # @see Scalar::Resources::Teams::Invites#resend
+          #
+          # @return [Scalar::Internal::RawResponse<nil>]
+          def resend(...) = @_target.resend(...)
+
+          # @api private
+          #
+          # @param client [Scalar::Client] a client whose requests return a raw response.
+          def initialize(client:)
+            @_target = Scalar::Resources::Teams::Invites.new(client: client)
+          end
         end
       end
     end

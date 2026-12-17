@@ -42,7 +42,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleCreateRulesetAccessGroupParams
       def create_ruleset_access_group(slug, params)
@@ -55,7 +55,7 @@ module Scalar
           method: :post,
           path: ["v1/rulesets/%1$s/%2$s/access-group", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -68,7 +68,7 @@ module Scalar
       # @param namespace [String]
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleDeleteRulesetParams
       def delete_ruleset(slug, params)
@@ -80,7 +80,7 @@ module Scalar
         @client.request(
           method: :delete,
           path: ["v1/rulesets/%1$s/%2$s", namespace, slug],
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -97,7 +97,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleDeleteRulesetAccessGroupParams
       def delete_ruleset_access_group(slug, params)
@@ -110,7 +110,7 @@ module Scalar
           method: :delete,
           path: ["v1/rulesets/%1$s/%2$s/access-group", namespace, slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
       end
@@ -180,7 +180,7 @@ module Scalar
       #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Object]
+      # @return [nil]
       #
       # @see Scalar::Models::RuleUpdateRulesetParams
       def update_ruleset(path_slug, params)
@@ -193,9 +193,19 @@ module Scalar
           method: :patch,
           path: ["v1/rulesets/%1$s/%2$s", path_namespace, path_slug],
           body: parsed,
-          model: Scalar::Internal::Type::Unknown,
+          model: NilClass,
           options: options
         )
+      end
+
+      # This resource's methods that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status, headers and URL.
+      # Call `parse` on it for the value the ordinary method returns.
+      #
+      # @return [Scalar::Resources::Rules::WithRawResponse]
+      def with_raw_response
+        @with_raw_response ||=
+          Scalar::Resources::Rules::WithRawResponse.new(client: @client.raw_response_client)
       end
 
       # @api private
@@ -203,6 +213,53 @@ module Scalar
       # @param client [Scalar::Client]
       def initialize(client:)
         @client = client
+      end
+
+      # The methods of {Scalar::Resources::Rules} that send a request, each returning a
+      # {Scalar::Internal::RawResponse} that carries the HTTP status and headers. Call
+      # `parse` on it for the value the ordinary method returns.
+      class WithRawResponse
+        # @see Scalar::Resources::Rules#create_ruleset
+        #
+        # @return [Scalar::Internal::RawResponse<Scalar::Models::UID>]
+        def create_ruleset(...) = @_target.create_ruleset(...)
+
+        # @see Scalar::Resources::Rules#create_ruleset_access_group
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def create_ruleset_access_group(...) = @_target.create_ruleset_access_group(...)
+
+        # @see Scalar::Resources::Rules#delete_ruleset
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def delete_ruleset(...) = @_target.delete_ruleset(...)
+
+        # @see Scalar::Resources::Rules#delete_ruleset_access_group
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def delete_ruleset_access_group(...) = @_target.delete_ruleset_access_group(...)
+
+        # @see Scalar::Resources::Rules#list_rulesets
+        #
+        # @return [Scalar::Internal::RawResponse<Array<Scalar::Models::Rule>>]
+        def list_rulesets(...) = @_target.list_rulesets(...)
+
+        # @see Scalar::Resources::Rules#retrieve_ruleset_document
+        #
+        # @return [Scalar::Internal::RawResponse<String>]
+        def retrieve_ruleset_document(...) = @_target.retrieve_ruleset_document(...)
+
+        # @see Scalar::Resources::Rules#update_ruleset
+        #
+        # @return [Scalar::Internal::RawResponse<nil>]
+        def update_ruleset(...) = @_target.update_ruleset(...)
+
+        # @api private
+        #
+        # @param client [Scalar::Client] a client whose requests return a raw response.
+        def initialize(client:)
+          @_target = Scalar::Resources::Rules.new(client: client)
+        end
       end
     end
   end

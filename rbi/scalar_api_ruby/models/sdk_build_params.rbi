@@ -15,6 +15,12 @@ module Scalar
       attr_accessor :uid
 
       sig { returns(T.nilable(String)) }
+      attr_reader :config
+
+      sig { params(config: String).void }
+      attr_writer :config
+
+      sig { returns(T.nilable(String)) }
       attr_reader :custom_code_ref
 
       sig { params(custom_code_ref: String).void }
@@ -41,6 +47,7 @@ module Scalar
       sig do
         params(
           uid: String,
+          config: String,
           custom_code_ref: String,
           languages: T::Array[Scalar::SdkBuildParams::Language::OrSymbol],
           version: String,
@@ -49,6 +56,7 @@ module Scalar
       end
       def self.new(
         uid:,
+        config: nil,
         custom_code_ref: nil,
         languages: nil,
         version: nil,
@@ -60,6 +68,7 @@ module Scalar
         override.returns(
           {
             uid: String,
+            config: String,
             custom_code_ref: String,
             languages: T::Array[Scalar::SdkBuildParams::Language::OrSymbol],
             version: String,

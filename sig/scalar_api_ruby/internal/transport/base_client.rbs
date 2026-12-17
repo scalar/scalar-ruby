@@ -144,6 +144,8 @@ module Scalar
           ?options: Scalar::request_opts?
         ) -> top
 
+        def raw_response_client: -> self
+
         def inspect: -> String
       end
     end
