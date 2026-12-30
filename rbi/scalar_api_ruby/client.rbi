@@ -11,10 +11,12 @@ module Scalar
     DEFAULT_MAX_RETRY_DELAY = T.let(8.0, Float)
 
     sig { returns(T.nilable(String)) }
-    attr_reader :bearer_auth
+    def bearer_auth
+    end
 
     sig { returns(T.nilable(String)) }
-    attr_reader :o_auth2
+    def o_auth2
+    end
 
     # Registry
     sig { returns(Scalar::Resources::Registry) }
@@ -82,8 +84,8 @@ module Scalar
     # Creates and returns a new client for interacting with the API.
     sig do
       params(
-        bearer_auth: T.nilable(String),
-        o_auth2: T.nilable(String),
+        bearer_auth: T.nilable(T.any(String, T.proc.returns(String))),
+        o_auth2: T.nilable(T.any(String, T.proc.returns(String))),
         base_url: T.nilable(String),
         max_retries: Integer,
         timeout: Float,

@@ -9,111 +9,11 @@ module Scalar
         include Scalar::Internal::Type::Converter
         include Scalar::Internal::Util::SorbetRuntimeSupport
 
-        # @api private
-        #
-        # All of the specified variant info for this union.
-        #
-        # @return [Array<Array(Symbol, Proc, Hash{Symbol=>Object})>]
-        private def known_variants = (@known_variants ||= [])
-
-        # @api private
-        #
-        # @return [Array<Array(Symbol, Object, Hash{Symbol=>Object})>]
-        protected def derefed_variants
-          known_variants.map { |key, variant_fn, meta| [key, variant_fn.call, meta] }
-        end
-
         # All of the specified variants for this union.
         #
         # @return [Array<Object>]
         def variants = derefed_variants.map { _2 }
 
-        # @api private
-        #
-        # @param property [Symbol]
-        private def discriminator(property)
-          case property
-          in Symbol
-            @discriminator = property
-          end
-        end
-
-        # @api private
-        #
-        # @param key [Symbol, Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class]
-        #
-        # @param spec [Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class] .
-        #
-        #   @option spec [NilClass, TrueClass, FalseClass, Integer, Float, Symbol] :const
-        #
-        #   @option spec [Proc] :enum
-        #
-        #   @option spec [Proc] :union
-        #
-        #   @option spec [Boolean] :"nil?"
-        private def variant(key, spec = nil)
-          meta = Scalar::Internal::Type::Converter.meta_info(nil, spec)
-          variant_info =
-            case key
-            in Symbol
-              [key, Scalar::Internal::Type::Converter.type_info(spec), meta]
-            in Proc | Scalar::Internal::Type::Converter | Class | Hash
-              [nil, Scalar::Internal::Type::Converter.type_info(key), meta]
-            end
-
-          known_variants << variant_info
-        end
-
-        # @api private
-        #
-        # @param value [Object]
-        #
-        # @return [Scalar::Internal::Type::Converter, Class, nil]
-        private def resolve_variant(value)
-          case [@discriminator, value]
-          in [_, Scalar::Internal::Type::BaseModel]
-            value.class
-          in [Symbol, Hash]
-            key =
-              value.fetch(@discriminator) do
-                value.fetch(@discriminator.to_s) { discriminator_by_attribute(value) }
-              end
-
-            return nil if key == Scalar::Internal::OMIT
-
-            key = key.to_sym if key.is_a?(String)
-            _, found = known_variants.find { |k,| k == key }
-            found&.call
-          else
-            nil
-          end
-        end
-
-        # @api private
-        #
-        # The tag of a hash keyed by Ruby attribute names rather than wire names. The discriminator
-        # is declared by its wire name, which is how a decoded response spells it, but a request
-        # hash spells an escaped one the way its model declares the attribute (`do_:` for `do`).
-        #
-        # @param value [Hash]
-        #
-        # @return [Object]
-        private def discriminator_by_attribute(value)
-          known_variants.each do |_, variant_fn|
-            variant = variant_fn.call
-            next unless variant.is_a?(Class)
-            next unless variant <= Scalar::Internal::Type::BaseModel
-
-            name, = variant.known_fields.find { |_, field| field[:api_name] == @discriminator }
-            next if name.nil? || name == @discriminator
-
-            found = value.fetch(name) { value.fetch(name.to_s, Scalar::Internal::OMIT) }
-            return found unless found == Scalar::Internal::OMIT
-          end
-          Scalar::Internal::OMIT
-        end
-
-        # rubocop:disable Style/HashEachMethods
         # rubocop:disable Style/CaseEquality
 
         # @api public
@@ -175,9 +75,11 @@ module Scalar
           prior = state[:error]
 
           alternatives = []
+          # `known_variants` is an array of `[key, variant_fn, meta]` triples, not a hash.
+          # rubocop:disable-next Style/HashEachMethods
           known_variants.each do |_, variant_fn|
             target = variant_fn.call
-            exact = state[:exactness] = {yes: 0, no: 0, maybe: 0}
+            exact = state[:exactness] = { yes: 0, no: 0, maybe: 0 }
             state[:branched] += 1
             # Each arm starts without an error and the chosen arm's own is restored below: one a
             # rejected arm left would otherwise ride along with the arm that is returned, and make its
@@ -221,15 +123,16 @@ module Scalar
         #
         # @return [Object]
         def dump(value, state:)
+          # `Converter` is this module's lexical sibling, the same constant as the full path. Written
+          # short so the lines below keep their width whatever the gem's module name, which the
+          # format pass would otherwise wrap.
           if (target = resolve_variant(value))
-            return Scalar::Internal::Type::Converter.dump(target, value, state: state)
+            return Converter.dump(target, value, state: state)
           end
 
           known_variants.each do
             target = _2.call
-            if target === value
-              return Scalar::Internal::Type::Converter.dump(target, value, state: state)
-            end
+            return Converter.dump(target, value, state: state) if target === value
           end
 
           super
@@ -254,7 +157,6 @@ module Scalar
         end
 
         # rubocop:enable Style/CaseEquality
-        # rubocop:enable Style/HashEachMethods
 
         # @api private
         #
@@ -271,6 +173,111 @@ module Scalar
           prefix = is_a?(Module) ? name : self.class.name
 
           "#{prefix}[#{members.join(" | ")}]"
+        end
+
+        protected
+
+        # @api private
+        #
+        # @return [Array<Array(Symbol, Object, Hash{Symbol=>Object})>]
+        def derefed_variants
+          known_variants.map { |key, variant_fn, meta| [key, variant_fn.call, meta] }
+        end
+
+        private
+
+        # @api private
+        #
+        # All of the specified variant info for this union.
+        #
+        # @return [Array<Array(Symbol, Proc, Hash{Symbol=>Object})>]
+        def known_variants = (@known_variants ||= [])
+
+        # @api private
+        #
+        # @param property [Symbol]
+        def discriminator(property)
+          case property
+          in Symbol
+            @discriminator = property
+          end
+        end
+
+        # @api private
+        #
+        # @param key [Symbol, Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class]
+        #
+        # @param spec [Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class] .
+        #
+        #   @option spec [NilClass, TrueClass, FalseClass, Integer, Float, Symbol] :const
+        #
+        #   @option spec [Proc] :enum
+        #
+        #   @option spec [Proc] :union
+        #
+        #   @option spec [Boolean] :"nil?"
+        def variant(key, spec = nil)
+          meta = Scalar::Internal::Type::Converter.meta_info(nil, spec)
+          variant_info =
+            case key
+            in Symbol
+              [key, Scalar::Internal::Type::Converter.type_info(spec), meta]
+            in Proc | Scalar::Internal::Type::Converter | Class | Hash
+              [nil, Scalar::Internal::Type::Converter.type_info(key), meta]
+            end
+
+          known_variants << variant_info
+        end
+
+        # @api private
+        #
+        # @param value [Object]
+        #
+        # @return [Scalar::Internal::Type::Converter, Class, nil]
+        def resolve_variant(value)
+          case [@discriminator, value]
+          in [_, Scalar::Internal::Type::BaseModel]
+            value.class
+          in [Symbol, Hash]
+            key =
+              value.fetch(@discriminator) do
+                value.fetch(@discriminator.to_s) { discriminator_by_attribute(value) }
+              end
+
+            return nil if key == Scalar::Internal::OMIT
+
+            key = key.to_sym if key.is_a?(String)
+            _, found = known_variants.find { |k,| k == key }
+            found&.call
+          else
+            nil
+          end
+        end
+
+        # @api private
+        #
+        # The tag of a hash keyed by Ruby attribute names rather than wire names. The discriminator
+        # is declared by its wire name, which is how a decoded response spells it, but a request
+        # hash spells an escaped one the way its model declares the attribute (`do_:` for `do`).
+        #
+        # @param value [Hash]
+        #
+        # @return [Object]
+        def discriminator_by_attribute(value)
+          # `known_variants` is an array of `[key, variant_fn, meta]` triples, not a hash.
+          # rubocop:disable-next Style/HashEachMethods
+          known_variants.each do |_, variant_fn|
+            variant = variant_fn.call
+            next unless variant.is_a?(Class)
+            next unless variant <= Scalar::Internal::Type::BaseModel
+
+            name, = variant.known_fields.find { |_, field| field[:api_name] == @discriminator }
+            next if name.nil? || name == @discriminator
+
+            found = value.fetch(name) { value.fetch(name.to_s, Scalar::Internal::OMIT) }
+            return found unless found == Scalar::Internal::OMIT
+          end
+          Scalar::Internal::OMIT
         end
       end
     end

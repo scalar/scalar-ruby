@@ -17,7 +17,7 @@ class ScalarSmokeTest::Resources::SdksTest < ScalarSmokeTest::ResourceTest
     path: "/v1/sdks",
     name: "create: only required params"
   ) do
-    client.sdks.create({api_uid: "UakgbKJ5m9gl0JDMbcJqL"})
+    client.sdks.create({ api_uid: "UakgbKJ5m9gl0JDMbcJqL" })
   end
 
   smoke_case(
@@ -90,7 +90,7 @@ class ScalarSmokeTest::Resources::SdksTest < ScalarSmokeTest::ResourceTest
     path: "/v1/sdks",
     name: "list: required and optional params"
   ) do
-    client.sdks.list({cursor: "UakgbKJ5m9gl0JDMbcJqL", limit: 20, namespace: "acme", slug: "acme-api"})
+    client.sdks.list({ cursor: "UakgbKJ5m9gl0JDMbcJqL", limit: 20, namespace: "acme", slug: "acme-api" })
   end
 
   smoke_case(

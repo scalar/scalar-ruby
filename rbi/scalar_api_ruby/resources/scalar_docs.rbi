@@ -193,6 +193,7 @@ module Scalar
           login_portal_uid:
             Scalar::ScalarDocUpdateProjectParams::LoginPortalUID::Variants,
           name: String,
+          promotion: Scalar::ScalarDocUpdateProjectParams::Promotion::OrSymbol,
           request_options: Scalar::RequestOptions::OrHash
         ).returns(NilClass)
       end
@@ -205,6 +206,10 @@ module Scalar
         is_private: nil,
         login_portal_uid: nil,
         name: nil,
+        # When a build a dependency caused goes live: `automatic` on its own, `manual`
+        # when `rollbackDocsPublish` sets it live. A value equal to the team's policy for
+        # production is not stored, so the project keeps following the team.
+        promotion: nil,
         request_options: {}
       )
       end
@@ -444,6 +449,8 @@ module Scalar
             login_portal_uid:
               Scalar::ScalarDocUpdateProjectParams::LoginPortalUID::Variants,
             name: String,
+            promotion:
+              Scalar::ScalarDocUpdateProjectParams::Promotion::OrSymbol,
             request_options: Scalar::RequestOptions::OrHash
           ).returns(Scalar::Internal::RawResponse[NilClass])
         end
@@ -456,6 +463,10 @@ module Scalar
           is_private: nil,
           login_portal_uid: nil,
           name: nil,
+          # When a build a dependency caused goes live: `automatic` on its own, `manual`
+          # when `rollbackDocsPublish` sets it live. A value equal to the team's policy for
+          # production is not stored, so the project keeps following the team.
+          promotion: nil,
           request_options: {}
         )
         end

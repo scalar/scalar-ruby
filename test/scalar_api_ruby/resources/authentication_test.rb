@@ -17,7 +17,7 @@ class ScalarSmokeTest::Resources::AuthenticationTest < ScalarSmokeTest::Resource
     path: "/v1/auth/exchange",
     name: "exchange_personal_token"
   ) do
-    client.authentication.exchange_personal_token({personal_token: "scalar_example_personal_token"})
+    client.authentication.exchange_personal_token({ personal_token: "scalar_example_personal_token" })
   end
 
   smoke_case(

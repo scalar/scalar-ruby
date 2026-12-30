@@ -19,7 +19,7 @@ module Scalar
         # @param other [Object]
         #
         # @return [Boolean]
-        def self.===(other) = other == true || other == false
+        def self.===(other) = [true, false].include?(other)
 
         # @api public
         #
@@ -51,7 +51,7 @@ module Scalar
           #
           # @return [Boolean, Object]
           def coerce(value, state:)
-            state.fetch(:exactness)[value == true || value == false ? :yes : :no] += 1
+            state.fetch(:exactness)[[true, false].include?(value) ? :yes : :no] += 1
             value
           end
 

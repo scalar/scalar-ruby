@@ -259,19 +259,32 @@ module Scalar
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Scalar::Models::ScalarDocUpdateProjectParams} for more details.
+      #
       # Update project settings. Set `isPrivate` with `accessGroups` to put the site
       # behind a login.
       #
-      # @overload update_project(slug, access_groups: nil, active_theme_id: nil, agent_enabled: nil, analytics_enabled: nil, is_private: nil, login_portal_uid: nil, name: nil, request_options: {})
+      # @overload update_project(slug, access_groups: nil, active_theme_id: nil, agent_enabled: nil, analytics_enabled: nil, is_private: nil, login_portal_uid: nil, name: nil, promotion: nil, request_options: {})
       #
       # @param slug [String]
+      #
       # @param access_groups [Array<String>]
+      #
       # @param active_theme_id [String]
+      #
       # @param agent_enabled [Boolean]
+      #
       # @param analytics_enabled [Boolean]
+      #
       # @param is_private [Boolean]
+      #
       # @param login_portal_uid [String, Symbol]
+      #
       # @param name [String]
+      #
+      # @param promotion [Symbol, Scalar::Models::ScalarDocUpdateProjectParams::Promotion] When a build a dependency caused goes live: `automatic` on its own, `manual` whe
+      #
       # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
       #
       # @return [nil]

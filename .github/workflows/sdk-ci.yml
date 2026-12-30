@@ -1,7 +1,11 @@
 name: Ruby SDK CI
 
 on:
+  # Every branch push but release-please's: its release PR's `pull_request` run covers that branch.
+  # Naming only branches also leaves tag pushes out, since a tag lands on a commit its branch push
+  # already tested.
   push:
+    branches-ignore: ['release-please--**']
   pull_request:
 
 # Least privilege for a verification-only workflow: every job below only reads the checked-out
@@ -53,12 +57,13 @@ jobs:
       # not expand, which is what this check was written to avoid. `shell: bash` runs
       # `bash --noprofile --norc -eo pipefail {0}`, so a broken `find` fails the job.
       #
-      # `--only Layout` because this is a formatting check, not a lint: Layout is the department the
-      # formatter owns and the one it runs itself. The other departments police things a reformat
-      # cannot fix, so failing CI on them would report a generator bug as formatting drift.
+      # `--only Layout` because this is a formatting check, not a lint. The generator's formatter
+      # applies every cop RuboCop can autocorrect, at its default settings, so Layout is clean along
+      # with the rest; the other departments also hold checks no reformat can satisfy, so failing CI
+      # on them would report a generator bug as formatting drift.
       # `Layout/LineLength` is then excluded for the reason `rake lint:rubocop` excludes it — some
       # lines cannot be broken, and the generator lays out what it can.
-      - run: gem install rubocop -v 1.92.2 --no-document
+      - run: gem install rubocop -v 1.92.3 --no-document
       - name: rubocop (.rb and .rbi formatting)
         shell: bash
         run: >-

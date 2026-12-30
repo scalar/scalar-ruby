@@ -24,7 +24,7 @@ module Scalar
           parsed, options = Scalar::Schemas::AccessGroupCreateParams.dump_request(params)
           namespace =
             parsed.delete(:namespace) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :post,
@@ -54,7 +54,7 @@ module Scalar
           parsed, options = Scalar::Schemas::AccessGroupDeleteParams.dump_request(params)
           namespace =
             parsed.delete(:namespace) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :delete,

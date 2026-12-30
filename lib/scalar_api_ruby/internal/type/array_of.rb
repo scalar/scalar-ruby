@@ -121,16 +121,6 @@ module Scalar
 
         # @api private
         #
-        # @return [generic<Elem>]
-        protected def item_type = @item_type_fn.call
-
-        # @api private
-        #
-        # @return [Boolean]
-        protected def nilable? = @nilable
-
-        # @api private
-        #
         # @param type_info [Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class]
         #
         # @param spec [Hash{Symbol=>Object}] .
@@ -158,6 +148,18 @@ module Scalar
 
           "#{self.class}[#{[items, nilable? ? "nil" : nil].compact.join(" | ")}]"
         end
+
+        protected
+
+        # @api private
+        #
+        # @return [generic<Elem>]
+        def item_type = @item_type_fn.call
+
+        # @api private
+        #
+        # @return [Boolean]
+        def nilable? = @nilable
       end
     end
   end

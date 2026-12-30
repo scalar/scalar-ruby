@@ -12,23 +12,23 @@ module Scalar
         # Scalar GitHub App. Requires team edit permission and a paid SDK automation plan.
         # Native delivery writes at the repository root; use a separate repository for
         # each target. Directory fields are unsupported. Linking can immediately sync the
-        # current build under automatic promotion; pass promotion: manual to hold it back.
+        # current build under an automatic policy; pass promotion: manual to hold it back.
         # If GitHub access is missing, connect GitHub and grant the App access in Scalar
         # Dashboard before retrying.
         #
-        # @overload link(uid, base_branch:, language:, repository_id:, prerelease_type: nil, promotion: nil, request_options: {})
+        # @overload link(uid, language:, repository_id:, base_branch: nil, prerelease_type: nil, promotion: nil, request_options: {})
         #
         # @param uid [String]
-        #
-        # @param base_branch [String] Release promote branch. Platform-managed branches such as scalar-next and scalar
         #
         # @param language [Symbol, Scalar::Models::Sdks::RepositoryLinkParams::Language]
         #
         # @param repository_id [Integer]
         #
+        # @param base_branch [String] Release promote branch, which cannot be a platform-managed one such as scalar-ne
+        #
         # @param prerelease_type [String]
         #
-        # @param promotion [Symbol, Scalar::Models::Sdks::RepositoryLinkParams::Promotion] Controls when a build becomes current and syncs to GitHub. Omit to preserve the
+        # @param promotion [Symbol, Scalar::Models::Sdks::RepositoryLinkParams::Promotion] Controls when a build becomes current and syncs to GitHub. The target follows th
         #
         # @param request_options [Scalar::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -61,7 +61,7 @@ module Scalar
           parsed, options = Scalar::Sdks::RepositoryUnlinkParams.dump_request(params)
           uid =
             parsed.delete(:uid) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :delete,
@@ -106,7 +106,7 @@ module Scalar
           parsed, options = Scalar::Sdks::RepositoryUpdatePublishingParams.dump_request(params)
           uid =
             parsed.delete(:uid) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :post,

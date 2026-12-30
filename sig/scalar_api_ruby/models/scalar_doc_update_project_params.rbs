@@ -9,7 +9,8 @@ module Scalar
         analytics_enabled: bool,
         is_private: bool,
         login_portal_uid: Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid,
-        name: String
+        name: String,
+        promotion: Scalar::Models::ScalarDocUpdateProjectParams::promotion
       }
       & Scalar::Internal::Type::request_parameters
 
@@ -49,6 +50,12 @@ module Scalar
 
       def name=: (String) -> String
 
+      attr_reader promotion: Scalar::Models::ScalarDocUpdateProjectParams::promotion?
+
+      def promotion=: (
+        Scalar::Models::ScalarDocUpdateProjectParams::promotion
+      ) -> Scalar::Models::ScalarDocUpdateProjectParams::promotion
+
       def initialize: (
         slug: String,
         ?access_groups: ::Array[String],
@@ -58,6 +65,7 @@ module Scalar
         ?is_private: bool,
         ?login_portal_uid: Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid,
         ?name: String,
+        ?promotion: Scalar::Models::ScalarDocUpdateProjectParams::promotion,
         ?request_options: Scalar::request_opts
       ) -> void
 
@@ -70,6 +78,7 @@ module Scalar
         is_private: bool,
         login_portal_uid: Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid,
         name: String,
+        promotion: Scalar::Models::ScalarDocUpdateProjectParams::promotion,
         request_options: Scalar::RequestOptions
       }
 
@@ -79,6 +88,17 @@ module Scalar
         extend Scalar::Internal::Type::Union
 
         def self?.variants: -> ::Array[Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid]
+      end
+
+      type promotion = :automatic | :manual
+
+      module Promotion
+        extend Scalar::Internal::Type::Enum
+
+        AUTOMATIC: :automatic
+        MANUAL: :manual
+
+        def self?.values: -> ::Array[Scalar::Models::ScalarDocUpdateProjectParams::promotion]
       end
     end
   end

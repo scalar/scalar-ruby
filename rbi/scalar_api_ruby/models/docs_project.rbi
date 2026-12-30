@@ -39,6 +39,15 @@ module Scalar
       sig { returns(String) }
       attr_accessor :uid
 
+      # When a build a dependency caused goes live: the project's own setting, else the
+      # team's policy for production. `manual` holds it until `rollbackDocsPublish` sets
+      # it live.
+      sig { returns(T.nilable(Scalar::DocsProject::Promotion::TaggedSymbol)) }
+      attr_reader :promotion
+
+      sig { params(promotion: Scalar::DocsProject::Promotion::OrSymbol).void }
+      attr_writer :promotion
+
       sig do
         params(
           access_groups: T.anything,
@@ -51,7 +60,8 @@ module Scalar
           name: String,
           publish_status: String,
           slug: String,
-          uid: String
+          uid: String,
+          promotion: Scalar::DocsProject::Promotion::OrSymbol
         ).returns(T.attached_class)
       end
       def self.new(
@@ -65,7 +75,11 @@ module Scalar
         name:,
         publish_status:,
         slug:,
-        uid:
+        uid:,
+        # When a build a dependency caused goes live: the project's own setting, else the
+        # team's policy for production. `manual` holds it until `rollbackDocsPublish` sets
+        # it live.
+        promotion: nil
       )
       end
 
@@ -82,11 +96,35 @@ module Scalar
             name: String,
             publish_status: String,
             slug: String,
-            uid: String
+            uid: String,
+            promotion: Scalar::DocsProject::Promotion::TaggedSymbol
           }
         )
       end
       def to_hash
+      end
+
+      # When a build a dependency caused goes live: the project's own setting, else the
+      # team's policy for production. `manual` holds it until `rollbackDocsPublish` sets
+      # it live.
+      module Promotion
+        extend Scalar::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias { T.all(Symbol, Scalar::DocsProject::Promotion) }
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        AUTOMATIC =
+          T.let(:automatic, Scalar::DocsProject::Promotion::TaggedSymbol)
+        MANUAL = T.let(:manual, Scalar::DocsProject::Promotion::TaggedSymbol)
+
+        sig do
+          override.returns(
+            T::Array[Scalar::DocsProject::Promotion::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
       end
     end
   end

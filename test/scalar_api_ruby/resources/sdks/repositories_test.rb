@@ -19,10 +19,7 @@ class ScalarSmokeTest::Resources::Sdks::RepositoriesTest < ScalarSmokeTest::Reso
     path: "/v1/sdks/{uid}/repositories",
     name: "link: only required params"
   ) do
-    client.sdks.repositories.link(
-      "UakgbKJ5m9gl0JDMbcJqL",
-      {base_branch: "main", language: "typescript", repository_id: 123456789}
-    )
+    client.sdks.repositories.link("UakgbKJ5m9gl0JDMbcJqL", { language: "typescript", repository_id: 123_456_789 })
   end
 
   smoke_case(
@@ -34,9 +31,9 @@ class ScalarSmokeTest::Resources::Sdks::RepositoriesTest < ScalarSmokeTest::Reso
     client.sdks.repositories.link(
       "UakgbKJ5m9gl0JDMbcJqL",
       {
-        base_branch: "main",
         language: "typescript",
-        repository_id: 123456789,
+        repository_id: 123_456_789,
+        base_branch: "main",
         prerelease_type: "beta",
         promotion: "automatic"
       }
@@ -49,7 +46,7 @@ class ScalarSmokeTest::Resources::Sdks::RepositoriesTest < ScalarSmokeTest::Reso
     path: "/v1/sdks/{uid}/repositories/{language}",
     name: "unlink"
   ) do
-    client.sdks.repositories.unlink("typescript", {uid: "UakgbKJ5m9gl0JDMbcJqL"})
+    client.sdks.repositories.unlink("typescript", { uid: "UakgbKJ5m9gl0JDMbcJqL" })
   end
 
   smoke_case(
@@ -60,7 +57,7 @@ class ScalarSmokeTest::Resources::Sdks::RepositoriesTest < ScalarSmokeTest::Reso
   ) do
     client.sdks.repositories.update_publishing(
       "typescript",
-      {uid: "UakgbKJ5m9gl0JDMbcJqL", publish_on_merge: true}
+      { uid: "UakgbKJ5m9gl0JDMbcJqL", publish_on_merge: true }
     )
   end
 

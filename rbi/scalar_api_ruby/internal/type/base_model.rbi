@@ -254,12 +254,12 @@ module Scalar
         def deconstruct_keys(keys)
         end
 
-        sig { params(a: T.anything).returns(String) }
-        def to_json(*a)
+        sig { params(args: T.anything).returns(String) }
+        def to_json(*args)
         end
 
-        sig { params(a: T.anything).returns(String) }
-        def to_yaml(*a)
+        sig { params(args: T.anything).returns(String) }
+        def to_yaml(*args)
         end
 
         # Create a new instance of a model.

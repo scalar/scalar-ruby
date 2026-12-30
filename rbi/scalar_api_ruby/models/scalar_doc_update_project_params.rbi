@@ -61,6 +61,23 @@ module Scalar
       sig { params(name: String).void }
       attr_writer :name
 
+      # When a build a dependency caused goes live: `automatic` on its own, `manual`
+      # when `rollbackDocsPublish` sets it live. A value equal to the team's policy for
+      # production is not stored, so the project keeps following the team.
+      sig do
+        returns(
+          T.nilable(Scalar::ScalarDocUpdateProjectParams::Promotion::OrSymbol)
+        )
+      end
+      attr_reader :promotion
+
+      sig do
+        params(
+          promotion: Scalar::ScalarDocUpdateProjectParams::Promotion::OrSymbol
+        ).void
+      end
+      attr_writer :promotion
+
       sig do
         params(
           slug: String,
@@ -72,6 +89,7 @@ module Scalar
           login_portal_uid:
             Scalar::ScalarDocUpdateProjectParams::LoginPortalUID::Variants,
           name: String,
+          promotion: Scalar::ScalarDocUpdateProjectParams::Promotion::OrSymbol,
           request_options: Scalar::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -84,6 +102,10 @@ module Scalar
         is_private: nil,
         login_portal_uid: nil,
         name: nil,
+        # When a build a dependency caused goes live: `automatic` on its own, `manual`
+        # when `rollbackDocsPublish` sets it live. A value equal to the team's policy for
+        # production is not stored, so the project keeps following the team.
+        promotion: nil,
         request_options: {}
       )
       end
@@ -99,6 +121,8 @@ module Scalar
             is_private: T::Boolean,
             login_portal_uid: T.any(String, Symbol),
             name: String,
+            promotion:
+              Scalar::ScalarDocUpdateProjectParams::Promotion::OrSymbol,
             request_options: Scalar::RequestOptions
           }
         )
@@ -119,6 +143,40 @@ module Scalar
           )
         end
         def self.variants
+        end
+      end
+
+      # When a build a dependency caused goes live: `automatic` on its own, `manual`
+      # when `rollbackDocsPublish` sets it live. A value equal to the team's policy for
+      # production is not stored, so the project keeps following the team.
+      module Promotion
+        extend Scalar::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Scalar::ScalarDocUpdateProjectParams::Promotion)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        AUTOMATIC =
+          T.let(
+            :automatic,
+            Scalar::ScalarDocUpdateProjectParams::Promotion::TaggedSymbol
+          )
+        MANUAL =
+          T.let(
+            :manual,
+            Scalar::ScalarDocUpdateProjectParams::Promotion::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Scalar::ScalarDocUpdateProjectParams::Promotion::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
         end
       end
     end

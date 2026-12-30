@@ -292,7 +292,7 @@ module Scalar
           #   @option state [Boolean] :can_retry
           #
           # @return [Object]
-          def dump(target, value, state: {can_retry: true})
+          def dump(target, value, state: { can_retry: true })
             case target
             in Scalar::Internal::Type::Converter
               target.dump(value, state: state)
@@ -337,7 +337,7 @@ module Scalar
             }
           end
         end
-        define_sorbet_constant!(:DumpState) { T.type_alias { {can_retry: T::Boolean} } }
+        define_sorbet_constant!(:DumpState) { T.type_alias { { can_retry: T::Boolean } } }
       end
     end
   end

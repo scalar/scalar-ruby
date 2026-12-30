@@ -33,7 +33,7 @@ module Scalar
         # @return [Enumerable<generic<Elem>>]
         def to_enum = super(:auto_paging_each)
 
-        alias_method :enum_for, :to_enum
+        alias enum_for to_enum
 
         # @api private
         #

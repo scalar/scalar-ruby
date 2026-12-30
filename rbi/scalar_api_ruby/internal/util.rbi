@@ -11,13 +11,37 @@ module Scalar
       def self.monotonic_secs
       end
 
+      RESOLVED_CREDENTIALS = T.let(:"Scalar::Internal::Util.resolved_credentials", Symbol)
+
+      PROVIDERS_IN_CALL = T.let(:"Scalar::Internal::Util.providers_in_call", Symbol)
+
       # @api private
       sig do
-        params(ns: T.any(T::Module[T.anything], T::Class[T.anything])).returns(
+        type_parameters(:U)
+          .params(blk: T.proc.returns(T.type_parameter(:U)))
+          .returns(T.type_parameter(:U))
+      end
+      def self.with_resolved_credentials(&blk)
+      end
+
+      # @api private
+      sig do
+        params(
+          owner: T.anything,
+          name: Symbol,
+          value: T.nilable(T.any(String, T.proc.returns(String)))
+        ).returns(T.nilable(String))
+      end
+      def self.resolve_credential(owner, name, value)
+      end
+
+      # @api private
+      sig do
+        params(namespace: T.any(T::Module[T.anything], T::Class[T.anything])).returns(
           T::Enumerable[T.any(T::Module[T.anything], T::Class[T.anything])]
         )
       end
-      def self.walk_namespaces(ns)
+      def self.walk_namespaces(namespace)
       end
 
       class << self
@@ -198,6 +222,20 @@ module Scalar
         sig { params(path: T.any(String, T::Array[String])).returns(String) }
         def interpolate_path(path)
         end
+
+        # @api private
+        #
+        # Refuses a path template one of whose encoded parameters is empty.
+        sig { params(template: String, encoded: T::Array[String]).void }
+        private def refuse_empty_parameter!(template, encoded)
+        end
+
+        # @api private
+        #
+        # Refuses an assembled path whose `.` or `..` segment would address a different endpoint.
+        sig { params(assembled: String).void }
+        private def refuse_dot_segment!(assembled)
+        end
       end
 
       class << self
@@ -372,26 +410,26 @@ module Scalar
         # @api private
         sig do
           params(
-            y: Enumerator::Yielder,
+            yielder: Enumerator::Yielder,
             val: T.anything,
             closing: T::Array[T.proc.void],
             content_type: T.nilable(String)
           ).void
         end
-        private def write_multipart_content(y, val:, closing:, content_type: nil)
+        private def write_multipart_content(yielder, val:, closing:, content_type: nil)
         end
 
         # @api private
         sig do
           params(
-            y: Enumerator::Yielder,
+            yielder: Enumerator::Yielder,
             boundary: String,
             key: T.any(Symbol, String),
             val: T.anything,
             closing: T::Array[T.proc.void]
           ).void
         end
-        private def write_multipart_chunk(y, boundary:, key:, val:, closing:)
+        private def write_multipart_chunk(yielder, boundary:, key:, val:, closing:)
         end
 
         # @api private
@@ -445,6 +483,34 @@ module Scalar
           ).returns(T.anything)
         end
         def decode_content(headers, stream:, suppress_error: false, truncate_at: nil, download: false)
+        end
+
+        # @api private
+        sig do
+          params(
+            stream: T::Enumerable[String],
+            suppress_error: T::Boolean,
+            truncate_at: T.nilable(Integer)
+          ).returns(T.anything)
+        end
+        private def decode_json_body(stream, suppress_error:, truncate_at:)
+        end
+
+        # @api private
+        sig { params(stream: T::Enumerable[String]).returns(T::Enumerable[T.anything]) }
+        private def decode_jsonl(stream)
+        end
+
+        # @api private
+        sig do
+          params(
+            content_type: T.nilable(String),
+            stream: T::Enumerable[String],
+            truncate_at: T.nilable(Integer),
+            download: T::Boolean
+          ).returns(StringIO)
+        end
+        private def decode_text_body(content_type, stream, truncate_at:, download:)
         end
       end
 

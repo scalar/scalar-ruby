@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module Scalar
+  # The SDK's runtime support: the model and converter types, the transport, and the response
+  # wrappers some methods may return.
   module Internal
     extend Scalar::Internal::Util::SorbetRuntimeSupport
 

@@ -18,7 +18,7 @@ class ScalarSmokeTest::Resources::ThemesTest < ScalarSmokeTest::ResourceTest
     name: "create: only required params"
   ) do
     client.themes.create(
-      {document: ":root { --scalar-color-1: #1f2937; }", name: "Acme Theme", slug: "acme-theme"}
+      { document: ":root { --scalar-color-1: #1f2937; }", name: "Acme Theme", slug: "acme-theme" }
     )
   end
 
@@ -64,7 +64,7 @@ class ScalarSmokeTest::Resources::ThemesTest < ScalarSmokeTest::ResourceTest
   ) do
     client.themes.update(
       "acme-theme",
-      {description: "API for managing Acme products and orders.", name: "Acme Theme"}
+      { description: "API for managing Acme products and orders.", name: "Acme Theme" }
     )
   end
 
@@ -92,6 +92,6 @@ class ScalarSmokeTest::Resources::ThemesTest < ScalarSmokeTest::ResourceTest
     path: "/v1/themes/{slug}",
     name: "replace_document"
   ) do
-    client.themes.replace_document("acme-theme", {document: ":root { --scalar-color-1: #1f2937; }"})
+    client.themes.replace_document("acme-theme", { document: ":root { --scalar-color-1: #1f2937; }" })
   end
 end

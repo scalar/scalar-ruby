@@ -27,9 +27,7 @@ require "timeout"
 
 # Prefer this checkout over an installed copy of the gem, so the tests exercise the code beside them.
 lib = File.expand_path("../lib", __dir__)
-if File.exist?(File.join(lib, "scalar_api_ruby.rb")) && !$LOAD_PATH.include?(lib)
-  $LOAD_PATH.unshift(lib)
-end
+$LOAD_PATH.unshift(lib) if File.exist?(File.join(lib, "scalar_api_ruby.rb")) && !$LOAD_PATH.include?(lib)
 require "scalar_api_ruby"
 
 require "minitest/autorun"
@@ -120,9 +118,7 @@ module ScalarSmokeTest
 
       define_method("test_#{name}") do
         skip("TEST_API_BASE_URL is not set") unless BASE_URL
-        unless ScalarSmokeTest.selected?(operation, path)
-          skip("not selected by SCALAR_SMOKE_FILTER")
-        end
+        skip("not selected by SCALAR_SMOKE_FILTER") unless ScalarSmokeTest.selected?(operation, path)
 
         started_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         begin
