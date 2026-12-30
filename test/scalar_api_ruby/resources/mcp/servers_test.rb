@@ -19,7 +19,7 @@ class ScalarSmokeTest::Resources::Mcp::ServersTest < ScalarSmokeTest::ResourceTe
     path: "/v1/mcp/servers",
     name: "create: only required params"
   ) do
-    client.mcp.servers.create({name: "Acme MCP"})
+    client.mcp.servers.create({ name: "Acme MCP" })
   end
 
   smoke_case(
@@ -28,7 +28,7 @@ class ScalarSmokeTest::Resources::Mcp::ServersTest < ScalarSmokeTest::ResourceTe
     path: "/v1/mcp/servers",
     name: "create: required and optional params"
   ) do
-    client.mcp.servers.create({name: "Acme MCP", project_uids: [""], slug: "acme-api", version_uids: [""]})
+    client.mcp.servers.create({ name: "Acme MCP", project_uids: [""], slug: "acme-api", version_uids: [""] })
   end
 
   smoke_case(

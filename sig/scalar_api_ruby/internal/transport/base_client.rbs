@@ -105,6 +105,8 @@ module Scalar
 
         private def auth_header_keys: -> ::Array[String]
 
+        private def resolved_credential: (Symbol name) -> String?
+
         private def user_agent: -> String
 
         private def generate_idempotency_key: -> String
@@ -123,7 +125,8 @@ module Scalar
           Scalar::Internal::Transport::BaseClient::request_input request,
           redirect_count: Integer,
           retry_count: Integer,
-          send_retry_header: bool
+          send_retry_header: bool,
+          ?rebuild: (^-> Scalar::Internal::Transport::BaseClient::request_input)?
         ) -> [Integer, top, Enumerable[String]]
 
         def request: (

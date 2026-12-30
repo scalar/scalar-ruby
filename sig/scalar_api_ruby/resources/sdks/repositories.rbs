@@ -4,9 +4,9 @@ module Scalar
       class Repositories
         def link: (
           String uid,
-          base_branch: String,
           language: Scalar::Models::Sdks::RepositoryLinkParams::language,
           repository_id: Integer,
+          ?base_branch: String,
           ?prerelease_type: String,
           ?promotion: Scalar::Models::Sdks::RepositoryLinkParams::promotion,
           ?request_options: Scalar::request_opts
@@ -40,9 +40,9 @@ module Scalar
         class WithRawResponse
           def link: (
             String uid,
-            base_branch: String,
             language: Scalar::Models::Sdks::RepositoryLinkParams::language,
             repository_id: Integer,
+            ?base_branch: String,
             ?prerelease_type: String,
             ?promotion: Scalar::Models::Sdks::RepositoryLinkParams::promotion,
             ?request_options: Scalar::request_opts

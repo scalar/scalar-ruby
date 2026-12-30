@@ -8,9 +8,9 @@ module Scalar
 
     DEFAULT_MAX_RETRY_DELAY: Float
 
-    attr_reader bearer_auth: String?
+    def bearer_auth: -> String?
 
-    attr_reader o_auth2: String?
+    def o_auth2: -> String?
 
     attr_reader registry: Scalar::Resources::Registry
 
@@ -43,8 +43,8 @@ module Scalar
     private def auth_header_keys: -> ::Array[String]
 
     def initialize: (
-      ?bearer_auth: String?,
-      ?o_auth2: String?,
+      ?bearer_auth: (String | ^-> String)?,
+      ?o_auth2: (String | ^-> String)?,
       ?base_url: String?,
       ?max_retries: Integer,
       ?timeout: Float,

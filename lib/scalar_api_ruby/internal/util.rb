@@ -9,24 +9,88 @@ module Scalar
       # @return [Float]
       def self.monotonic_secs = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
+      # Fiber-local slot holding the token-provider results of the request being built; see
+      # `with_resolved_credentials`.
+      RESOLVED_CREDENTIALS = :"Scalar::Internal::Util.resolved_credentials"
+
+      # Fiber-local slot holding the token providers being called right now; see `resolve_credential`.
+      PROVIDERS_IN_CALL = :"Scalar::Internal::Util.providers_in_call"
+
       # @api private
       #
-      # @param ns [Module, Class]
+      # Runs the block with a fresh cache of token-provider results, so building one request calls each
+      # provider once however often it reads the credential. The previous cache is restored after, so a
+      # provider that itself makes a request through another client does not clear this one's.
+      #
+      # @return [Object]
+      def self.with_resolved_credentials
+        previous = Thread.current[RESOLVED_CREDENTIALS]
+        Thread.current[RESOLVED_CREDENTIALS] = {}
+        yield
+      ensure
+        Thread.current[RESOLVED_CREDENTIALS] = previous
+      end
+
+      # @api private
+      #
+      # The credential a client option holds: the value itself, or what its token provider (anything
+      # responding to `call`, such as a `Proc`) returns. A provider is called each time the credential
+      # is applied, once per request however often building it reads the credential, so a rotating or
+      # fetched secret needs no new client. It must return a non-empty `String`: anything else raises
+      # rather than being sent as text. A provider that makes a request through the client it serves
+      # (an OAuth token request) would otherwise be called again for that request, and so on without
+      # end: while it is being called, the credential reads as `nil` instead.
+      #
+      # @param owner [Object]
+      #
+      # @param name [Symbol]
+      #
+      # @param value [String, #call, nil]
+      #
+      # @raise [ArgumentError]
+      # @return [String, nil]
+      def self.resolve_credential(owner, name, value)
+        return value unless value.respond_to?(:call)
+
+        cache = Thread.current[RESOLVED_CREDENTIALS]
+        key = [owner.object_id, name]
+        return cache.fetch(key) if cache&.key?(key)
+
+        in_call = Thread.current[PROVIDERS_IN_CALL] || []
+        return nil if in_call.any? { _1.equal?(value) }
+
+        begin
+          Thread.current[PROVIDERS_IN_CALL] = [*in_call, value]
+          resolved = value.call
+        ensure
+          Thread.current[PROVIDERS_IN_CALL] = in_call
+        end
+        unless resolved.is_a?(String) && !resolved.empty?
+          raise ArgumentError, "Expected the `#{name}` token provider to return a non-empty String"
+        end
+
+        cache[key] = resolved unless cache.nil?
+        resolved
+      end
+
+      # @api private
+      #
+      # @param namespace [Module, Class]
       #
       # @return [Enumerable<Module, Class>]
-      def self.walk_namespaces(ns)
-        ns
+      def self.walk_namespaces(namespace)
+        namespace
           .constants(false)
           .lazy
           .flat_map do
-            case (c = ns.const_get(_1, false))
+            case (c = namespace.const_get(_1, false))
             in Module | Class
               walk_namespaces(c)
             else
               []
             end
           end
-          .chain([ns])
+          .chain([namespace])
       end
 
       class << self
@@ -113,7 +177,7 @@ module Scalar
           in true | false | nil => coerced
             coerced
           else
-            raise ArgumentError.new("Unable to coerce #{input.inspect} into boolean value")
+            raise ArgumentError, "Unable to coerce #{input.inspect} into boolean value"
           end
         end
 
@@ -162,30 +226,12 @@ module Scalar
           else
             message =
               "Expected a #{Hash} or #{Scalar::Internal::Type::BaseModel}, got #{input.inspect}"
-            raise ArgumentError.new(message)
+            raise ArgumentError, message
           end
         end
       end
 
       class << self
-        # @api private
-        #
-        # @param lhs [Object]
-        # @param rhs [Object]
-        # @param concat [Boolean]
-        #
-        # @return [Object]
-        private def deep_merge_lr(lhs, rhs, concat: false)
-          case [lhs, rhs, concat]
-          in [Hash, Hash, _]
-            lhs.merge(rhs) { deep_merge_lr(_2, _3, concat: concat) }
-          in [Array, Array, true]
-            lhs.concat(rhs)
-          else
-            rhs
-          end
-        end
-
         # @api private
         #
         # Recursively merge one hash with another. If the values at a given key are not
@@ -235,6 +281,26 @@ module Scalar
             pick.call(data)
           else
             blk&.call
+          end
+        end
+
+        private
+
+        # @api private
+        #
+        # @param lhs [Object]
+        # @param rhs [Object]
+        # @param concat [Boolean]
+        #
+        # @return [Object]
+        def deep_merge_lr(lhs, rhs, concat: false)
+          case [lhs, rhs, concat]
+          in [Hash, Hash, _]
+            lhs.merge(rhs) { deep_merge_lr(_2, _3, concat: concat) }
+          in [Array, Array, true]
+            lhs.concat(rhs)
+          else
+            rhs
           end
         end
       end
@@ -413,6 +479,8 @@ module Scalar
           redact_query_lowered(text, keys.map { _1.downcase(:ascii).b }.uniq.reject(&:empty?))
         end
 
+        private
+
         # @api private
         #
         # {redact_query} with the keys already lowercased to bytes, as {PRINTED_QUERY_KEYS_LOWERED}
@@ -422,7 +490,7 @@ module Scalar
         # @param lowered [Array<String>]
         #
         # @return [String, nil]
-        private def redact_query_lowered(text, lowered)
+        def redact_query_lowered(text, lowered)
           return text if text.nil? || lowered.empty?
 
           source = text.b
@@ -457,7 +525,7 @@ module Scalar
         # @param cut [Boolean]
         #
         # @return [String]
-        private def redact_userinfo_text(text, cut)
+        def redact_userinfo_text(text, cut)
           source = text.b
           out = "".b
           index = 0
@@ -491,7 +559,9 @@ module Scalar
           out << source.byteslice(index, source.bytesize - index)
           out.force_encoding(text.encoding)
         end
+      end
 
+      class << self
         # @api private
         #
         # @param path [String, Integer]
@@ -529,22 +599,45 @@ module Scalar
             ""
           in [String => p, *interpolations]
             encoded = interpolations.map { encode_path(_1) }
-            if encoded.any?(&:empty?)
-              raise ArgumentError.new(
-                "A path parameter in `#{p}` is empty, which would address a different endpoint."
-              )
-            end
-
-            assembled = format(p, *encoded)
-            # Only the path takes part in dot-segment removal, not a query the template carries.
-            segment = assembled.split(/[?#]/, 2).first.to_s.split("/").find { %w[. ..].include?(_1) }
-            unless segment.nil?
-              message =
-                "The request path `#{assembled}` contains a #{segment.inspect} segment, which would address a different endpoint."
-              raise ArgumentError.new(message)
-            end
-            assembled
+            refuse_empty_parameter!(p, encoded)
+            format(p, *encoded).tap { refuse_dot_segment!(_1) }
           end
+        end
+
+        private
+
+        # @api private
+        #
+        # Refuses a path template of {interpolate_path} when one of its encoded parameters is empty,
+        # which would address the parent collection.
+        #
+        # @param template [String]
+        # @param encoded [Array<String>]
+        #
+        # @raise [ArgumentError]
+        def refuse_empty_parameter!(template, encoded)
+          return unless encoded.any?(&:empty?)
+
+          raise ArgumentError,
+                "A path parameter in `#{template}` is empty, which would address a different endpoint."
+        end
+
+        # @api private
+        #
+        # Refuses the assembled path of {interpolate_path} when a `.` or `..` segment in it would
+        # address a different endpoint.
+        #
+        # @param assembled [String]
+        #
+        # @raise [ArgumentError]
+        def refuse_dot_segment!(assembled)
+          # Only the path takes part in dot-segment removal, not a query the template carries.
+          segment = assembled.split(/[?#]/, 2).first.to_s.split("/").find { %w[. ..].include?(_1) }
+          return if segment.nil?
+
+          message =
+            "The request path `#{assembled}` contains a #{segment.inspect} segment, which would address a different endpoint."
+          raise ArgumentError, message
         end
       end
 
@@ -576,6 +669,17 @@ module Scalar
 
         # @api private
         #
+        # @param query [Hash{String=>Array<String>, String, nil}, nil]
+        #
+        # @return [String, nil]
+        def encode_query(query)
+          query.to_h.empty? ? nil : URI.encode_www_form(query)
+        end
+
+        private
+
+        # @api private
+        #
         # `+` is a space, and each run of `%XX` escapes becomes the bytes it encodes. A `%` that starts
         # no valid escape is kept as written rather than raising. The result is UTF-8 when its bytes
         # are, else it keeps the input's encoding.
@@ -586,21 +690,12 @@ module Scalar
         # @param component [String]
         #
         # @return [String]
-        private def unescape_query_component(component)
+        def unescape_query_component(component)
           bytes = component.b
           kept = bytes.end_with?("%+") ? bytes.slice!(-1..) : ""
           unescaped = bytes.tr("+", " ").gsub(/(?:%\h\h)+/) { [_1.delete("%")].pack("H*") } << kept
           unescaped.force_encoding(Encoding::UTF_8)
           unescaped.valid_encoding? ? unescaped : unescaped.force_encoding(component.encoding)
-        end
-
-        # @api private
-        #
-        # @param query [Hash{String=>Array<String>, String, nil}, nil]
-        #
-        # @return [String, nil]
-        def encode_query(query)
-          query.to_h.empty? ? nil : URI.encode_www_form(query)
         end
       end
 
@@ -612,7 +707,7 @@ module Scalar
         # @return [Hash{Symbol=>String, Integer, nil}]
         def parse_uri(url)
           parsed = URI::Generic.component.zip(URI.split(url)).to_h
-          {**parsed, query: decode_query(parsed.fetch(:query))}
+          { **parsed, query: decode_query(parsed.fetch(:query)) }
         end
 
         # @api private
@@ -665,7 +760,7 @@ module Scalar
           base_path, base_query = lhs.fetch_values(:path, :query)
           slashed = base_path.end_with?("/") ? base_path : "#{base_path}/"
 
-          merged = {**parse_uri(rhs.fetch(:path)), **rhs.except(:path, :query)}
+          merged = { **parse_uri(rhs.fetch(:path)), **rhs.except(:path, :query) }
           parsed_path, parsed_query = merged.fetch_values(:path, :query)
           override = URI::Generic.build(**merged.slice(:scheme, :host, :port), path: parsed_path)
 
@@ -769,24 +864,6 @@ module Scalar
         # @api private
         #
         # @param max_len [Integer, nil]
-        #
-        # @return [String]
-        private def read_enum(max_len)
-          case max_len
-          in nil
-            @stream.to_a.join
-          in Integer
-            @buf << @stream.next while @buf.length < max_len
-            @buf.slice!(..max_len)
-          end
-        rescue StopIteration
-          @stream = nil
-          @buf.slice!(0..)
-        end
-
-        # @api private
-        #
-        # @param max_len [Integer, nil]
         # @param out_string [String, nil]
         #
         # @return [String, nil]
@@ -826,6 +903,26 @@ module Scalar
             end
           @buf = String.new
           @blk = blk
+        end
+
+        private
+
+        # @api private
+        #
+        # @param max_len [Integer, nil]
+        #
+        # @return [String]
+        def read_enum(max_len)
+          case max_len
+          in nil
+            @stream.to_a.join
+          in Integer
+            @buf << @stream.next while @buf.length < max_len
+            @buf.slice!(..max_len)
+          end
+        rescue StopIteration
+          @stream = nil
+          @buf.slice!(0..)
         end
       end
 
@@ -876,6 +973,8 @@ module Scalar
           out
         end
 
+        private
+
         # @api private
         #
         # @param collection [Hash{Symbol=>Object}]
@@ -883,7 +982,7 @@ module Scalar
         # @param element [Object]
         #
         # @return [nil]
-        private def write_query_param_element!(collection, key, element)
+        def write_query_param_element!(collection, key, element)
           case element
           in Hash
             element.each { |name, value| write_query_param_element!(collection, "#{key}[#{name}]", value) }
@@ -895,42 +994,9 @@ module Scalar
             collection[key] = element.to_s
           end
         end
+      end
 
-        # @api private
-        #
-        # @param y [Enumerator::Yielder]
-        # @param val [Object]
-        # @param closing [Array<Proc>]
-        # @param content_type [String, nil]
-        private def write_multipart_content(y, val:, closing:, content_type: nil)
-          content_line = "Content-Type: %s\r\n\r\n"
-
-          case val
-          in Scalar::FilePart
-            return (
-              write_multipart_content(y, val: val.content, closing: closing, content_type: val.content_type)
-            )
-          in Pathname
-            y << format(content_line, content_type || "application/octet-stream")
-            io = val.open(binmode: true)
-            closing << io.method(:close)
-            IO.copy_stream(io, y)
-          in IO
-            y << format(content_line, content_type || "application/octet-stream")
-            IO.copy_stream(val, y)
-          in StringIO
-            y << format(content_line, content_type || "application/octet-stream")
-            y << val.string
-          in -> { primitive?(_1) }
-            y << format(content_line, content_type || "text/plain")
-            y << val.to_s
-          else
-            y << format(content_line, content_type || "application/json")
-            y << JSON.generate(val)
-          end
-          y << "\r\n"
-        end
-
+      class << self
         # @api private
         #
         # A multipart field name escaped for its quoted `name` parameter: `"` as `%22`, a backslash
@@ -945,31 +1011,68 @@ module Scalar
           name.to_s.gsub(/["\\\x00-\x1A\x1C-\x1F]/) { _1 == "\\" ? "\\\\" : format("%%%02X", _1.ord) }
         end
 
+        private
+
         # @api private
         #
-        # @param y [Enumerator::Yielder]
+        # @param yielder [Enumerator::Yielder]
+        # @param val [Object]
+        # @param closing [Array<Proc>]
+        # @param content_type [String, nil]
+        def write_multipart_content(yielder, val:, closing:, content_type: nil)
+          content_line = "Content-Type: %s\r\n\r\n"
+
+          case val
+          in Scalar::FilePart
+            return (
+              write_multipart_content(yielder, val: val.content, closing: closing, content_type: val.content_type)
+            )
+          in Pathname
+            yielder << format(content_line, content_type || "application/octet-stream")
+            io = val.open(binmode: true)
+            closing << io.method(:close)
+            IO.copy_stream(io, yielder)
+          in IO
+            yielder << format(content_line, content_type || "application/octet-stream")
+            IO.copy_stream(val, yielder)
+          in StringIO
+            yielder << format(content_line, content_type || "application/octet-stream")
+            yielder << val.string
+          in -> { primitive?(_1) }
+            yielder << format(content_line, content_type || "text/plain")
+            yielder << val.to_s
+          else
+            yielder << format(content_line, content_type || "application/json")
+            yielder << JSON.generate(val)
+          end
+          yielder << "\r\n"
+        end
+
+        # @api private
+        #
+        # @param yielder [Enumerator::Yielder]
         # @param boundary [String]
         # @param key [Symbol, String]
         # @param val [Object]
         # @param closing [Array<Proc>]
-        private def write_multipart_chunk(y, boundary:, key:, val:, closing:)
-          y << "--#{boundary}\r\n"
-          y << "Content-Disposition: form-data"
+        def write_multipart_chunk(yielder, boundary:, key:, val:, closing:)
+          yielder << "--#{boundary}\r\n"
+          yielder << "Content-Disposition: form-data"
 
-          y << "; name=\"#{encode_form_name(key)}\"" unless key.nil?
+          yielder << "; name=\"#{encode_form_name(key)}\"" unless key.nil?
 
           case val
           in Scalar::FilePart unless val.filename.nil?
             filename = encode_path(val.filename)
-            y << "; filename=\"#{filename}\""
+            yielder << "; filename=\"#{filename}\""
           in Pathname | IO if val.respond_to?(:to_path)
             filename = encode_path(::File.basename(val.to_path))
-            y << "; filename=\"#{filename}\""
+            yielder << "; filename=\"#{filename}\""
           else
           end
-          y << "\r\n"
+          yielder << "\r\n"
 
-          write_multipart_content(y, val: val, closing: closing)
+          write_multipart_content(yielder, val: val, closing: closing)
         end
 
         # @api private
@@ -979,7 +1082,7 @@ module Scalar
         # @param body [Object]
         #
         # @return [Array(String, Enumerable<String>)]
-        private def encode_multipart_streaming(body)
+        def encode_multipart_streaming(body)
           # rubocop:disable Style/CaseEquality
           # RFC 1521 Section 7.2.1 says we should have 70 char maximum for boundary length
           boundary = SecureRandom.urlsafe_base64(46)
@@ -1010,7 +1113,9 @@ module Scalar
           [boundary, fused_io]
           # rubocop:enable Style/CaseEquality
         end
+      end
 
+      class << self
         # @api private
         #
         # A form body is encoded the way the query string is, through `encode_query_params`, so a list
@@ -1022,28 +1127,6 @@ module Scalar
         # @return [String]
         def encode_form(body)
           URI.encode_www_form(encode_query_params(form_field_value(body)))
-        end
-
-        # @api private
-        #
-        # @param value [Object]
-        #
-        # @return [Object]
-        private def form_field_value(value)
-          case value
-          in Hash
-            value.transform_values { form_field_value(_1) }
-          in Array
-            value.map { form_field_value(_1) }
-          in Scalar::FilePart
-            form_field_value(value.content)
-          in StringIO
-            value.string
-          in IO | Pathname
-            value.read
-          else
-            value
-          end
         end
 
         # @api private
@@ -1067,7 +1150,7 @@ module Scalar
             [headers, encode_form(body)]
           in [%r{^multipart/form-data}, Hash | Scalar::Internal::Type::FileInput]
             boundary, strio = encode_multipart_streaming(body)
-            headers = {**headers, "content-type" => "#{content_type}; boundary=#{boundary}"}
+            headers = { **headers, "content-type" => "#{content_type}; boundary=#{boundary}" }
             [headers, strio]
           in [_, Symbol | Numeric]
             [headers, body.to_s]
@@ -1081,6 +1164,32 @@ module Scalar
           # rubocop:enable Style/CaseEquality
         end
 
+        private
+
+        # @api private
+        #
+        # @param value [Object]
+        #
+        # @return [Object]
+        def form_field_value(value)
+          case value
+          in Hash
+            value.transform_values { form_field_value(_1) }
+          in Array
+            value.map { form_field_value(_1) }
+          in Scalar::FilePart
+            form_field_value(value.content)
+          in StringIO
+            value.string
+          in IO | Pathname
+            value.read
+          else
+            value
+          end
+        end
+      end
+
+      class << self
         # @api private
         #
         # https://www.iana.org/assignments/character-sets/character-sets.xhtml
@@ -1122,7 +1231,7 @@ module Scalar
             if chunk.bytesize > room
               unless truncate
                 message = "The response body is larger than the #{limit}-byte limit for a buffered response."
-                raise Scalar::Errors::Error.new(message)
+                raise Scalar::Errors::Error, message
               end
 
               body << chunk.byteslice(0, room)
@@ -1155,44 +1264,84 @@ module Scalar
         def decode_content(headers, stream:, suppress_error: false, truncate_at: nil, download: false)
           case (content_type = headers["content-type"])
           in Scalar::Internal::Util::JSON_CONTENT
-            json =
-              if truncate_at.nil?
-                read_body(stream, limit: Scalar::Internal::Util::MAX_BUFFERED_BODY_BYTES)
-              else
-                read_body(stream, limit: truncate_at, truncate: true)
-              end
-            return nil if json.empty?
-
-            begin
-              JSON.parse(json, symbolize_names: true)
-            rescue JSON::ParserError => e
-              raise e unless suppress_error
-              json
-            end
+            decode_json_body(stream, suppress_error: suppress_error, truncate_at: truncate_at)
           in Scalar::Internal::Util::JSONL_CONTENT
-            lines = decode_lines(stream)
-            chain_fused(lines) do |y|
-              lines.each do
-                next if _1.empty?
-
-                y << JSON.parse(_1, symbolize_names: true)
-              end
-            end
+            decode_jsonl(stream)
           in %r{^text/event-stream}
-            lines = decode_lines(stream)
-            decode_sse(lines)
+            decode_sse(decode_lines(stream))
           else
-            text =
-              if !truncate_at.nil?
-                read_body(stream, limit: truncate_at, truncate: true)
-              elsif download
-                stream.to_a.join
-              else
-                read_body(stream, limit: Scalar::Internal::Util::MAX_BUFFERED_BODY_BYTES)
-              end
-            force_charset!(content_type, text: text)
-            StringIO.new(text)
+            decode_text_body(content_type, stream, truncate_at: truncate_at, download: download)
           end
+        end
+
+        private
+
+        # @api private
+        #
+        # A JSON body of {decode_content}, buffered up to its limit and parsed; `nil` when it is empty.
+        #
+        # @param stream [Enumerable<String>]
+        # @param suppress_error [Boolean] return the unparsed text rather than raise on invalid JSON
+        # @param truncate_at [Integer, nil]
+        #
+        # @raise [JSON::ParserError]
+        # @return [Object]
+        def decode_json_body(stream, suppress_error:, truncate_at:)
+          # A body cut at `truncate_at` is kept short; one over the buffered-body limit is refused.
+          limit = truncate_at || Scalar::Internal::Util::MAX_BUFFERED_BODY_BYTES
+          json = read_body(stream, limit: limit, truncate: !truncate_at.nil?)
+          return nil if json.empty?
+
+          begin
+            JSON.parse(json, symbolize_names: true)
+          rescue JSON::ParserError => e
+            raise e unless suppress_error
+
+            json
+          end
+        end
+
+        # @api private
+        #
+        # A JSON Lines body of {decode_content}, parsed one non-empty line at a time as it arrives.
+        #
+        # @param stream [Enumerable<String>]
+        #
+        # @return [Enumerable<Object>]
+        def decode_jsonl(stream)
+          lines = decode_lines(stream)
+          chain_fused(lines) do |y|
+            lines.each do
+              next if _1.empty?
+
+              y << JSON.parse(_1, symbolize_names: true)
+            end
+          end
+        end
+
+        # @api private
+        #
+        # Any other body of {decode_content}, read into one string in the charset its type names: cut
+        # at `truncate_at` when given, whole for a `download`, else held to {MAX_BUFFERED_BODY_BYTES}.
+        #
+        # @param content_type [String, nil]
+        # @param stream [Enumerable<String>]
+        # @param truncate_at [Integer, nil]
+        # @param download [Boolean]
+        #
+        # @raise [Scalar::Errors::Error] when the body is over the buffered-body limit
+        # @return [StringIO]
+        def decode_text_body(content_type, stream, truncate_at:, download:)
+          text =
+            if !truncate_at.nil?
+              read_body(stream, limit: truncate_at, truncate: true)
+            elsif download
+              stream.to_a.join
+            else
+              read_body(stream, limit: Scalar::Internal::Util::MAX_BUFFERED_BODY_BYTES)
+            end
+          force_charset!(content_type, text: text)
+          StringIO.new(text)
         end
       end
 
@@ -1296,22 +1445,6 @@ module Scalar
 
         # @api private
         #
-        # Fails a stream whose pending line or event has outgrown {MAX_PENDING_STREAM_BYTES}.
-        #
-        # @param bytesize [Integer]
-        #
-        # @raise [Scalar::Errors::Error]
-        private def check_pending_stream!(bytesize)
-          limit = Scalar::Internal::Util::MAX_PENDING_STREAM_BYTES
-          return if bytesize <= limit
-
-          raise Scalar::Errors::Error.new(
-            "A stream line or event is larger than the #{limit}-byte limit."
-          )
-        end
-
-        # @api private
-        #
         # https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream
         #
         # Assumes that `lines` has been decoded with `#decode_lines`.
@@ -1320,16 +1453,16 @@ module Scalar
         #
         # @return [Enumerable<Hash{Symbol=>Object}>]
         def decode_sse(lines)
-          # rubocop:disable Metrics/BlockLength
           chain_fused(lines) do |y|
-            blank = {event: nil, data: nil, id: nil, retry: nil}
+            blank = { event: nil, data: nil, id: nil, retry: nil }
             current = {}
 
             lines.each do |line|
               case line.sub(/\R$/, "")
               in ""
                 next if current.empty?
-                y << {**blank, **current}
+
+                y << { **blank, **current }
                 current = {}
               in /^:/
                 next
@@ -1352,10 +1485,26 @@ module Scalar
               else
               end
             end
-            # rubocop:enable Metrics/BlockLength
 
-            y << {**blank, **current} unless current.empty?
+            y << { **blank, **current } unless current.empty?
           end
+        end
+
+        private
+
+        # @api private
+        #
+        # Fails a stream whose pending line or event has outgrown {MAX_PENDING_STREAM_BYTES}.
+        #
+        # @param bytesize [Integer]
+        #
+        # @raise [Scalar::Errors::Error]
+        def check_pending_stream!(bytesize)
+          limit = Scalar::Internal::Util::MAX_PENDING_STREAM_BYTES
+          return if bytesize <= limit
+
+          raise Scalar::Errors::Error,
+                "A stream line or event is larger than the #{limit}-byte limit."
         end
       end
 
@@ -1366,18 +1515,13 @@ module Scalar
 
         # @api private
         #
-        # @return [Hash{Symbol=>Object}]
-        private def sorbet_runtime_constants = @sorbet_runtime_constants ||= {}
-
-        # @api private
-        #
         # @param name [Symbol]
         def const_missing(name)
           super unless sorbet_runtime_constants.key?(name)
 
           unless Object.const_defined?(:T)
             message = "Trying to access a Sorbet constant #{name.inspect} without `sorbet-runtime`."
-            raise MissingSorbetRuntimeError.new(message)
+            raise MissingSorbetRuntimeError, message
           end
 
           sorbet_runtime_constants.fetch(name).call
@@ -1420,6 +1564,13 @@ module Scalar
             end
           end
         end
+
+        private
+
+        # @api private
+        #
+        # @return [Hash{Symbol=>Object}]
+        def sorbet_runtime_constants = @sorbet_runtime_constants ||= {}
       end
 
       extend Scalar::Internal::Util::SorbetRuntimeSupport

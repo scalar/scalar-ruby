@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module Scalar
+  # The API client: it holds the base URL, timeout and retry settings, and every resource and
+  # operation is reached through it.
   class Client < Scalar::Internal::Transport::BaseClient
     # Default max number of retries to attempt after a failed retryable request.
     DEFAULT_MAX_RETRIES = 2
@@ -16,10 +18,10 @@ module Scalar
     DEFAULT_MAX_RETRY_DELAY = 8.0
 
     # @return [String, nil]
-    attr_reader :bearer_auth
+    def bearer_auth = resolved_credential(:bearer_auth)
 
     # @return [String, nil]
-    attr_reader :o_auth2
+    def o_auth2 = resolved_credential(:o_auth2)
 
     # Registry
     # @return [Scalar::Resources::Registry]
@@ -77,41 +79,13 @@ module Scalar
       @with_raw_response ||= Scalar::Client::WithRawResponse.new(client: raw_response_client)
     end
 
-    # @api private
-    #
-    # @return [Hash{String=>String}]
-    private def auth_headers
-      {**auth_bearer_auth, **auth_o_auth2}
-    end
-
-    # @api private
-    #
-    # @return [Hash{String=>String}]
-    private def auth_bearer_auth
-      return {} if @bearer_auth.to_s.empty?
-
-      {"authorization" => "Bearer #{@bearer_auth}"}
-    end
-
-    # @api private
-    #
-    # @return [Hash{String=>String}]
-    private def auth_o_auth2
-      return {} if @o_auth2.to_s.empty?
-
-      {"authorization" => "Bearer #{@o_auth2}"}
-    end
-
-    # @api private
-    #
-    # @return [Array<String>]
-    private def auth_header_keys = ["authorization"]
-
     # Creates and returns a new client for interacting with the API.
     #
-    # @param bearer_auth [String, nil] Defaults to `ENV["BEARER_AUTH"]`
+    # @param bearer_auth [String, Proc, nil] Defaults to `ENV["BEARER_AUTH"]`. A `Proc` (or anything responding to `call`) is
+    # called for the value on each request.
     #
-    # @param o_auth2 [String, nil] Defaults to `ENV["SCALAR_OAUTH_TOKEN"]`
+    # @param o_auth2 [String, Proc, nil] Defaults to `ENV["SCALAR_OAUTH_TOKEN"]`. A `Proc` (or anything responding to
+    # `call`) is called for the value on each request.
     #
     # @param base_url [String, nil] Override the default base URL for the API, e.g.,
     # `"https://api.example.com/v2/"`. Defaults to `ENV["SCALAR_BASE_URL"]`
@@ -140,15 +114,13 @@ module Scalar
         parsed = {}
         custom_headers_env.split("\n").each do |line|
           colon = line.index(":")
-          unless colon.nil?
-            parsed[line[0...colon].strip] = line[(colon + 1)..].strip
-          end
+          parsed[line[0...colon].strip] = line[(colon + 1)..].strip unless colon.nil?
         end
         headers = parsed.merge(headers)
       end
 
-      @bearer_auth = bearer_auth&.to_s
-      @o_auth2 = o_auth2&.to_s
+      @bearer_auth = bearer_auth.respond_to?(:call) ? bearer_auth : bearer_auth&.to_s
+      @o_auth2 = o_auth2.respond_to?(:call) ? o_auth2 : o_auth2&.to_s
 
       super(
         base_url: base_url,
@@ -232,5 +204,39 @@ module Scalar
         @mcp = Scalar::Resources::Mcp::WithRawResponse.new(client: client)
       end
     end
+
+    private
+
+    # @api private
+    #
+    # @return [Hash{String=>String}]
+    def auth_headers
+      { **auth_bearer_auth, **auth_o_auth2 }
+    end
+
+    # @api private
+    #
+    # @return [Hash{String=>String}]
+    def auth_bearer_auth
+      token = resolved_credential(:bearer_auth)
+      return {} if token.to_s.empty?
+
+      { "authorization" => "Bearer #{token}" }
+    end
+
+    # @api private
+    #
+    # @return [Hash{String=>String}]
+    def auth_o_auth2
+      token = resolved_credential(:o_auth2)
+      return {} if token.to_s.empty?
+
+      { "authorization" => "Bearer #{token}" }
+    end
+
+    # @api private
+    #
+    # @return [Array<String>]
+    def auth_header_keys = ["authorization"]
   end
 end

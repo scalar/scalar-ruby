@@ -19,7 +19,7 @@ class ScalarSmokeTest::Resources::Schemas::AccessGroupTest < ScalarSmokeTest::Re
     path: "/v1/schemas/{namespace}/{slug}/access-group",
     name: "create"
   ) do
-    client.schemas.access_group.create("customer", {access_group_slug: "acme-api", namespace: "acme"})
+    client.schemas.access_group.create("customer", { access_group_slug: "acme-api", namespace: "acme" })
   end
 
   smoke_case(
@@ -28,6 +28,6 @@ class ScalarSmokeTest::Resources::Schemas::AccessGroupTest < ScalarSmokeTest::Re
     path: "/v1/schemas/{namespace}/{slug}/access-group",
     name: "delete"
   ) do
-    client.schemas.access_group.delete("customer", {access_group_slug: "acme-api", namespace: "acme"})
+    client.schemas.access_group.delete("customer", { access_group_slug: "acme-api", namespace: "acme" })
   end
 end

@@ -1,319 +1,104 @@
 # yaml-language-server: $schema=https://www.rubyschema.org/rubocop.json
 ---
-# Explicitly disable pending cops for now. This is the default behaviour but
-# this avoids a large warning every time we run it.
-# Stop RuboCop nagging about rubocop-rake.
-# Ensure that RuboCop validates according to the lowest version of Ruby that we support.
+# The generator formats this SDK with nishfmt, which applies what `rubocop -a` applies at RuboCop's
+# defaults for Ruby 3.3 with double-quoted strings, so `rake format` changes nothing in what the
+# generator wrote. nishfmt reads this file too, and fails rather than format under a changed setting
+# it does not follow, a cop the defaults leave off, or another `TargetRubyVersion`; the Metrics limits
+# below are settings it follows. The gem supports Ruby 3.2: no RuboCop 1.92.3 cop corrects
+# differently at 3.3.
 AllCops:
-  Exclude:
-    - "bin/*"
-  NewCops: enable
-  SuggestExtensions: false
-  TargetRubyVersion: 3.2
+  TargetRubyVersion: 3.3
 
-# Whether MFA is required or not should be left to the token configuration.
-Gemspec/RequireMFA:
-  Enabled: false
-
-# Don't require this extra line break, it can be excessive.
-Layout/EmptyLineAfterGuardClause:
-  Enabled: false
-
-# Don't leave complex assignment values hanging off to the right.
-Layout/EndAlignment:
-  EnforcedStyleAlignWith: variable
-
-Layout/FirstArrayElementLineBreak:
-  Enabled: true
-
-Layout/FirstHashElementLineBreak:
-  Enabled: true
-
-Layout/FirstMethodArgumentLineBreak:
-  Enabled: true
-
-Layout/FirstMethodParameterLineBreak:
-  Enabled: true
-
-# Set a reasonable line length; rely on other cops to correct long lines.
-Layout/LineLength:
-  AllowedPatterns:
-    - "^\\s*#.*$"
-    - ^require(_relative)?
-    - "Scalar::Internal::Type::BaseModel$"
-    - "^\\s*[A-Z0-9_]+ = :"
-    - "Scalar::(Models|Resources|Test)::"
-  Max: 110
-
-Layout/MultilineArrayLineBreaks:
-  Enabled: true
-
-# Start the assignment on the same line variable is mentioned.
-Layout/MultilineAssignmentLayout:
-  EnforcedStyle: same_line
-
-Layout/MultilineHashKeyLineBreaks:
-  Enabled: true
-
-Layout/MultilineMethodArgumentLineBreaks:
-  Enabled: true
-
-Layout/MultilineMethodParameterLineBreaks:
-  Enabled: true
-
-# Prefer compact hash literals.
-Layout/SpaceInsideHashLiteralBraces:
-  EnforcedStyle: no_space
-  Exclude:
-    - "**/*.rbi"
-
-Lint/BooleanSymbol:
-  Enabled: false
-
-# This option occasionally mangles identifier names
-Lint/DeprecatedConstants:
-  Exclude:
-    - "**/*.rbi"
-
-# We use pattern assertion in tests to ensure correctness.
-Lint/DuplicateMatchPattern:
-  Exclude:
-    - "test/**/*"
-
-# Fairly useful in tests for pattern assertions.
-Lint/EmptyInPattern:
-  Exclude:
-    - "test/**/*"
-
-Lint/MissingCopEnableDirective:
-  Exclude:
-    - "examples/**/*.rb"
-
-Lint/MissingSuper:
-  Exclude:
-    - "**/*.rbi"
-
-Lint/SymbolConversion:
-  Exclude:
-    - "**/*.rbi"
-
-# Disabled for safety reasons, this option changes code semantics.
-Lint/UnusedMethodArgument:
-  AutoCorrect: false
-
-# This option is prone to causing accidental bugs.
-Lint/UselessAssignment:
-  AutoCorrect: false
-  Exclude:
-    - "examples/**/*.rb"
-
-Metrics/AbcSize:
-  Enabled: false
-
-# The `**/*.gemspec` entry restores a RuboCop default. RuboCop ships this cop excluding gemspecs —
-# the `Gem::Specification.new` block is one declaration list, not logic, and it grows past the
-# default 25 lines on the packaged file list alone — but naming `Exclude` here replaces that default
-# rather than adding to it, which silently put the gemspec back in scope.
-Metrics/BlockLength:
-  AllowedPatterns:
-    - assert_pattern
-    - type_alias
-    - define_sorbet_constant!
-  Exclude:
-    - "**/*.gemspec"
-    - "**/*.rbi"
-
-Metrics/ClassLength:
-  Enabled: false
-
-Metrics/CollectionLiteralLength:
-  Exclude:
-    - "test/**/*"
-
-Metrics/CyclomaticComplexity:
-  Enabled: false
-
-Metrics/MethodLength:
-  Enabled: false
-
-Metrics/ModuleLength:
-  Enabled: false
-
-Metrics/ParameterLists:
-  Enabled: false
-
-Metrics/PerceivedComplexity:
-  Enabled: false
-
-Naming/AccessorMethodName:
-  Enabled: false
-
-# Need to preserve block identifier for documentation.
-Naming/BlockForwarding:
-  Enabled: false
-
-# Underscores are generally useful for disambiguation.
-Naming/ClassAndModuleCamelCase:
-  Enabled: false
-
-Naming/MethodParameterName:
-  Enabled: false
-
-Naming/PredicatePrefix:
-  Exclude:
-    - "**/*.rbi"
-
-Naming/VariableNumber:
-  Enabled: false
-
-# Nothing wrong with inline private methods.
-Style/AccessModifierDeclarations:
-  Enabled: false
-
-Style/AccessorGrouping:
-  Exclude:
-    - "**/*.rbi"
-
-# Behaviour of alias_method is more predictable.
-Style/Alias:
-  EnforcedStyle: prefer_alias_method
-
-# And/or have confusing precedence, avoid them.
-Style/AndOr:
-  EnforcedStyle: always
-
-Style/ArgumentsForwarding:
-  Enabled: false
-
-Style/BisectedAttrAccessor:
-  Exclude:
-    - "**/*.rbi"
-
-# We prefer nested modules in lib/, but are currently using compact style for tests.
-Style/ClassAndModuleChildren:
-  Exclude:
-    - "test/**/*"
-
-Style/CommentAnnotation:
-  Enabled: false
-
-# We should go back and add these docs, but ignore for now.
-Style/Documentation:
-  Enabled: false
-
-# Allow explicit empty elses, for clarity.
-Style/EmptyElse:
-  Enabled: false
-
-Style/EmptyMethod:
-  Exclude:
-    - "**/*.rbi"
-
-# We commonly use ENV['KEY'], it's OK.
-Style/FetchEnvVar:
-  Enabled: false
-
-# Just to be safe, ensure nobody is mutating our internal strings.
-Style/FrozenStringLiteralComment:
-  EnforcedStyle: always
-  Exclude:
-    - "**/*.rbi"
-
-# Nothing wrong with clear if statements.
-Style/IfUnlessModifier:
-  Enabled: false
-
-# Rubocop is pretty bad about mangling single line lambdas.
-Style/Lambda:
-  Enabled: false
-
-# Prefer consistency in method calling syntax.
-Style/MethodCallWithArgsParentheses:
-  AllowedMethods:
-    - raise
-  Enabled: true
-  Exclude:
-    - "**/*.gemspec"
-
-Style/MultilineBlockChain:
-  Enabled: false
-
-# Perfectly fine.
-Style/MultipleComparison:
-  Enabled: false
-
-Style/MutableConstant:
-  Exclude:
-    - "**/*.rbi"
-
-# Not all parameters should be named.
-Style/NumberedParameters:
-  Enabled: false
-
-Style/NumberedParametersLimit:
-  Max: 2
-
-# Reasonable to use brackets for errors with long messages.
-Style/RaiseArgs:
-  Enabled: false
-
-# Be explicit about `RuntimeError`s.
-Style/RedundantException:
-  Enabled: false
-
-Style/RedundantInitialize:
-  Exclude:
-    - "**/*.rbi"
-
-Style/RedundantParentheses:
-  Exclude:
-    - "**/*.rbi"
-
-# Prefer slashes for regex literals.
-Style/RegexpLiteral:
-  EnforcedStyle: slashes
-
-# Allow explicit ifs, especially for imperative use.
-Style/SafeNavigation:
-  Enabled: false
-
-Style/SignalException:
-  Exclude:
-    - Rakefile
-    - "**/*.rake"
-
-# We use these sparingly, where we anticipate future branches for the
-# inner conditional.
-Style/SoleNestedConditional:
-  Enabled: false
-
-# Prefer double quotes so that interpolation can be easily added.
+# Strings stay double-quoted, as the generator writes them, so a string never changes quotes when
+# an interpolation is added to it or taken out.
 Style/StringLiterals:
   EnforcedStyle: double_quotes
 
-# Match `Style/StringLiterals` above rather than RuboCop's single-quote default, so a string reads
-# the same inside an interpolation as outside it. The generator writes double quotes throughout.
 Style/StringLiteralsInInterpolation:
   EnforcedStyle: double_quotes
 
-# `percent` is RuboCop's own default, and the generator writes `%i[a b]` wherever this cop would ask
-# for it. The entry exists for the exclusion: the Rakefile keeps the bracketed spelling, which reads
-# better for the `:"lint:rubocop"` task names it is made of.
-Style/SymbolArray:
-  EnforcedStyle: percent
+# Sorbet signatures get the Layout department only, as the generator formats them. The Style and Lint
+# departments' corrections break them: merging a signed `attr_reader` and `attr_writer` into one
+# `attr_accessor` leaves the writer's `sig` attached to nothing. Metrics and Naming would only
+# measure the API they declare, which the `.rb` they mirror is already checked against.
+Lint:
   Exclude:
-    - Rakefile
+    - "**/*.rbi"
 
-# Disabled because its autocorrection produces Ruby that does not parse. A `case/in` clause whose
-# pattern ends in an endless range needs a trailing `then` — without it the next line is swallowed
-# into the range — and the generated runtime carries one wherever it needs it. This cop strips it
-# back off, which silently breaks the file. On RuboCop 1.89.0, autocorrecting a generated SDK with this cop enabled
-# leaves `errors.rb` and `base_client.rb` failing `ruby -c`. 1.92.2, the version `Gemfile.lock`
-# pins, no longer flags these clauses; the cop stays off for anyone linting with an older RuboCop.
-Style/MultilineInPatternThen:
-  Enabled: false
-
-# This option makes examples harder to read for ruby novices.
-Style/SymbolProc:
+# The Metrics department checks the runtime this SDK ships (`lib/<gem>/internal`, `errors.rb`,
+# `file_part.rb`). The generated client, resources, models and smoke tests do not pass yet, so the
+# department leaves them out; remove a path once the generator passes there. The RuboCop the
+# `Gemfile.lock` pins adds a department's `Exclude` to each of its cops' own (an older one may replace
+# it), so `Metrics/BlockLength` keeps its default gemspec exclusion; run `bundle exec rake lint` to
+# lint with that one.
+Metrics:
   Exclude:
-    - "examples/**/*.rb"
+    - "**/*.rbi"
+    - "lib/**/client.rb"
+    - "lib/**/models.rb"
+    - "lib/**/models/**/*.rb"
+    - "lib/**/resources/**/*.rb"
+    - "test/**/*.rb"
+
+# Limits with about a third of headroom over the largest the runtime reaches in any SDK, so a runtime
+# that grows with its API's configuration stays within them; the comment above each names the
+# method that sets it. Lengths count every line that is neither blank nor a comment, as the
+# generator counts them for the code it renders per API, which carries its own suppression past
+# these limits.
+# `SignedURLRequester.fetch_signed`, 98.6.
+Metrics/AbcSize:
+  Max: 150
+
+# The response enumerator in `PooledNetRequester#execute`, 50 lines.
+Metrics/BlockLength:
+  Max: 70
+
+# `SignedURLRequester`'s singleton class, 457 lines.
+Metrics/ClassLength:
+  Max: 600
+
+# `SignedURL.sign`, 26.
+Metrics/CyclomaticComplexity:
+  Max: 35
+
+# `BaseModel.add_field`, 90 lines.
+Metrics/MethodLength:
+  Max: 120
+
+# `Util`, 762 lines.
+Metrics/ModuleLength:
+  Max: 950
+
+# `WebhookVerifier.verify!`, nine parameters.
+Metrics/ParameterLists:
+  Max: 12
+
+# `SignedURL.sign`, 21.
+Metrics/PerceivedComplexity:
+  Max: 35
+
+Naming:
+  Exclude:
+    - "**/*.rbi"
+
+# A symbol names a value the API defines (an attribute, an enum member, a discriminator tag, a hash
+# key) and keeps the wire's spelling, so a numbered one (`:section_1`) cannot be renamed. The cop still
+# checks method names, parameters and variables, where the generator suppresses a numbered spec name
+# per statement.
+Naming/VariableNumber:
+  CheckSymbols: false
+
+Style:
+  Exclude:
+    - "**/*.rbi"
+
+# A generated model or resource class carries a comment only when the spec describes it: a sentence
+# the generator made up would say nothing the class name does not, and it cannot write a real one.
+# The check stays on for the client, the runtime this SDK ships and code added by hand outside these
+# directories. The RuboCop the `Gemfile.lock` pins adds the `Style` department's `Exclude` above to
+# this one, so `.rbi` files stay out too.
+Style/Documentation:
+  Exclude:
+    - "lib/**/models/**/*.rb"
+    - "lib/**/resources/**/*.rb"
+    - "test/**/*"

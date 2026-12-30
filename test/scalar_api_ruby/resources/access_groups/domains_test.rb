@@ -19,7 +19,7 @@ class ScalarSmokeTest::Resources::AccessGroups::DomainsTest < ScalarSmokeTest::R
     path: "/v1/access-groups/{slug}/domains",
     name: "create"
   ) do
-    client.access_groups.domains.create("acme-api", {domain: "example.com"})
+    client.access_groups.domains.create("acme-api", { domain: "example.com" })
   end
 
   smoke_case(
@@ -28,6 +28,6 @@ class ScalarSmokeTest::Resources::AccessGroups::DomainsTest < ScalarSmokeTest::R
     path: "/v1/access-groups/{slug}/domains",
     name: "delete"
   ) do
-    client.access_groups.domains.delete("acme-api", {domain: "example.com"})
+    client.access_groups.domains.delete("acme-api", { domain: "example.com" })
   end
 end

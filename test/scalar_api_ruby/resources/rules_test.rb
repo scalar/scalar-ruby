@@ -51,7 +51,7 @@ class ScalarSmokeTest::Resources::RulesTest < ScalarSmokeTest::ResourceTest
     path: "/v1/rulesets/{namespace}/{slug}/access-group",
     name: "create_ruleset_access_group"
   ) do
-    client.rules.create_ruleset_access_group("acme-rules", {access_group_slug: "acme-api", namespace: "acme"})
+    client.rules.create_ruleset_access_group("acme-rules", { access_group_slug: "acme-api", namespace: "acme" })
   end
 
   smoke_case(
@@ -60,7 +60,7 @@ class ScalarSmokeTest::Resources::RulesTest < ScalarSmokeTest::ResourceTest
     path: "/v1/rulesets/{namespace}/{slug}",
     name: "delete_ruleset"
   ) do
-    client.rules.delete_ruleset("acme-rules", {namespace: "acme"})
+    client.rules.delete_ruleset("acme-rules", { namespace: "acme" })
   end
 
   smoke_case(
@@ -69,7 +69,7 @@ class ScalarSmokeTest::Resources::RulesTest < ScalarSmokeTest::ResourceTest
     path: "/v1/rulesets/{namespace}/{slug}/access-group",
     name: "delete_ruleset_access_group"
   ) do
-    client.rules.delete_ruleset_access_group("acme-rules", {access_group_slug: "acme-api", namespace: "acme"})
+    client.rules.delete_ruleset_access_group("acme-rules", { access_group_slug: "acme-api", namespace: "acme" })
   end
 
   smoke_case(
@@ -87,7 +87,7 @@ class ScalarSmokeTest::Resources::RulesTest < ScalarSmokeTest::ResourceTest
     path: "/v1/rulesets/{namespace}/{slug}",
     name: "retrieve_ruleset_document"
   ) do
-    client.rules.retrieve_ruleset_document("acme-rules", {namespace: "acme"})
+    client.rules.retrieve_ruleset_document("acme-rules", { namespace: "acme" })
   end
 
   smoke_case(
@@ -96,7 +96,7 @@ class ScalarSmokeTest::Resources::RulesTest < ScalarSmokeTest::ResourceTest
     path: "/v1/rulesets/{namespace}/{slug}",
     name: "update_ruleset: only required params"
   ) do
-    client.rules.update_ruleset("acme-rules", {path_namespace: "acme"})
+    client.rules.update_ruleset("acme-rules", { path_namespace: "acme" })
   end
 
   smoke_case(

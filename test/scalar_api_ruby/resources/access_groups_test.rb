@@ -26,7 +26,7 @@ class ScalarSmokeTest::Resources::AccessGroupsTest < ScalarSmokeTest::ResourceTe
     path: "/v1/access-groups",
     name: "create: required and optional params"
   ) do
-    client.access_groups.create({allowed_domains: "example.com", name: "Engineering", slug: "acme-api"})
+    client.access_groups.create({ allowed_domains: "example.com", name: "Engineering", slug: "acme-api" })
   end
 
   smoke_case(
@@ -53,7 +53,7 @@ class ScalarSmokeTest::Resources::AccessGroupsTest < ScalarSmokeTest::ResourceTe
     path: "/v1/access-groups/{slug}",
     name: "update: required and optional params"
   ) do
-    client.access_groups.update("acme-api", {name: "Engineering", body_slug: "acme-api"})
+    client.access_groups.update("acme-api", { name: "Engineering", body_slug: "acme-api" })
   end
 
   smoke_case(

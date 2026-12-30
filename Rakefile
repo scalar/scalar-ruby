@@ -52,10 +52,10 @@ desc("Lint everything")
 multitask(lint: [:"lint:rubocop"])
 
 desc("Format everything")
-multitask(format: [:"format:rb", :"format:rbi"])
+multitask(format: %i[format:rb format:rbi])
 
 desc("Typecheck everything")
-multitask(typecheck: [:"typecheck:steep", :"typecheck:sorbet"])
+multitask(typecheck: %i[typecheck:steep typecheck:sorbet])
 
 # The smoke tests skip unless TEST_API_BASE_URL names a server; see test/smoke_support.rb.
 require "rake/testtask"

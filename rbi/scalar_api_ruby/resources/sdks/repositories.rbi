@@ -9,15 +9,15 @@ module Scalar
         # Scalar GitHub App. Requires team edit permission and a paid SDK automation plan.
         # Native delivery writes at the repository root; use a separate repository for
         # each target. Directory fields are unsupported. Linking can immediately sync the
-        # current build under automatic promotion; pass promotion: manual to hold it back.
+        # current build under an automatic policy; pass promotion: manual to hold it back.
         # If GitHub access is missing, connect GitHub and grant the App access in Scalar
         # Dashboard before retrying.
         sig do
           params(
             uid: String,
-            base_branch: String,
             language: Scalar::Sdks::RepositoryLinkParams::Language::OrSymbol,
             repository_id: Integer,
+            base_branch: String,
             prerelease_type: String,
             promotion: Scalar::Sdks::RepositoryLinkParams::Promotion::OrSymbol,
             request_options: Scalar::RequestOptions::OrHash
@@ -25,14 +25,16 @@ module Scalar
         end
         def link(
           uid,
-          # Release promote branch. Platform-managed branches such as scalar-next and
-          # scalar-generated are reserved.
-          base_branch:,
           language:,
           repository_id:,
+          # Release promote branch, which cannot be a platform-managed one such as
+          # scalar-next or scalar-generated; omit to keep the branch the config declares, or
+          # `main` when it declares none or a platform-managed one.
+          base_branch: nil,
           prerelease_type: nil,
-          # Controls when a build becomes current and syncs to GitHub. Omit to preserve the
-          # saved policy.
+          # Controls when a build becomes current and syncs to GitHub. The target follows
+          # the team's production policy unless it sets its own; a value equal to the team's
+          # is not stored. Omit to keep the current setting.
           promotion: nil,
           request_options: {}
         )
@@ -116,9 +118,9 @@ module Scalar
           sig do
             params(
               uid: String,
-              base_branch: String,
               language: Scalar::Sdks::RepositoryLinkParams::Language::OrSymbol,
               repository_id: Integer,
+              base_branch: String,
               prerelease_type: String,
               promotion:
                 Scalar::Sdks::RepositoryLinkParams::Promotion::OrSymbol,
@@ -129,14 +131,16 @@ module Scalar
           end
           def link(
             uid,
-            # Release promote branch. Platform-managed branches such as scalar-next and
-            # scalar-generated are reserved.
-            base_branch:,
             language:,
             repository_id:,
+            # Release promote branch, which cannot be a platform-managed one such as
+            # scalar-next or scalar-generated; omit to keep the branch the config declares, or
+            # `main` when it declares none or a platform-managed one.
+            base_branch: nil,
             prerelease_type: nil,
-            # Controls when a build becomes current and syncs to GitHub. Omit to preserve the
-            # saved policy.
+            # Controls when a build becomes current and syncs to GitHub. The target follows
+            # the team's production policy unless it sets its own; a value equal to the team's
+            # is not stored. Omit to keep the current setting.
             promotion: nil,
             request_options: {}
           )

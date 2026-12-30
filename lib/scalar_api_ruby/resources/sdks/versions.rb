@@ -57,7 +57,7 @@ module Scalar
           parsed, options = Scalar::Sdks::VersionDeleteParams.dump_request(params)
           uid =
             parsed.delete(:uid) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :delete,

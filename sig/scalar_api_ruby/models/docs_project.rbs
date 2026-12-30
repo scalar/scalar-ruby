@@ -12,7 +12,8 @@ module Scalar
         name: String,
         publish_status: String,
         slug: String,
-        uid: String
+        uid: String,
+        promotion: Scalar::Models::DocsProject::promotion
       }
 
     class DocsProject < Scalar::Internal::Type::BaseModel
@@ -38,6 +39,12 @@ module Scalar
 
       attr_accessor uid: String
 
+      attr_reader promotion: Scalar::Models::DocsProject::promotion?
+
+      def promotion=: (
+        Scalar::Models::DocsProject::promotion
+      ) -> Scalar::Models::DocsProject::promotion
+
       def initialize: (
         access_groups: top,
         active_theme_id: String,
@@ -49,7 +56,8 @@ module Scalar
         name: String,
         publish_status: String,
         slug: String,
-        uid: String
+        uid: String,
+        ?promotion: Scalar::Models::DocsProject::promotion
       ) -> void
 
       def to_hash: -> {
@@ -63,8 +71,20 @@ module Scalar
         name: String,
         publish_status: String,
         slug: String,
-        uid: String
+        uid: String,
+        promotion: Scalar::Models::DocsProject::promotion
       }
+
+      type promotion = :automatic | :manual
+
+      module Promotion
+        extend Scalar::Internal::Type::Enum
+
+        AUTOMATIC: :automatic
+        MANUAL: :manual
+
+        def self?.values: -> ::Array[Scalar::Models::DocsProject::promotion]
+      end
     end
   end
 end

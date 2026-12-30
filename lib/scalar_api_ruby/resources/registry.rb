@@ -51,7 +51,7 @@ module Scalar
         parsed, options = Scalar::RegistryCreateAPIDocumentAccessGroupParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :post,
@@ -90,7 +90,7 @@ module Scalar
         parsed, options = Scalar::RegistryCreateAPIDocumentVersionParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :post,
@@ -116,7 +116,7 @@ module Scalar
         parsed, options = Scalar::RegistryDeleteAPIDocumentParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :delete,
@@ -145,7 +145,7 @@ module Scalar
         parsed, options = Scalar::RegistryDeleteAPIDocumentAccessGroupParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :delete,
@@ -172,11 +172,11 @@ module Scalar
         parsed, options = Scalar::RegistryDeleteAPIDocumentVersionParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         slug =
           parsed.delete(:slug) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :delete,
@@ -221,11 +221,11 @@ module Scalar
         parsed, options = Scalar::RegistryListAPIDocumentVersionMetadataParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         slug =
           parsed.delete(:slug) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :get,
@@ -270,16 +270,16 @@ module Scalar
         parsed, options = Scalar::RegistryRetrieveAPIDocumentVersionParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         slug =
           parsed.delete(:slug) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :get,
           path: ["v1/apis/%1$s/%2$s/version/%3$s", namespace, slug, semver],
-          headers: {"accept" => "text/plain"},
+          headers: { "accept" => "text/plain" },
           model: String,
           options: options
         )
@@ -310,7 +310,7 @@ module Scalar
         parsed, options = Scalar::RegistryUpdateAPIDocumentParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :patch,
@@ -342,11 +342,11 @@ module Scalar
         parsed, options = Scalar::RegistryUpdateAPIDocumentVersionParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         slug =
           parsed.delete(:slug) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :patch,

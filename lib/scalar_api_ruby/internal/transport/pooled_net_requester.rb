@@ -134,45 +134,6 @@ module Scalar
 
         # @api private
         #
-        # @param url [URI::Generic]
-        # @param deadline [Float]
-        # @param blk [Proc]
-        #
-        # @raise [Timeout::Error]
-        # @yieldparam [Net::HTTP]
-        private def with_pool(url, deadline:, &blk)
-          origin = Scalar::Internal::Util.uri_origin(url)
-          timeout = deadline - Scalar::Internal::Util.monotonic_secs
-          # A request whose deadline has already passed times out before it takes a connection, as
-          # `calibrate_socket_timeout` would raise on it first thing, rather than checking one out (or
-          # opening a pool for its origin) only to hand it straight back.
-          raise Timeout::Error, "The request did not finish within its timeout" unless timeout.positive?
-
-          # One pool per origin, created on first use. `@mutex` only guards the lookup: waiting for a
-          # connection happens in the pool, so a full pool for one origin never blocks another's.
-          evicted = nil
-          pool =
-            @mutex.synchronize do
-              # Re-inserted on every use, so the hash's insertion order is least recently used first.
-              found = @pools.delete(origin)
-              found ||=
-                Scalar::Internal::Transport::ConnectionPool.new(size: @size) do
-                  self.class.connect(cert_store: @cert_store, url: url)
-                end
-              # Origins come from redirects and next-page links as well as the base URL, so a server
-              # could otherwise name a new one on every response and hold a socket open for each.
-              # Past `MAX_POOLS` the least recently used pool is shut down.
-              evicted = @pools.shift&.last if @pools.size >= self.class::MAX_POOLS
-              @pools[origin] = found
-            end
-          # Outside `@mutex`, since closing a connection can wait on the network.
-          evicted&.shutdown { _1.finish if _1.started? }
-
-          pool.with(timeout: timeout, &blk)
-        end
-
-        # @api private
-        #
         # @param request [Hash{Symbol=>Object}] .
         #
         #   @option request [Symbol] :method
@@ -191,7 +152,6 @@ module Scalar
 
           finished = false
 
-          # rubocop:disable-next Metrics/BlockLength
           enum =
             Enumerator.new do |y|
               next if finished
@@ -288,6 +248,47 @@ module Scalar
               deadline: Float
             }
           end
+        end
+
+        private
+
+        # @api private
+        #
+        # @param url [URI::Generic]
+        # @param deadline [Float]
+        # @param blk [Proc]
+        #
+        # @raise [Timeout::Error]
+        # @yieldparam [Net::HTTP]
+        def with_pool(url, deadline:, &blk)
+          origin = Scalar::Internal::Util.uri_origin(url)
+          timeout = deadline - Scalar::Internal::Util.monotonic_secs
+          # A request whose deadline has already passed times out before it takes a connection, as
+          # `calibrate_socket_timeout` would raise on it first thing, rather than checking one out (or
+          # opening a pool for its origin) only to hand it straight back.
+          raise Timeout::Error, "The request did not finish within its timeout" unless timeout.positive?
+
+          # One pool per origin, created on first use. `@mutex` only guards the lookup: waiting for a
+          # connection happens in the pool, so a full pool for one origin never blocks another's.
+          evicted = nil
+          pool =
+            @mutex.synchronize do
+              # Re-inserted on every use, so the hash's insertion order is least recently used first.
+              found = @pools.delete(origin)
+              found ||=
+                Scalar::Internal::Transport::ConnectionPool.new(size: @size) do
+                  self.class.connect(cert_store: @cert_store, url: url)
+                end
+              # Origins come from redirects and next-page links as well as the base URL, so a server
+              # could otherwise name a new one on every response and hold a socket open for each.
+              # Past `MAX_POOLS` the least recently used pool is shut down.
+              evicted = @pools.shift&.last if @pools.size >= self.class::MAX_POOLS
+              @pools[origin] = found
+            end
+          # Outside `@mutex`, since closing a connection can wait on the network.
+          evicted&.shutdown { _1.finish if _1.started? }
+
+          pool.with(timeout: timeout, &blk)
         end
       end
     end

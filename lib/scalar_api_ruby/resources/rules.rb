@@ -49,7 +49,7 @@ module Scalar
         parsed, options = Scalar::RuleCreateRulesetAccessGroupParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :post,
@@ -75,7 +75,7 @@ module Scalar
         parsed, options = Scalar::RuleDeleteRulesetParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :delete,
@@ -104,7 +104,7 @@ module Scalar
         parsed, options = Scalar::RuleDeleteRulesetAccessGroupParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :delete,
@@ -149,12 +149,12 @@ module Scalar
         parsed, options = Scalar::RuleRetrieveRulesetDocumentParams.dump_request(params)
         namespace =
           parsed.delete(:namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :get,
           path: ["v1/rulesets/%1$s/%2$s", namespace, slug],
-          headers: {"accept" => "text/plain"},
+          headers: { "accept" => "text/plain" },
           model: String,
           options: options
         )
@@ -187,7 +187,7 @@ module Scalar
         parsed, options = Scalar::RuleUpdateRulesetParams.dump_request(params)
         path_namespace =
           parsed.delete(:path_namespace) do
-            raise ArgumentError.new("missing required path argument #{_1}")
+            raise ArgumentError, "missing required path argument #{_1}"
           end
         @client.request(
           method: :patch,

@@ -56,7 +56,7 @@ class ScalarSmokeTest::Resources::RegistryTest < ScalarSmokeTest::ResourceTest
   ) do
     client.registry.create_api_document_access_group(
       "acme-api",
-      {access_group_slug: "acme-api", namespace: "acme"}
+      { access_group_slug: "acme-api", namespace: "acme" }
     )
   end
 
@@ -100,7 +100,7 @@ class ScalarSmokeTest::Resources::RegistryTest < ScalarSmokeTest::ResourceTest
     path: "/v1/apis/{namespace}/{slug}",
     name: "delete_api_document"
   ) do
-    client.registry.delete_api_document("acme-api", {namespace: "acme"})
+    client.registry.delete_api_document("acme-api", { namespace: "acme" })
   end
 
   smoke_case(
@@ -111,7 +111,7 @@ class ScalarSmokeTest::Resources::RegistryTest < ScalarSmokeTest::ResourceTest
   ) do
     client.registry.delete_api_document_access_group(
       "acme-api",
-      {access_group_slug: "acme-api", namespace: "acme"}
+      { access_group_slug: "acme-api", namespace: "acme" }
     )
   end
 
@@ -121,7 +121,7 @@ class ScalarSmokeTest::Resources::RegistryTest < ScalarSmokeTest::ResourceTest
     path: "/v1/apis/{namespace}/{slug}/version/{semver}",
     name: "delete_api_document_version"
   ) do
-    client.registry.delete_api_document_version("1.2.0", {namespace: "acme", slug: "acme-api"})
+    client.registry.delete_api_document_version("1.2.0", { namespace: "acme", slug: "acme-api" })
   end
 
   smoke_case(
@@ -139,7 +139,7 @@ class ScalarSmokeTest::Resources::RegistryTest < ScalarSmokeTest::ResourceTest
     path: "/v1/apis/{namespace}/{slug}/version/{semver}/metadata",
     name: "list_api_document_version_metadata"
   ) do
-    client.registry.list_api_document_version_metadata("1.2.0", {namespace: "acme", slug: "acme-api"})
+    client.registry.list_api_document_version_metadata("1.2.0", { namespace: "acme", slug: "acme-api" })
   end
 
   smoke_case(
@@ -157,7 +157,7 @@ class ScalarSmokeTest::Resources::RegistryTest < ScalarSmokeTest::ResourceTest
     path: "/v1/apis/{namespace}/{slug}/version/{semver}",
     name: "retrieve_api_document_version"
   ) do
-    client.registry.retrieve_api_document_version("1.2.0", {namespace: "acme", slug: "acme-api"})
+    client.registry.retrieve_api_document_version("1.2.0", { namespace: "acme", slug: "acme-api" })
   end
 
   smoke_case(
@@ -166,7 +166,7 @@ class ScalarSmokeTest::Resources::RegistryTest < ScalarSmokeTest::ResourceTest
     path: "/v1/apis/{namespace}/{slug}",
     name: "update_api_document: only required params"
   ) do
-    client.registry.update_api_document("acme-api", {namespace: "acme"})
+    client.registry.update_api_document("acme-api", { namespace: "acme" })
   end
 
   smoke_case(

@@ -78,7 +78,7 @@ class ScalarSmokeTest::Resources::LoginPortalsTest < ScalarSmokeTest::ResourceTe
     path: "/v1/login-portals/{slug}",
     name: "update: required and optional params"
   ) do
-    client.login_portals.update("acme-login", {title: "Acme Private Documentation"})
+    client.login_portals.update("acme-login", { title: "Acme Private Documentation" })
   end
 
   smoke_case(

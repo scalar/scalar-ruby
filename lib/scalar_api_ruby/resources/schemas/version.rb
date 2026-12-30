@@ -28,7 +28,7 @@ module Scalar
           parsed, options = Scalar::Schemas::VersionCreateParams.dump_request(params)
           namespace =
             parsed.delete(:namespace) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :post,
@@ -55,16 +55,16 @@ module Scalar
           parsed, options = Scalar::Schemas::VersionRetrieveParams.dump_request(params)
           namespace =
             parsed.delete(:namespace) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           slug =
             parsed.delete(:slug) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :get,
             path: ["v1/schemas/%1$s/%2$s/version/%3$s", namespace, slug, semver],
-            headers: {"accept" => "text/plain"},
+            headers: { "accept" => "text/plain" },
             model: String,
             options: options
           )
@@ -86,11 +86,11 @@ module Scalar
           parsed, options = Scalar::Schemas::VersionDeleteParams.dump_request(params)
           namespace =
             parsed.delete(:namespace) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           slug =
             parsed.delete(:slug) do
-              raise ArgumentError.new("missing required path argument #{_1}")
+              raise ArgumentError, "missing required path argument #{_1}"
             end
           @client.request(
             method: :delete,

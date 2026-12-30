@@ -89,9 +89,9 @@ module Scalar
 
         def deconstruct_keys: (::Array[Symbol]? keys) -> ::Hash[Symbol, top]
 
-        def to_json: (*top a) -> String
+        def to_json: (*top args) -> String
 
-        def to_yaml: (*top a) -> String
+        def to_yaml: (*top args) -> String
 
         def initialize: (?::Hash[Symbol, top] | instance data) -> void
 

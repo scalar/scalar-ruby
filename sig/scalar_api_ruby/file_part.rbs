@@ -8,9 +8,9 @@ module Scalar
 
     private def read: -> String
 
-    def to_json: (*top a) -> String
+    def to_json: (*top args) -> String
 
-    def to_yaml: (*top a) -> String
+    def to_yaml: (*top args) -> String
 
     def initialize: (
       Pathname | StringIO | IO | String content,

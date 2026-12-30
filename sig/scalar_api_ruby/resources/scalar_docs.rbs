@@ -81,6 +81,7 @@ module Scalar
         ?is_private: bool,
         ?login_portal_uid: Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid,
         ?name: String,
+        ?promotion: Scalar::Models::ScalarDocUpdateProjectParams::promotion,
         ?request_options: Scalar::request_opts
       ) -> nil
 
@@ -179,6 +180,7 @@ module Scalar
           ?is_private: bool,
           ?login_portal_uid: Scalar::Models::ScalarDocUpdateProjectParams::login_portal_uid,
           ?name: String,
+          ?promotion: Scalar::Models::ScalarDocUpdateProjectParams::promotion,
           ?request_options: Scalar::request_opts
         ) -> Scalar::Internal::RawResponse[nil]
 
