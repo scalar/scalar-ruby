@@ -28,7 +28,7 @@ class ScalarSmokeTest::Resources::Teams::InvitesTest < ScalarSmokeTest::Resource
     path: "/v1/teams/invites",
     name: "member"
   ) do
-    client.teams.invites.member({email: "alex@example.com", role: "owner"})
+    client.teams.invites.member({ email: "alex@example.com", role: "owner" })
   end
 
   smoke_case(

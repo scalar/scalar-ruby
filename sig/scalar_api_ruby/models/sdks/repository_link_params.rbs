@@ -4,9 +4,9 @@ module Scalar
       type repository_link_params =
         {
           uid: String,
-          base_branch: String,
           language: Scalar::Models::Sdks::RepositoryLinkParams::language,
           repository_id: Integer,
+          base_branch: String,
           prerelease_type: String,
           promotion: Scalar::Models::Sdks::RepositoryLinkParams::promotion
         }
@@ -18,11 +18,13 @@ module Scalar
 
         attr_accessor uid: String
 
-        attr_accessor base_branch: String
-
         attr_accessor language: Scalar::Models::Sdks::RepositoryLinkParams::language
 
         attr_accessor repository_id: Integer
+
+        attr_reader base_branch: String?
+
+        def base_branch=: (String) -> String
 
         attr_reader prerelease_type: String?
 
@@ -36,9 +38,9 @@ module Scalar
 
         def initialize: (
           uid: String,
-          base_branch: String,
           language: Scalar::Models::Sdks::RepositoryLinkParams::language,
           repository_id: Integer,
+          ?base_branch: String,
           ?prerelease_type: String,
           ?promotion: Scalar::Models::Sdks::RepositoryLinkParams::promotion,
           ?request_options: Scalar::request_opts
@@ -46,9 +48,9 @@ module Scalar
 
         def to_hash: -> {
           uid: String,
-          base_branch: String,
           language: Scalar::Models::Sdks::RepositoryLinkParams::language,
           repository_id: Integer,
+          base_branch: String,
           prerelease_type: String,
           promotion: Scalar::Models::Sdks::RepositoryLinkParams::promotion,
           request_options: Scalar::RequestOptions

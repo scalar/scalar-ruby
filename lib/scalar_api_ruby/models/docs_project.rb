@@ -59,18 +59,56 @@ module Scalar
       #   @return [String]
       required :uid, String
 
-      # @!method initialize(access_groups:, active_theme_id:, agent_enabled:, analytics_enabled:, is_private:, last_published:, login_portal_uid:, name:, publish_status:, slug:, uid:)
+      # @!attribute promotion
+      #   When a build a dependency caused goes live: the project's own setting, else the
+      #   team's policy for production. `manual` holds it until `rollbackDocsPublish` sets
+      #   it live.
+      #
+      #   @return [Symbol, Scalar::Models::DocsProject::Promotion, nil]
+      optional :promotion, enum: -> { Scalar::DocsProject::Promotion }
+
+      # @!method initialize(access_groups:, active_theme_id:, agent_enabled:, analytics_enabled:, is_private:, last_published:, login_portal_uid:, name:, publish_status:, slug:, uid:, promotion: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Scalar::Models::DocsProject} for more details.
+      #
       #   @param access_groups [Object]
+      #
       #   @param active_theme_id [String]
+      #
       #   @param agent_enabled [Boolean]
+      #
       #   @param analytics_enabled [Boolean]
+      #
       #   @param is_private [Boolean]
+      #
       #   @param last_published [Integer, nil]
+      #
       #   @param login_portal_uid [String]
+      #
       #   @param name [String]
+      #
       #   @param publish_status [String]
+      #
       #   @param slug [String]
+      #
       #   @param uid [String]
+      #
+      #   @param promotion [Symbol, Scalar::Models::DocsProject::Promotion] When a build a dependency caused goes live: the project's own setting, else the
+
+      # When a build a dependency caused goes live: the project's own setting, else the
+      # team's policy for production. `manual` holds it until `rollbackDocsPublish` sets
+      # it live.
+      #
+      # @see Scalar::Models::DocsProject#promotion
+      module Promotion
+        extend Scalar::Internal::Type::Enum
+
+        AUTOMATIC = :automatic
+        MANUAL = :manual
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
     end
   end
 end

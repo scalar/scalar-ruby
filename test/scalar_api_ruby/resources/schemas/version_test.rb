@@ -52,7 +52,7 @@ class ScalarSmokeTest::Resources::Schemas::VersionTest < ScalarSmokeTest::Resour
     path: "/v1/schemas/{namespace}/{slug}/version/{semver}",
     name: "retrieve"
   ) do
-    client.schemas.version.retrieve("1.2.0", {namespace: "acme", slug: "customer"})
+    client.schemas.version.retrieve("1.2.0", { namespace: "acme", slug: "customer" })
   end
 
   smoke_case(
@@ -61,6 +61,6 @@ class ScalarSmokeTest::Resources::Schemas::VersionTest < ScalarSmokeTest::Resour
     path: "/v1/schemas/{namespace}/{slug}/version/{semver}",
     name: "delete"
   ) do
-    client.schemas.version.delete("1.2.0", {namespace: "acme", slug: "customer"})
+    client.schemas.version.delete("1.2.0", { namespace: "acme", slug: "customer" })
   end
 end

@@ -1,19 +1,30 @@
 module Scalar
   module Models
     type scalar_doc_list_projects_response =
-      { data: ::Array[Scalar::DocsProject], has_more: bool }
+      {
+        data: ::Array[Scalar::DocsProject],
+        has_more: bool,
+        next_cursor: String?
+      }
 
     class ScalarDocListProjectsResponse < Scalar::Internal::Type::BaseModel
       attr_accessor data: ::Array[Scalar::DocsProject]
 
       attr_accessor has_more: bool
 
+      attr_accessor next_cursor: String?
+
       def initialize: (
         data: ::Array[Scalar::DocsProject],
-        has_more: bool
+        has_more: bool,
+        next_cursor: String?
       ) -> void
 
-      def to_hash: -> { data: ::Array[Scalar::DocsProject], has_more: bool }
+      def to_hash: -> {
+        data: ::Array[Scalar::DocsProject],
+        has_more: bool,
+        next_cursor: String?
+      }
     end
   end
 end

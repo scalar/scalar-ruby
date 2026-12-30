@@ -187,6 +187,11 @@ module Scalar
         end
 
         # @api private
+        sig { params(name: Symbol).returns(T.nilable(String)) }
+        private def resolved_credential(name)
+        end
+
+        # @api private
         sig { returns(String) }
         private def user_agent
         end
@@ -219,10 +224,11 @@ module Scalar
             request: Scalar::Internal::Transport::BaseClient::RequestInput,
             redirect_count: Integer,
             retry_count: Integer,
-            send_retry_header: T::Boolean
+            send_retry_header: T::Boolean,
+            rebuild: T.nilable(T.proc.returns(Scalar::Internal::Transport::BaseClient::RequestInput))
           ).returns([Integer, Net::HTTPResponse, T::Enumerable[String]])
         end
-        def send_request(request, redirect_count:, retry_count:, send_retry_header:)
+        def send_request(request, redirect_count:, retry_count:, send_retry_header:, rebuild: nil)
         end
 
         # Execute the request specified by `req`. This is the method that all resource
@@ -276,6 +282,14 @@ module Scalar
           model: Scalar::Internal::Type::Unknown,
           options: {}
         )
+        end
+
+        # @api private
+        #
+        # A copy of this client whose requests return a raw response instead of the
+        # decoded value; the generated `with_raw_response` proxies call through it.
+        sig { returns(T.self_type) }
+        def raw_response_client
         end
 
         # @api private

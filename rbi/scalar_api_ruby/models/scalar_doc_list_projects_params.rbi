@@ -11,6 +11,13 @@ module Scalar
           T.any(Scalar::ScalarDocListProjectsParams, Scalar::Internal::AnyHash)
         end
 
+      # The `nextCursor` of the previous page, to continue after it.
+      sig { returns(T.nilable(String)) }
+      attr_reader :cursor
+
+      sig { params(cursor: String).void }
+      attr_writer :cursor
+
       sig { returns(T.nilable(Integer)) }
       attr_reader :limit
 
@@ -19,16 +26,26 @@ module Scalar
 
       sig do
         params(
+          cursor: String,
           limit: Integer,
           request_options: Scalar::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
-      def self.new(limit: nil, request_options: {})
+      def self.new(
+        # The `nextCursor` of the previous page, to continue after it.
+        cursor: nil,
+        limit: nil,
+        request_options: {}
+      )
       end
 
       sig do
         override.returns(
-          { limit: Integer, request_options: Scalar::RequestOptions }
+          {
+            cursor: String,
+            limit: Integer,
+            request_options: Scalar::RequestOptions
+          }
         )
       end
       def to_hash

@@ -53,7 +53,7 @@ class ScalarSmokeTest::Resources::SchemasTest < ScalarSmokeTest::ResourceTest
     path: "/v1/schemas/{namespace}/{slug}",
     name: "update: only required params"
   ) do
-    client.schemas.update("customer", {namespace: "acme"})
+    client.schemas.update("customer", { namespace: "acme" })
   end
 
   smoke_case(
@@ -88,6 +88,6 @@ class ScalarSmokeTest::Resources::SchemasTest < ScalarSmokeTest::ResourceTest
     path: "/v1/schemas/{namespace}/{slug}",
     name: "delete"
   ) do
-    client.schemas.delete("customer", {namespace: "acme"})
+    client.schemas.delete("customer", { namespace: "acme" })
   end
 end

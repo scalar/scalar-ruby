@@ -9,13 +9,18 @@ module Scalar
         end
 
       sig { returns(String) }
+      attr_accessor :build_uid
+
+      sig { returns(String) }
       attr_accessor :version
 
-      sig { params(version: String).returns(T.attached_class) }
-      def self.new(version:)
+      sig do
+        params(build_uid: String, version: String).returns(T.attached_class)
+      end
+      def self.new(build_uid:, version:)
       end
 
-      sig { override.returns({ version: String }) }
+      sig { override.returns({ build_uid: String, version: String }) }
       def to_hash
       end
     end

@@ -7,8 +7,10 @@ module Scalar
         email: String,
         has_github: bool,
         teams: ::Array[Scalar::TeamSummary],
+        team_uid: String,
         uid: String,
         updated_at: Integer,
+        role: Scalar::Models::Teams::role,
         theme: String
       }
 
@@ -23,9 +25,15 @@ module Scalar
 
       attr_accessor teams: ::Array[Scalar::TeamSummary]
 
+      attr_accessor team_uid: String
+
       attr_accessor uid: String
 
       attr_accessor updated_at: Integer
+
+      attr_reader role: Scalar::Models::Teams::role?
+
+      def role=: (Scalar::Models::Teams::role) -> Scalar::Models::Teams::role
 
       attr_reader theme: String?
 
@@ -37,8 +45,10 @@ module Scalar
         email: String,
         has_github: bool,
         teams: ::Array[Scalar::TeamSummary],
+        team_uid: String,
         uid: String,
         updated_at: Integer,
+        ?role: Scalar::Models::Teams::role,
         ?theme: String
       ) -> void
 
@@ -48,8 +58,10 @@ module Scalar
         email: String,
         has_github: bool,
         teams: ::Array[Scalar::TeamSummary],
+        team_uid: String,
         uid: String,
         updated_at: Integer,
+        role: Scalar::Models::Teams::role,
         theme: String
       }
     end

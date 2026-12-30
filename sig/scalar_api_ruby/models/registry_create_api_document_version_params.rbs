@@ -6,7 +6,8 @@ module Scalar
         slug: String,
         document: String,
         version: String,
-        force: bool
+        force: bool,
+        is_current: bool
       }
       & Scalar::Internal::Type::request_parameters
 
@@ -26,12 +27,17 @@ module Scalar
 
       def force=: (bool) -> bool
 
+      attr_reader is_current: bool?
+
+      def is_current=: (bool) -> bool
+
       def initialize: (
         namespace: String,
         slug: String,
         document: String,
         version: String,
         ?force: bool,
+        ?is_current: bool,
         ?request_options: Scalar::request_opts
       ) -> void
 
@@ -41,6 +47,7 @@ module Scalar
         document: String,
         version: String,
         force: bool,
+        is_current: bool,
         request_options: Scalar::RequestOptions
       }
     end

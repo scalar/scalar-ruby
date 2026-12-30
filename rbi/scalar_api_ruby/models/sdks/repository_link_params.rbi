@@ -15,16 +15,20 @@ module Scalar
         sig { returns(String) }
         attr_accessor :uid
 
-        # Release promote branch. Platform-managed branches such as scalar-next and
-        # scalar-generated are reserved.
-        sig { returns(String) }
-        attr_accessor :base_branch
-
         sig { returns(Scalar::Sdks::RepositoryLinkParams::Language::OrSymbol) }
         attr_accessor :language
 
         sig { returns(Integer) }
         attr_accessor :repository_id
+
+        # Release promote branch, which cannot be a platform-managed one such as
+        # scalar-next or scalar-generated; omit to keep the branch the config declares, or
+        # `main` when it declares none or a platform-managed one.
+        sig { returns(T.nilable(String)) }
+        attr_reader :base_branch
+
+        sig { params(base_branch: String).void }
+        attr_writer :base_branch
 
         sig { returns(T.nilable(String)) }
         attr_reader :prerelease_type
@@ -32,8 +36,9 @@ module Scalar
         sig { params(prerelease_type: String).void }
         attr_writer :prerelease_type
 
-        # Controls when a build becomes current and syncs to GitHub. Omit to preserve the
-        # saved policy.
+        # Controls when a build becomes current and syncs to GitHub. The target follows
+        # the team's production policy unless it sets its own; a value equal to the team's
+        # is not stored. Omit to keep the current setting.
         sig do
           returns(
             T.nilable(Scalar::Sdks::RepositoryLinkParams::Promotion::OrSymbol)
@@ -51,9 +56,9 @@ module Scalar
         sig do
           params(
             uid: String,
-            base_branch: String,
             language: Scalar::Sdks::RepositoryLinkParams::Language::OrSymbol,
             repository_id: Integer,
+            base_branch: String,
             prerelease_type: String,
             promotion: Scalar::Sdks::RepositoryLinkParams::Promotion::OrSymbol,
             request_options: Scalar::RequestOptions::OrHash
@@ -61,14 +66,16 @@ module Scalar
         end
         def self.new(
           uid:,
-          # Release promote branch. Platform-managed branches such as scalar-next and
-          # scalar-generated are reserved.
-          base_branch:,
           language:,
           repository_id:,
+          # Release promote branch, which cannot be a platform-managed one such as
+          # scalar-next or scalar-generated; omit to keep the branch the config declares, or
+          # `main` when it declares none or a platform-managed one.
+          base_branch: nil,
           prerelease_type: nil,
-          # Controls when a build becomes current and syncs to GitHub. Omit to preserve the
-          # saved policy.
+          # Controls when a build becomes current and syncs to GitHub. The target follows
+          # the team's production policy unless it sets its own; a value equal to the team's
+          # is not stored. Omit to keep the current setting.
           promotion: nil,
           request_options: {}
         )
@@ -78,9 +85,9 @@ module Scalar
           override.returns(
             {
               uid: String,
-              base_branch: String,
               language: Scalar::Sdks::RepositoryLinkParams::Language::OrSymbol,
               repository_id: Integer,
+              base_branch: String,
               prerelease_type: String,
               promotion:
                 Scalar::Sdks::RepositoryLinkParams::Promotion::OrSymbol,
@@ -177,8 +184,9 @@ module Scalar
           end
         end
 
-        # Controls when a build becomes current and syncs to GitHub. Omit to preserve the
-        # saved policy.
+        # Controls when a build becomes current and syncs to GitHub. The target follows
+        # the team's production policy unless it sets its own; a value equal to the team's
+        # is not stored. Omit to keep the current setting.
         module Promotion
           extend Scalar::Internal::Type::Enum
 

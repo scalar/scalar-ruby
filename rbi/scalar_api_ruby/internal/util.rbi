@@ -11,13 +11,37 @@ module Scalar
       def self.monotonic_secs
       end
 
+      RESOLVED_CREDENTIALS = T.let(:"Scalar::Internal::Util.resolved_credentials", Symbol)
+
+      PROVIDERS_IN_CALL = T.let(:"Scalar::Internal::Util.providers_in_call", Symbol)
+
       # @api private
       sig do
-        params(ns: T.any(T::Module[T.anything], T::Class[T.anything])).returns(
+        type_parameters(:U)
+          .params(blk: T.proc.returns(T.type_parameter(:U)))
+          .returns(T.type_parameter(:U))
+      end
+      def self.with_resolved_credentials(&blk)
+      end
+
+      # @api private
+      sig do
+        params(
+          owner: T.anything,
+          name: Symbol,
+          value: T.nilable(T.any(String, T.proc.returns(String)))
+        ).returns(T.nilable(String))
+      end
+      def self.resolve_credential(owner, name, value)
+      end
+
+      # @api private
+      sig do
+        params(namespace: T.any(T::Module[T.anything], T::Class[T.anything])).returns(
           T::Enumerable[T.any(T::Module[T.anything], T::Class[T.anything])]
         )
       end
-      def self.walk_namespaces(ns)
+      def self.walk_namespaces(namespace)
       end
 
       class << self
@@ -116,10 +140,74 @@ module Scalar
       # https://www.rfc-editor.org/rfc/rfc3986.html#section-3.3
       RFC_3986_NOT_PCHARS = T.let(/[^A-Za-z0-9\-._~!$&'()*+,;=:@]+/, Regexp)
 
+      PRINTED_MASK = T.let(T.unsafe(nil), String)
+
+      COMMON_QUERY_CREDENTIAL_KEYS = T.let(T.unsafe(nil), T::Array[String])
+
+      PRINTED_QUERY_KEYS = T.let(T.unsafe(nil), T::Array[String])
+
+      PRINTED_QUERY_KEYS_LOWERED = T.let(T.unsafe(nil), T::Array[String])
+
+      USERINFO_RUN_START = T.let(T.unsafe(nil), Regexp)
+
+      USERINFO_RUN_END = T.let(T.unsafe(nil), Regexp)
+
+      QUERY_KEY_SEPARATOR = T.let(T.unsafe(nil), Regexp)
+
+      QUERY_VALUE_END = T.let(T.unsafe(nil), Regexp)
+
       class << self
         # @api private
         sig { params(uri: URI::Generic).returns(String) }
         def uri_origin(uri)
+        end
+
+        # @api private
+        #
+        # The text as the SDK prints it: every URL's userinfo and every credential query value masked.
+        sig do
+          params(text: T.nilable(T.any(String, URI::Generic)), cut: T::Boolean).returns(T.nilable(String))
+        end
+        def printable_text(text, cut: false)
+        end
+
+        # @api private
+        #
+        # A decoded body about to be printed, with `printable_text` applied to every string and symbol in
+        # it; a symbol that masking changed comes back as a String.
+        sig { params(value: T.anything).returns(T.anything) }
+        def printable_value(value)
+        end
+
+        # @api private
+        #
+        # A URL as the SDK prints it; see `printable_text`.
+        sig { params(url: T.nilable(URI::Generic)).returns(T.nilable(String)) }
+        def printable_url(url)
+        end
+
+        # @api private
+        #
+        # The text with every URL's userinfo masked.
+        sig { params(text: T.nilable(String), cut: T::Boolean).returns(T.nilable(String)) }
+        def redact_userinfo(text, cut: false)
+        end
+
+        # @api private
+        #
+        # The text with the value of every credential key in `keys` masked.
+        sig { params(text: T.nilable(String), keys: T::Array[String]).returns(T.nilable(String)) }
+        def redact_query(text, keys)
+        end
+
+        # @api private
+        sig { params(text: T.nilable(String), lowered: T::Array[String]).returns(T.nilable(String)) }
+        private def redact_query_lowered(text, lowered)
+        end
+
+        # @api private
+        sig { params(text: String, cut: T::Boolean).returns(String) }
+        private def redact_userinfo_text(text, cut)
         end
 
         # @api private
@@ -133,6 +221,20 @@ module Scalar
         # and a `.` or `..` segment.
         sig { params(path: T.any(String, T::Array[String])).returns(String) }
         def interpolate_path(path)
+        end
+
+        # @api private
+        #
+        # Refuses a path template one of whose encoded parameters is empty.
+        sig { params(template: String, encoded: T::Array[String]).void }
+        private def refuse_empty_parameter!(template, encoded)
+        end
+
+        # @api private
+        #
+        # Refuses an assembled path whose `.` or `..` segment would address a different endpoint.
+        sig { params(assembled: String).void }
+        private def refuse_dot_segment!(assembled)
         end
       end
 
@@ -308,26 +410,26 @@ module Scalar
         # @api private
         sig do
           params(
-            y: Enumerator::Yielder,
+            yielder: Enumerator::Yielder,
             val: T.anything,
             closing: T::Array[T.proc.void],
             content_type: T.nilable(String)
           ).void
         end
-        private def write_multipart_content(y, val:, closing:, content_type: nil)
+        private def write_multipart_content(yielder, val:, closing:, content_type: nil)
         end
 
         # @api private
         sig do
           params(
-            y: Enumerator::Yielder,
+            yielder: Enumerator::Yielder,
             boundary: String,
             key: T.any(Symbol, String),
             val: T.anything,
             closing: T::Array[T.proc.void]
           ).void
         end
-        private def write_multipart_chunk(y, boundary:, key:, val:, closing:)
+        private def write_multipart_chunk(yielder, boundary:, key:, val:, closing:)
         end
 
         # @api private
@@ -381,6 +483,34 @@ module Scalar
           ).returns(T.anything)
         end
         def decode_content(headers, stream:, suppress_error: false, truncate_at: nil, download: false)
+        end
+
+        # @api private
+        sig do
+          params(
+            stream: T::Enumerable[String],
+            suppress_error: T::Boolean,
+            truncate_at: T.nilable(Integer)
+          ).returns(T.anything)
+        end
+        private def decode_json_body(stream, suppress_error:, truncate_at:)
+        end
+
+        # @api private
+        sig { params(stream: T::Enumerable[String]).returns(T::Enumerable[T.anything]) }
+        private def decode_jsonl(stream)
+        end
+
+        # @api private
+        sig do
+          params(
+            content_type: T.nilable(String),
+            stream: T::Enumerable[String],
+            truncate_at: T.nilable(Integer),
+            download: T::Boolean
+          ).returns(StringIO)
+        end
+        private def decode_text_body(content_type, stream, truncate_at:, download:)
         end
       end
 

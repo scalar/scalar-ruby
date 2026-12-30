@@ -2,12 +2,14 @@
 
 module Scalar
   module Errors
+    # The superclass of the error classes this file declares.
     class Error < StandardError
       # @!attribute cause
       #
       #   @return [StandardError, nil]
     end
 
+    # Raised when a model attribute's value cannot be converted to the type the SDK declares for it.
     class ConversionError < Scalar::Errors::Error
       # @return [StandardError, nil]
       def cause = @cause.nil? ? super : @cause
@@ -33,6 +35,8 @@ module Scalar
       end
     end
 
+    # An error about one request, carrying its URL. A status error also carries the response's status,
+    # headers and body.
     class APIError < Scalar::Errors::Error
       # @return [URI::Generic]
       attr_accessor :url
@@ -61,13 +65,6 @@ module Scalar
         @body if media_type == "application/problem+json" && @body.is_a?(Hash)
       end
 
-      # Header maps supplied directly by callers need not use the transport's lowercase spelling.
-      # @param name [String]
-      # @return [String, nil]
-      private def response_header(name)
-        @headers&.find { |key, _| key.to_s.downcase == name }&.last
-      end
-
       # @api private
       #
       # @param url [URI::Generic]
@@ -86,8 +83,19 @@ module Scalar
         @response = response
         super(message)
       end
+
+      private
+
+      # Header maps supplied directly by callers need not use the transport's lowercase spelling.
+      # @param name [String]
+      # @return [String, nil]
+      def response_header(name)
+        @headers&.find { |key, _| key.to_s.downcase == name }&.last
+      end
     end
 
+    # An error for a request that ended without a response the SDK could return, such as a failed
+    # connection or a redirect it could not follow.
     class APIConnectionError < Scalar::Errors::APIError
       # @!attribute status
       #
@@ -119,6 +127,7 @@ module Scalar
       end
     end
 
+    # Raised when a request does not finish within its timeout.
     class APITimeoutError < Scalar::Errors::APIConnectionError
       # @api private
       #
@@ -142,6 +151,7 @@ module Scalar
       end
     end
 
+    # An error for a response with an error status. Common statuses have their own subclasses below.
     class APIStatusError < Scalar::Errors::APIError
       # @api private
       #
@@ -201,7 +211,26 @@ module Scalar
       # @param response [nil]
       # @param message [String, nil]
       def initialize(url:, status:, headers:, body:, request:, response:, message: nil)
-        message ||= {url: url.to_s, status: status, body: body}
+        # The message is printed, so every URL in it, the request's and any the body echoes, shows
+        # without its credentials; `#url` and `#body` keep them. Each part is masked before `inspect`
+        # writes it, never the inspected text: `inspect` doubles every backslash, which would hide a
+        # JSON-escaped `https:\/\/user:pass@`, and spells a newline `\n`, which would let a run read
+        # past the line that ended it.
+        #
+        # A string body as long as `MAX_ERROR_BODY_BYTES` is taken as cut: the SDK keeps only that
+        # much of an error body, and one the cut left unparseable stays the raw text, printed whole.
+        # Its last URL may stop before the `@` that ends its userinfo, so that run is masked whole; a
+        # body exactly that long and not cut only has a trailing run masked that needed none.
+        unless message
+          util = Scalar::Internal::Util
+          shown =
+            if body.is_a?(String) && body.bytesize >= util::MAX_ERROR_BODY_BYTES
+              util.printable_text(body, cut: true)
+            else
+              util.printable_value(body)
+            end
+          message = { url: util.printable_url(url), status: status, body: shown }.to_s
+        end
         super(
           url: url,
           status: status,

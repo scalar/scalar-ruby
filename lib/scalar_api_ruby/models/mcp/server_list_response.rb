@@ -18,9 +18,9 @@ module Scalar
         #
         #   @return [Array<Scalar::Models::Mcp::ServerListResponseItem::Environment>]
         required :environments,
-                 -> do
+                 lambda {
                    Scalar::Internal::Type::ArrayOf[Scalar::Models::Mcp::ServerListResponseItem::Environment]
-                 end
+                 }
 
         # @!attribute name
         #

@@ -17,11 +17,11 @@ module Scalar
       in Scalar::RequestOptions | Hash
         opts.to_h.each_key do |k|
           unless fields.include?(k)
-            raise ArgumentError.new("Request `opts` keys must be one of #{fields.keys}, got #{k.inspect}")
+            raise ArgumentError, "Request `opts` keys must be one of #{fields.keys}, got #{k.inspect}"
           end
         end
       else
-        raise ArgumentError.new("Request `opts` must be a Hash or RequestOptions, got #{opts.inspect}")
+        raise ArgumentError, "Request `opts` must be a Hash or RequestOptions, got #{opts.inspect}"
       end
     end
 

@@ -18,7 +18,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
     name: "create_guide: only required params"
   ) do
     client.scalar_docs.create_guide(
-      {allowed_domains: [], allowed_users: [], is_private: false, name: "Acme Documentation"}
+      { allowed_domains: [], allowed_users: [], is_private: false, name: "Acme Documentation" }
     )
   end
 
@@ -45,7 +45,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
     path: "/v1/docs",
     name: "create_project: only required params"
   ) do
-    client.scalar_docs.create_project({name: "Acme Documentation", provider: "forgejo"})
+    client.scalar_docs.create_project({ name: "Acme Documentation", provider: "forgejo" })
   end
 
   smoke_case(
@@ -63,7 +63,8 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
           "repoUuid" => "{abcdef01-1234-4234-8234-123456789abc}"
         },
         blank: true,
-        github_repository: {"installationId" => 84, "repoId" => 123456789},
+        github_repository: { "installationId" => 84, "repoId" => 123_456_789 },
+        gitlab_repository: { "id" => 278_964 },
         is_private: false,
         slug: "acme-api"
       }
@@ -103,7 +104,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
     path: "/v1/docs/{slug}/config",
     name: "list_project_config: required and optional params"
   ) do
-    client.scalar_docs.list_project_config("acme-docs", {ref: "main"})
+    client.scalar_docs.list_project_config("acme-docs", { ref: "main" })
   end
 
   smoke_case(
@@ -139,7 +140,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
     path: "/v1/docs",
     name: "list_projects: required and optional params"
   ) do
-    client.scalar_docs.list_projects({limit: 20})
+    client.scalar_docs.list_projects({ cursor: "UakgbKJ5m9gl0JDMbcJqL", limit: 20 })
   end
 
   smoke_case(
@@ -168,11 +169,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
   ) do
     client.scalar_docs.publish_project(
       "acme-docs",
-      {
-        commit_sha: "0123456789abcdef0123456789abcdef01234567",
-        config_path: "scalar.config.json",
-        preview: false
-      }
+      { commit_sha: "", config_path: "scalar.config.json", preview: false, upload_uid: "x" }
     )
   end
 
@@ -209,7 +206,8 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
         analytics_enabled: true,
         is_private: false,
         login_portal_uid: "xxxxx",
-        name: "Acme Documentation"
+        name: "Acme Documentation",
+        promotion: "manual"
       }
     )
   end
@@ -220,7 +218,7 @@ class ScalarSmokeTest::Resources::ScalarDocsTest < ScalarSmokeTest::ResourceTest
     path: "/v1/docs/{slug}/config",
     name: "update_project_config: only required params"
   ) do
-    client.scalar_docs.update_project_config("acme-docs", {content: "{\"name\":\"Acme Documentation\"}"})
+    client.scalar_docs.update_project_config("acme-docs", { content: "{\"name\":\"Acme Documentation\"}" })
   end
 
   smoke_case(

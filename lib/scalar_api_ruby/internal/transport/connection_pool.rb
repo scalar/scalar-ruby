@@ -35,11 +35,53 @@ module Scalar
 
         # @api private
         #
+        # Closes every idle connection with `close` and every connection still checked out as it comes
+        # back, so a pool the owner has let go of holds no socket open. The pool still works after
+        # this, one connection per checkout, for a caller that looked it up just before.
+        #
+        # @param close [Proc] closes one connection
+        #
+        # @yieldparam [Object]
+        def shutdown(&close)
+          idle =
+            @mutex.synchronize do
+              @close = close
+              # A forked child does not own the parent's connections, so it closes none of them.
+              taken = @pid == Process.pid ? @idle.slice!(0..) : []
+              @created -= taken.size
+              taken
+            end
+          idle.each do |conn|
+            close.call(conn)
+          rescue StandardError
+            nil
+          end
+        end
+
+        # @api private
+        #
+        # @param size [Integer]
+        # @param blk [Proc] builds one connection, called lazily as the pool fills up
+        def initialize(size:, &blk)
+          @size = size
+          @create = blk
+          @mutex = Mutex.new
+          @available = ConditionVariable.new
+          @idle = []
+          @created = 0
+          @pid = Process.pid
+          @close = nil
+        end
+
+        private
+
+        # @api private
+        #
         # @param timeout [Float]
         #
         # @raise [Timeout::Error]
         # @return [Array(Object, Integer)] the connection, and the process it was checked out in
-        private def checkout(timeout)
+        def checkout(timeout)
           # The deadline is on the monotonic clock, as the requester's own is, so a wall-clock jump can
           # neither stretch nor cut the wait.
           deadline = Scalar::Internal::Util.monotonic_secs + timeout
@@ -77,7 +119,7 @@ module Scalar
         #
         # @param conn [Object]
         # @param pid [Integer]
-        private def checkin(conn, pid)
+        def checkin(conn, pid)
           close = nil
           @mutex.synchronize do
             reset_after_fork
@@ -102,57 +144,17 @@ module Scalar
 
         # @api private
         #
-        # Closes every idle connection with `close` and every connection still checked out as it comes
-        # back, so a pool the owner has let go of holds no socket open. The pool still works after
-        # this, one connection per checkout, for a caller that looked it up just before.
-        #
-        # @param close [Proc] closes one connection
-        #
-        # @yieldparam [Object]
-        def shutdown(&close)
-          idle =
-            @mutex.synchronize do
-              @close = close
-              # A forked child does not own the parent's connections, so it closes none of them.
-              taken = @pid == Process.pid ? @idle.slice!(0..) : []
-              @created -= taken.size
-              taken
-            end
-          idle.each do |conn|
-            close.call(conn)
-          rescue StandardError
-            nil
-          end
-        end
-
-        # @api private
-        #
         # A forked child inherits the parent's open sockets. Reusing one would interleave both
         # processes' requests on a single connection, so the first checkout or check-in in a new
         # process forgets every connection and lets the pool fill up again from empty. The forgotten
         # ones are not closed either: closing a TLS connection writes to the socket the parent is still
         # using.
-        private def reset_after_fork
+        def reset_after_fork
           return if @pid == Process.pid
 
           @idle.clear
           @created = 0
           @pid = Process.pid
-        end
-
-        # @api private
-        #
-        # @param size [Integer]
-        # @param blk [Proc] builds one connection, called lazily as the pool fills up
-        def initialize(size:, &blk)
-          @size = size
-          @create = blk
-          @mutex = Mutex.new
-          @available = ConditionVariable.new
-          @idle = []
-          @created = 0
-          @pid = Process.pid
-          @close = nil
         end
       end
     end

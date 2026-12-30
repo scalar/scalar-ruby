@@ -211,8 +211,9 @@ module Scalar
 
               case target
               in -> { _1 <= NilClass }
-                exactness[value.nil? ? :yes : :maybe] += 1
-                return nil
+                # nil itself matched `is_a?` above; anything else is a mismatch like any other: the
+                # value is kept and reported as the error.
+                state[:error] = TypeError.new("#{value.class} can't be coerced into #{NilClass}")
               in -> { _1 <= Integer }
                 case value
                 in Integer
@@ -291,7 +292,7 @@ module Scalar
           #   @option state [Boolean] :can_retry
           #
           # @return [Object]
-          def dump(target, value, state: {can_retry: true})
+          def dump(target, value, state: { can_retry: true })
             case target
             in Scalar::Internal::Type::Converter
               target.dump(value, state: state)
@@ -336,7 +337,7 @@ module Scalar
             }
           end
         end
-        define_sorbet_constant!(:DumpState) { T.type_alias { {can_retry: T::Boolean} } }
+        define_sorbet_constant!(:DumpState) { T.type_alias { { can_retry: T::Boolean } } }
       end
     end
   end

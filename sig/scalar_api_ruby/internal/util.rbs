@@ -5,8 +5,20 @@ module Scalar
 
       def self?.monotonic_secs: -> Float
 
+      RESOLVED_CREDENTIALS: Symbol
+
+      PROVIDERS_IN_CALL: Symbol
+
+      def self?.with_resolved_credentials: [U] { -> U } -> U
+
+      def self?.resolve_credential: (
+        top owner,
+        Symbol name,
+        (String | ^-> String)? value
+      ) -> String?
+
       def self?.walk_namespaces: (
-        Module | Class ns
+        Module | Class namespace
       ) -> Enumerable[(Module | Class)]
 
       def self?.arch: -> String
@@ -47,11 +59,48 @@ module Scalar
 
       RFC_3986_NOT_PCHARS: Regexp
 
+      PRINTED_MASK: String
+
+      COMMON_QUERY_CREDENTIAL_KEYS: ::Array[String]
+
+      PRINTED_QUERY_KEYS: ::Array[String]
+
+      PRINTED_QUERY_KEYS_LOWERED: ::Array[String]
+
+      USERINFO_RUN_START: Regexp
+
+      USERINFO_RUN_END: Regexp
+
+      QUERY_KEY_SEPARATOR: Regexp
+
+      QUERY_VALUE_END: Regexp
+
       def self?.uri_origin: (URI::Generic uri) -> String
+
+      def self?.printable_text: ((String | URI::Generic)? text, ?cut: bool) -> String?
+
+      def self?.printable_value: (top value) -> top
+
+      def self?.printable_url: (URI::Generic? url) -> String?
+
+      def self?.redact_userinfo: (String? text, ?cut: bool) -> String?
+
+      def self?.redact_query: (String? text, ::Array[String] keys) -> String?
+
+      def self?.redact_query_lowered: (String? text, ::Array[String] lowered) -> String?
+
+      def self?.redact_userinfo_text: (String text, bool cut) -> String
 
       def self?.encode_path: (String | Integer path) -> String
 
       def self?.interpolate_path: (String | ::Array[String] path) -> String
+
+      def self?.refuse_empty_parameter!: (
+        String template,
+        ::Array[String] encoded
+      ) -> void
+
+      def self?.refuse_dot_segment!: (String assembled) -> void
 
       def self?.decode_query: (String? query) -> ::Hash[String, ::Array[String]]
 
@@ -135,14 +184,14 @@ module Scalar
       def self?.encode_form_name: (Symbol | String name) -> String
 
       def self?.write_multipart_content: (
-        Enumerator::Yielder y,
+        Enumerator::Yielder yielder,
         val: top,
         closing: ::Array[^-> void],
         ?content_type: String?
       ) -> void
 
       def self?.write_multipart_chunk: (
-        Enumerator::Yielder y,
+        Enumerator::Yielder yielder,
         boundary: String,
         key: Symbol | String,
         val: top,
@@ -177,6 +226,21 @@ module Scalar
         ?truncate_at: Integer?,
         ?download: bool
       ) -> top
+
+      def self?.decode_json_body: (
+        Enumerable[String] stream,
+        suppress_error: bool,
+        truncate_at: Integer?
+      ) -> top
+
+      def self?.decode_jsonl: (Enumerable[String] stream) -> Enumerable[top]
+
+      def self?.decode_text_body: (
+        String? content_type,
+        Enumerable[String] stream,
+        truncate_at: Integer?,
+        download: bool
+      ) -> StringIO
 
       def self?.fused_enum: (
         Enumerable[top] enum,

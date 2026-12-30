@@ -3,7 +3,17 @@ module Scalar
     class Namespaces
       def list: (?request_options: Scalar::request_opts) -> String
 
+      def with_raw_response: -> Scalar::Resources::Namespaces::WithRawResponse
+
       def initialize: (client: Scalar::Client) -> void
+
+      class WithRawResponse
+        def list: (
+          ?request_options: Scalar::request_opts
+        ) -> Scalar::Internal::RawResponse[String]
+
+        def initialize: (client: Scalar::Client) -> void
+      end
     end
   end
 end

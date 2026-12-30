@@ -41,9 +41,64 @@ module Scalar
           # @return [Hash{Symbol=>Hash{Symbol=>Object}}]
           def fields
             known_fields.transform_values do |field|
-              {**field.except(:type_fn), type: field.fetch(:type_fn).call}
+              { **field.except(:type_fn), type: field.fetch(:type_fn).call }
             end
           end
+
+          # @api private
+          #
+          # @param name_sym [Symbol]
+          #
+          # @param type_info [Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class]
+          #
+          # @param spec [Hash{Symbol=>Object}] .
+          #
+          #   @option spec [NilClass, TrueClass, FalseClass, Integer, Float, Symbol] :const
+          #
+          #   @option spec [Proc] :enum
+          #
+          #   @option spec [Proc] :union
+          #
+          #   @option spec [Boolean] :"nil?"
+          def required(name_sym, type_info, spec = {})
+            add_field(name_sym, required: true, type_info: type_info, spec: spec)
+          end
+
+          # @api private
+          #
+          # @param name_sym [Symbol]
+          #
+          # @param type_info [Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class]
+          #
+          # @param spec [Hash{Symbol=>Object}] .
+          #
+          #   @option spec [NilClass, TrueClass, FalseClass, Integer, Float, Symbol] :const
+          #
+          #   @option spec [Proc] :enum
+          #
+          #   @option spec [Proc] :union
+          #
+          #   @option spec [Boolean] :"nil?"
+          def optional(name_sym, type_info, spec = {})
+            add_field(name_sym, required: false, type_info: type_info, spec: spec)
+          end
+
+          # @api public
+          #
+          # @param other [Object]
+          #
+          # @return [Boolean]
+          def ==(other)
+            other.is_a?(Class) && other <= Scalar::Internal::Type::BaseModel &&
+              other.fields == fields
+          end
+
+          # @api public
+          #
+          # @return [Integer]
+          def hash = fields.hash
+
+          private
 
           # @api private
           #
@@ -62,14 +117,14 @@ module Scalar
           #   @option spec [Proc] :union
           #
           #   @option spec [Boolean] :"nil?"
-          private def add_field(name_sym, required:, type_info:, spec:)
+          def add_field(name_sym, required:, type_info:, spec:)
             meta = Scalar::Internal::Type::Converter.meta_info(type_info, spec)
             type_fn, info =
               case type_info
               in Proc | Scalar::Internal::Type::Converter | Class
                 [
                   Scalar::Internal::Type::Converter.type_info(
-                    {**spec, union: type_info}
+                    { **spec, union: type_info }
                   ),
                   spec
                 ]
@@ -121,7 +176,7 @@ module Scalar
               @data.store(name_sym, stored)
             end
 
-            # rubocop:disable-next Style/CaseEquality, Metrics/BlockLength
+            # rubocop:disable-next Style/CaseEquality
             define_method(name_sym) do
               target = type_fn.call
 
@@ -166,49 +221,11 @@ module Scalar
 
           # @api private
           #
-          # @param name_sym [Symbol]
-          #
-          # @param type_info [Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class]
-          #
-          # @param spec [Hash{Symbol=>Object}] .
-          #
-          #   @option spec [NilClass, TrueClass, FalseClass, Integer, Float, Symbol] :const
-          #
-          #   @option spec [Proc] :enum
-          #
-          #   @option spec [Proc] :union
-          #
-          #   @option spec [Boolean] :"nil?"
-          def required(name_sym, type_info, spec = {})
-            add_field(name_sym, required: true, type_info: type_info, spec: spec)
-          end
-
-          # @api private
-          #
-          # @param name_sym [Symbol]
-          #
-          # @param type_info [Hash{Symbol=>Object}, Proc, Scalar::Internal::Type::Converter, Class]
-          #
-          # @param spec [Hash{Symbol=>Object}] .
-          #
-          #   @option spec [NilClass, TrueClass, FalseClass, Integer, Float, Symbol] :const
-          #
-          #   @option spec [Proc] :enum
-          #
-          #   @option spec [Proc] :union
-          #
-          #   @option spec [Boolean] :"nil?"
-          def optional(name_sym, type_info, spec = {})
-            add_field(name_sym, required: false, type_info: type_info, spec: spec)
-          end
-
-          # @api private
-          #
           # `request_only` attributes not excluded from `.#coerce` when receiving responses
           # even if well behaved servers should not send them
           #
           # @param blk [Proc]
-          private def request_only(&blk)
+          def request_only(&blk)
             @mode = :dump
             blk.call
           ensure
@@ -220,7 +237,7 @@ module Scalar
           # `response_only` attributes are omitted from `.#dump` when making requests
           #
           # @param blk [Proc]
-          private def response_only(&blk)
+          def response_only(&blk)
             @mode = :coerce
             blk.call
           ensure
@@ -232,24 +249,9 @@ module Scalar
           # Declares keys `.#dump` drops without declaring an attribute for them.
           #
           # @param names [Array<Symbol>]
-          private def drop_on_dump(*names)
+          def drop_on_dump(*names)
             names.each { dropped_keys.store(_1, true) }
           end
-
-          # @api public
-          #
-          # @param other [Object]
-          #
-          # @return [Boolean]
-          def ==(other)
-            other.is_a?(Class) && other <= Scalar::Internal::Type::BaseModel &&
-              other.fields == fields
-          end
-
-          # @api public
-          #
-          # @return [Integer]
-          def hash = fields.hash
         end
 
         # @api public
@@ -296,13 +298,15 @@ module Scalar
               return value
             end
             exactness[:yes] += 1
+            # Each field's error is kept in the instance's own status, read when that field is; the
+            # error the last field leaves must not become the parent's error for this whole value.
+            prior = state[:error]
 
             keys = val.keys.to_set
             instance = new
             data = instance.to_h
             status = instance.instance_variable_get(:@coerced)
 
-            # rubocop:disable-next Metrics/BlockLength
             fields.each do |name, field|
               mode, required, target = field.fetch_values(:mode, :required, :type)
               api_name, nilable, const = field.fetch_values(:api_name, :nilable, :const)
@@ -341,6 +345,7 @@ module Scalar
             end
 
             keys.each { data.store(_1, val.fetch(_1)) }
+            state[:error] = prior
             instance
           end
 
@@ -384,9 +389,8 @@ module Scalar
 
             known_fields.each_value do |field|
               api_name, mode, const = field.fetch_values(:api_name, :mode, :const)
-              if mode == :coerce || acc.key?(api_name) || const == Scalar::Internal::OMIT
-                next
-              end
+              next if mode == :coerce || acc.key?(api_name) || const == Scalar::Internal::OMIT
+
               acc.store(api_name, const)
             end
 
@@ -409,7 +413,7 @@ module Scalar
           #
           # @return [Hash{Symbol=>Object}]
           def recursively_to_h(model, convert:)
-            rec = ->(x) do
+            rec = lambda do |x|
               case x
               in Scalar::Internal::Type::BaseModel
                 if convert
@@ -447,9 +451,7 @@ module Scalar
         #
         # @return [Object, nil]
         def [](key)
-          unless key.instance_of?(Symbol)
-            raise ArgumentError.new("Expected symbol key for lookup, got #{key.inspect}")
-          end
+          raise ArgumentError, "Expected symbol key for lookup, got #{key.inspect}" unless key.instance_of?(Symbol)
 
           @data[key]
         end
@@ -468,7 +470,7 @@ module Scalar
         # @return [Hash{Symbol=>Object}]
         def to_h = @data
 
-        alias_method :to_hash, :to_h
+        alias to_hash to_h
 
         # @api public
         #
@@ -494,20 +496,20 @@ module Scalar
 
         # @api public
         #
-        # @param a [Object]
+        # @param args [Object]
         #
         # @return [String]
-        def to_json(*a)
-          Scalar::Internal::Type::Converter.dump(self.class, self).to_json(*a)
+        def to_json(*args)
+          Scalar::Internal::Type::Converter.dump(self.class, self).to_json(*args)
         end
 
         # @api public
         #
-        # @param a [Object]
+        # @param args [Object]
         #
         # @return [String]
-        def to_yaml(*a)
-          Scalar::Internal::Type::Converter.dump(self.class, self).to_yaml(*a)
+        def to_yaml(*args)
+          Scalar::Internal::Type::Converter.dump(self.class, self).to_yaml(*args)
         end
 
         # Create a new instance of a model.
@@ -566,7 +568,7 @@ module Scalar
         end
 
         define_sorbet_constant!(:KnownField) do
-          T.type_alias { {mode: T.nilable(Symbol), required: T::Boolean, nilable: T::Boolean} }
+          T.type_alias { { mode: T.nilable(Symbol), required: T::Boolean, nilable: T::Boolean } }
         end
       end
     end

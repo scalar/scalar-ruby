@@ -19,7 +19,7 @@ class ScalarSmokeTest::Resources::Sdks::VersionsTest < ScalarSmokeTest::Resource
     path: "/v1/sdks/{uid}/versions",
     name: "create: only required params"
   ) do
-    client.sdks.versions.create("UakgbKJ5m9gl0JDMbcJqL", {version: "1.2.0"})
+    client.sdks.versions.create("UakgbKJ5m9gl0JDMbcJqL", { version: "1.2.0" })
   end
 
   smoke_case(
@@ -28,7 +28,7 @@ class ScalarSmokeTest::Resources::Sdks::VersionsTest < ScalarSmokeTest::Resource
     path: "/v1/sdks/{uid}/versions",
     name: "create: required and optional params"
   ) do
-    client.sdks.versions.create("UakgbKJ5m9gl0JDMbcJqL", {version: "1.2.0", api_version: {}})
+    client.sdks.versions.create("UakgbKJ5m9gl0JDMbcJqL", { version: "1.2.0", api_version: {} })
   end
 
   smoke_case(
@@ -37,6 +37,6 @@ class ScalarSmokeTest::Resources::Sdks::VersionsTest < ScalarSmokeTest::Resource
     path: "/v1/sdks/{uid}/versions/{version}",
     name: "delete"
   ) do
-    client.sdks.versions.delete("1.2.0", {uid: "UakgbKJ5m9gl0JDMbcJqL"})
+    client.sdks.versions.delete("1.2.0", { uid: "UakgbKJ5m9gl0JDMbcJqL" })
   end
 end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# The SDK's root namespace. A model re-exported here is reachable both as
+# `Scalar::<Model>` and as `Scalar::Models::<Model>`.
 module Scalar
   [Scalar::Internal::Type::BaseModel, *Scalar::Internal::Type::BaseModel.subclasses].each do |cls|
     cls.define_sorbet_constant!(:OrHash) { T.type_alias { T.any(cls, Scalar::Internal::AnyHash) } }

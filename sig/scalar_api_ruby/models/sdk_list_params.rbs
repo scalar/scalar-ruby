@@ -1,23 +1,42 @@
 module Scalar
   module Models
     type sdk_list_params =
-      { limit: Integer } & Scalar::Internal::Type::request_parameters
+      { cursor: String, limit: Integer, namespace: String, slug: String }
+      & Scalar::Internal::Type::request_parameters
 
     class SdkListParams < Scalar::Internal::Type::BaseModel
       extend Scalar::Internal::Type::RequestParameters::Converter
       include Scalar::Internal::Type::RequestParameters
 
+      attr_reader cursor: String?
+
+      def cursor=: (String) -> String
+
       attr_reader limit: Integer?
 
       def limit=: (Integer) -> Integer
 
+      attr_reader namespace: String?
+
+      def namespace=: (String) -> String
+
+      attr_reader slug: String?
+
+      def slug=: (String) -> String
+
       def initialize: (
+        ?cursor: String,
         ?limit: Integer,
+        ?namespace: String,
+        ?slug: String,
         ?request_options: Scalar::request_opts
       ) -> void
 
       def to_hash: -> {
+        cursor: String,
         limit: Integer,
+        namespace: String,
+        slug: String,
         request_options: Scalar::RequestOptions
       }
     end

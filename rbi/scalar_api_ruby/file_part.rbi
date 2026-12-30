@@ -16,12 +16,12 @@ module Scalar
     private def read
     end
 
-    sig { params(a: T.anything).returns(String) }
-    def to_json(*a)
+    sig { params(args: T.anything).returns(String) }
+    def to_json(*args)
     end
 
-    sig { params(a: T.anything).returns(String) }
-    def to_yaml(*a)
+    sig { params(args: T.anything).returns(String) }
+    def to_yaml(*args)
     end
 
     sig do

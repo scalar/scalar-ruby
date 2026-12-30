@@ -19,7 +19,7 @@ class ScalarSmokeTest::Resources::Teams::MembersTest < ScalarSmokeTest::Resource
     path: "/v1/teams/members/{uid}",
     name: "update"
   ) do
-    client.teams.members.update("UakgbKJ5m9gl0JDMbcJqL", {role: "owner"})
+    client.teams.members.update("UakgbKJ5m9gl0JDMbcJqL", { role: "owner" })
   end
 
   smoke_case(

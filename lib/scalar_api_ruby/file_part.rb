@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Scalar
+  # A file's content, with an optional filename and content type.
   class FilePart
     # @return [Pathname, StringIO, IO, String]
     attr_reader :content
@@ -11,31 +12,15 @@ module Scalar
     # @return [String, nil]
     attr_reader :filename
 
-    # @api private
+    # @param args [Object]
     #
     # @return [String]
-    private def read
-      case content
-      in Pathname
-        content.read(binmode: true)
-      in StringIO
-        content.string
-      in IO
-        content.read
-      in String
-        content
-      end
-    end
+    def to_json(*args) = read.to_json(*args)
 
-    # @param a [Object]
+    # @param args [Object]
     #
     # @return [String]
-    def to_json(*a) = read.to_json(*a)
-
-    # @param a [Object]
-    #
-    # @return [String]
-    def to_yaml(*a) = read.to_yaml(*a)
+    def to_yaml(*args) = read.to_yaml(*args)
 
     # The filename sent for a part is only ever a basename: an open `File` knows the full local path
     # it was opened from, which is the caller's business and not the server's.
@@ -50,7 +35,7 @@ module Scalar
     # @raise [ArgumentError] when `content_type` contains a control character
     def initialize(content, filename: nil, content_type: nil)
       if content_type&.to_s&.match?(/[\x00-\x1F\x7F]/)
-        raise ArgumentError.new("The content type #{content_type.inspect} contains a control character.")
+        raise ArgumentError, "The content type #{content_type.inspect} contains a control character."
       end
 
       @content_type = content_type
@@ -65,6 +50,24 @@ module Scalar
         else
           filename
         end
+    end
+
+    private
+
+    # @api private
+    #
+    # @return [String]
+    def read
+      case content
+      in Pathname
+        content.read(binmode: true)
+      in StringIO
+        content.string
+      in IO
+        content.read
+      in String
+        content
+      end
     end
   end
 end
